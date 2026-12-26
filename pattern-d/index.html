@@ -29,16 +29,27 @@
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
     html { scroll-behavior: smooth; font-size: 16px; }
     body {
-      background-color: var(--bg-cur);
-      color: var(--fg-cur);
+      background-color: #141312;
+      color: #171614;
       font-family: var(--font-serif);
       font-weight: 400;
       line-height: 2.2;
       letter-spacing: 0.04em;
       -webkit-font-smoothing: antialiased;
       overflow-x: hidden;
-      transition: background-color 0.9s cubic-bezier(.22,.61,.36,1), color 0.75s ease;
     }
+
+    /* Static section surfaces (no full-screen flicker on scroll) */
+    section[data-mode="dark"] { color: #F5F1E8; --muted-cur: rgba(245,241,232,0.72); --rule-cur: rgba(245,241,232,0.18); }
+    section[data-mode="light"] { color: #171614; --muted-cur: rgba(23,22,20,0.68); --rule-cur: rgba(23,22,20,0.16); }
+    .bg-paper { background-color: #F5F1E8; }
+    .bg-sepia { background-color: #EDE7DB; }
+    .bg-mist  { background-color: #F3F0EA; }
+    .bg-ink   { background-color: #141312; }
+    .bg-char  { background-color: #191716; }
+    .bg-forest { background-color: #15231D; }
+    .bg-slate { background-color: #171618; }
+    footer { background-color: #141312; color: rgba(245,241,232,0.72); --rule-cur: rgba(245,241,232,0.16); }
 
     img { display: block; max-width: 100%; }
     a { color: inherit; text-decoration: none; }
@@ -87,12 +98,15 @@
     /* Minimal floating header */
     .masthead {
       position: fixed; top: 0; left: 0; right: 0; z-index: 200;
-      color: var(--fg-cur);
-      border-bottom: 1px solid var(--rule-cur);
-      transition: background 0.45s, color 0.45s, border-color 0.45s;
+      color: #F5F1E8;
+      border-bottom: 1px solid rgba(245,241,232,0.18);
+      transition: background 0.35s, color 0.35s, border-color 0.35s;
     }
-    .masthead.has-bg { backdrop-filter: blur(12px); background: rgba(20, 19, 18, 0.46); }
-    body.is-light-mode .masthead.has-bg { background: rgba(245, 241, 232, 0.8); }
+    .masthead.has-bg { backdrop-filter: blur(12px); background: rgba(20, 19, 18, 0.52); }
+    body.is-light-mode .masthead { color: #171614; border-bottom-color: rgba(23,22,20,0.14); }
+    body.is-light-mode .masthead.has-bg { background: rgba(245, 241, 232, 0.86); }
+    .rail { color: #F5F1E8; }
+    body.is-light-mode .rail { color: #171614; }
     .masthead-in { height: 64px; display: flex; align-items: center; justify-content: space-between; gap: 20px; }
     .brand { display: flex; align-items: baseline; gap: 14px; white-space: nowrap; }
     .brand-name { font-family: var(--font-serif); font-size: 0.96rem; font-weight: 600; letter-spacing: 0.14em; }
@@ -150,7 +164,7 @@
     }
     .label::before { content: ""; width: 26px; height: 1px; background: currentColor; opacity: 0.7; }
 
-    .essay-p { font-size: clamp(0.99rem, 1.25vw, 1.06rem); line-height: 2.3; margin-bottom: 1.9em; color: var(--fg-cur); opacity: 0.92; }
+    .essay-p { font-size: clamp(0.99rem, 1.25vw, 1.06rem); line-height: 2.3; margin-bottom: 1.9em; color: inherit; opacity: 0.92; }
     .essay-p:last-child { margin-bottom: 0; }
     .essay-p--muted { color: var(--muted-cur); }
 
@@ -331,7 +345,7 @@
       font-size: clamp(1.9rem, 3.8vw, 3.1rem); letter-spacing: 0.08em; margin-top: 6px;
     }
     .tree-svg {
-      width: 100%; max-width: 960px; height: auto; margin: 12px auto 0; display: block;
+      width: 100%; max-width: 1040px; height: auto; margin: 28px auto 0; display: block;
     }
     .branch-path {
       fill: none; stroke-linecap: round;
@@ -460,6 +474,94 @@
       font-family: var(--font-latin); font-size: 0.86rem; letter-spacing: 0.14em; opacity: 0.72;
     }
     .foot-in { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 14px; }
+
+    /* Heading break polish */
+    .sec-h, .gate-title, .fv-title, .branches-head h2 {
+      text-wrap: balance;
+      overflow-wrap: break-word;
+    }
+    .nw { display: inline-block; }
+
+    /* Table of contents section (after はじめに) */
+    .toc-sec {
+      padding: clamp(72px, 10vw, 128px) 0;
+      border-bottom: 1px solid var(--rule-cur);
+    }
+    .toc-list {
+      list-style: none;
+      margin-top: 32px;
+      border-top: 1px solid rgba(23,22,20,0.22);
+      max-width: 780px;
+    }
+    .toc-list li { border-bottom: 1px solid rgba(23,22,20,0.14); }
+    .toc-list a {
+      display: grid;
+      grid-template-columns: 78px 1fr auto;
+      gap: 16px;
+      align-items: baseline;
+      padding: 18px 6px;
+      transition: padding-left 0.28s ease, color 0.25s ease;
+    }
+    .toc-list a:hover { padding-left: 14px; color: var(--accent); }
+    .toc-idx { font-family: var(--font-serif); font-size: 0.86rem; color: var(--accent); letter-spacing: 0.1em; }
+    .toc-name { font-family: var(--font-serif); font-size: clamp(1.02rem, 1.5vw, 1.18rem); font-weight: 500; }
+    .toc-sub { font-family: var(--font-latin); font-size: 0.78rem; letter-spacing: 0.16em; text-transform: uppercase; opacity: 0.56; display: none; }
+    @media (min-width: 640px) { .toc-sub { display: inline; } }
+
+    /* Branches Screen 2 (luxurious full-screen explanation) */
+    .branches-detail-fs {
+      min-height: 92svh;
+      display: flex;
+      align-items: center;
+      padding: clamp(88px, 11vw, 136px) 0;
+      border-bottom: 1px solid rgba(245,241,232,0.12);
+    }
+    .branches-detail-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: clamp(32px, 5vw, 56px);
+      margin-top: 40px;
+    }
+    @media (min-width: 820px) {
+      .branches-detail-grid { grid-template-columns: repeat(3, 1fr); }
+    }
+    .bd-card {
+      border-top: 1px solid rgba(223,195,174,0.42);
+      padding-top: 26px;
+    }
+    .bd-num {
+      font-family: var(--font-latin); font-size: 2.6rem; font-style: italic; line-height: 1;
+      color: var(--gold); display: block; margin-bottom: 10px;
+    }
+    .bd-role {
+      font-family: var(--font-latin); font-size: 0.76rem; letter-spacing: 0.24em; text-transform: uppercase;
+      color: rgba(245,241,232,0.62); display: block; margin-bottom: 6px;
+    }
+    .bd-card h3 { font-size: clamp(1.5rem, 2.4vw, 1.95rem); margin-bottom: 16px; color: #F5F1E8; }
+    .bd-card p { font-size: 0.96rem; line-height: 2.1; color: rgba(245,241,232,0.84); }
+
+    /* Refined underline & floating text animations */
+    .mark-u {
+      background-image: linear-gradient(transparent 84%, #B23A27 84%, #B23A27 96%, transparent 96%);
+      background-repeat: no-repeat;
+      background-size: 0% 100%;
+      transition: background-size 1.05s cubic-bezier(.22,.61,.36,1) 0.18s;
+      padding-bottom: 2px;
+    }
+    .mark-u--gold {
+      background-image: linear-gradient(transparent 84%, #DFC3AE 84%, #DFC3AE 96%, transparent 96%);
+    }
+    .mark-u.is-in, .is-in .mark-u { background-size: 100% 100%; }
+
+    .float-up {
+      display: block;
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.9s cubic-bezier(.22,.61,.36,1), transform 0.9s cubic-bezier(.22,.61,.36,1);
+    }
+    .float-up.is-in, .is-in .float-up { opacity: 1; transform: translateY(0); }
+    .float-up--d1 { transition-delay: 0.12s; }
+    .float-up--d2 { transition-delay: 0.28s; }
   </style>
 </head>
 <body>
@@ -518,7 +620,7 @@
     <!-- =====================================
          REFINED FV / COVER
          ===================================== -->
-    <section class="fv" id="cover" data-bg="#141312" data-mode="dark" data-crumb="表紙" data-rail="cover">
+    <section class="fv bg-ink" id="cover" data-bg="#141312" data-mode="dark" data-crumb="表紙" data-rail="cover">
       <img class="parallax-bg" data-speed="0.18" src="./assets/hero.jpg" alt="柔らかな朝の光とリネンカーテンの空間">
       <div class="fv-scrim"></div>
       <div class="fv-side-left" aria-hidden="true">Three Trees — Essay 2026</div>
@@ -551,27 +653,48 @@
     <!-- =====================================
          はじめに (Introduction)
          ===================================== -->
-    <section class="essay-sec" id="intro" data-bg="#F5F1E8" data-mode="light" data-crumb="はじめに" data-rail="intro">
+    <section class="essay-sec bg-paper" id="intro" data-bg="#F5F1E8" data-mode="light" data-crumb="はじめに" data-rail="intro">
       <div class="drift" data-drift="0.15" aria-hidden="true">INTRODUCTION</div>
       <div class="container essay-col reveal">
         <span class="label">はじめに</span>
-        <h2 class="sec-h wipe">三枝祥栄と、<br>僕を構成する三つのこと。</h2>
+        <h2 class="sec-h wipe"><span class="nw">三枝祥栄と、</span><br><span class="nw">僕を構成する</span><span class="nw">三つのこと。</span></h2>
         <p class="essay-p">はじめまして。三枝祥栄（みつえ よしはる）という。普段はミツエと呼ばれている。愛知県瀬戸市で生まれ、母校の大学職員、ホットヨガ・ジム、そして個室サウナ「ロウリュランド」の店長を経て、2027年1月からは北海道・三笠市の「湯の元温泉旅館」へ加わる。</p>
         <p class="essay-p">こうやって経歴だけを並べると、ずいぶんバラバラな道を歩いてきたように見えるかもしれない。けれど、振り返ってみるとどの現場でも、僕がやってきたことは驚くほど同じだった。</p>
-        <p class="essay-p">ここから、僕を構成する<span class="mark">「三つのこと」</span>——三番手、第三者、第三の目——を軸に、これまでの寄り道と、現場で拾ってきた小さな気づきをお話ししようと思う。</p>
+        <p class="essay-p">ここから、僕を構成する<span class="mark-u">「三つのこと」</span>——三番手、第三者、第三の目——を軸に、これまでの寄り道と、現場で拾ってきた小さな気づきをお話ししようと思う。</p>
+      </div>
+    </section>
+
+
+    <!-- =====================================
+         目次 (Table of Contents)
+         ===================================== -->
+    <section class="toc-sec bg-sepia" id="toc" data-bg="#EDE7DB" data-mode="light" data-crumb="目次" data-rail="toc">
+      <div class="container reveal">
+        <span class="label">Contents</span>
+        <h2 class="sec-h wipe">目次</h2>
+        <ul class="toc-list stagger">
+          <li><a href="#branches"><span class="toc-idx">三つの枝</span><span class="toc-name">一本の幹から、三つの枝へ</span><span class="toc-sub">Three Trees</span></a></li>
+          <li><a href="#prologue"><span class="toc-idx">序</span><span class="toc-name">瀬戸と、三歳のトラック</span><span class="toc-sub">Prologue</span></a></li>
+          <li><a href="#ch1"><span class="toc-idx">第一章</span><span class="toc-name">三番目の席</span><span class="toc-sub">Chapter 01</span></a></li>
+          <li><a href="#ch2"><span class="toc-idx">第二章</span><span class="toc-name">三つの現場</span><span class="toc-sub">Chapter 02</span></a></li>
+          <li><a href="#ch3"><span class="toc-idx">第三章</span><span class="toc-name">言葉と、道具</span><span class="toc-sub">Chapter 03</span></a></li>
+          <li><a href="#ch4"><span class="toc-idx">第四章</span><span class="toc-name">小さな矛盾</span><span class="toc-sub">Chapter 04</span></a></li>
+          <li><a href="#ch5"><span class="toc-idx">第五章</span><span class="toc-name">湯けむりの先へ</span><span class="toc-sub">Chapter 05</span></a></li>
+          <li><a href="#epilogue"><span class="toc-idx">終</span><span class="toc-name">あとがき</span><span class="toc-sub">Epilogue</span></a></li>
+        </ul>
       </div>
     </section>
 
     <!-- =====================================
          FULLSCREEN: 三つの枝 (Three Branches SVG)
          ===================================== -->
-    <section class="branches-fs reveal" id="branches" data-bg="#121A16" data-mode="dark" data-crumb="三つの枝" data-rail="branches">
+    <section class="branches-fs reveal bg-forest" id="branches" data-bg="#121A16" data-mode="dark" data-crumb="三つの枝" data-rail="branches">
       <img class="parallax-bg" data-speed="0.14" src="./assets/campus.jpg" alt="朝の光が差し込む建築空間">
       <div class="branches-scrim"></div>
       <div class="container">
         <div class="branches-head">
           <span class="label" style="color:var(--gold);">Three Trees — 三つの枝</span>
-          <h2>一本の幹から、三つの枝へ。</h2>
+          <h2><span class="nw">一本の幹から、</span><span class="nw">三つの枝へ。</span></h2>
         </div>
 
         <svg class="tree-svg" viewBox="0 0 900 390" role="img" aria-label="一本の幹から三番手、第三者、第三の目の三つの枝へ分かれるアニメーション">
@@ -615,22 +738,35 @@
           <text x="450" y="388" text-anchor="middle" font-family="Shippori Mincho, serif" font-size="14" letter-spacing="6" fill="rgba(245,241,232,0.7)">三枝という一本の幹</text>
         </svg>
 
-        <div class="branches-grid-cap stagger">
-          <div class="b-cap-item">
-            <span>01 / Position</span>
-            <strong>三番手</strong>
-            <p>主役を争わないから、誰の隣にも座れて、現場を自由に動き回れる。</p>
-          </div>
-          <div class="b-cap-item">
-            <span>02 / Stance</span>
-            <strong>第三者</strong>
-            <p>怒られたくない人と、辞められたくない人のあいだに、風を通す。</p>
-          </div>
-          <div class="b-cap-item">
-            <span>03 / Vision</span>
-            <strong>第三の目</strong>
-            <p>数字や会議には映りにくい、空気の揺れや違和感を最初に拾う。</p>
-          </div>
+      </div>
+    </section>
+
+    <!-- 三つの枝 Screen 2: Luxurious full-screen descriptions -->
+    <section class="branches-detail-fs bg-forest" id="branches-detail" data-bg="#15231D" data-mode="dark" data-crumb="三つの枝 — 説明" data-rail="branches">
+      <div class="container">
+        <div class="reveal" style="text-align:center;">
+          <span class="label" style="color:var(--gold);">Three Branches</span>
+          <h2 class="sec-h" style="margin-bottom:0;">三つの枝が、<span class="nw">していること。</span></h2>
+        </div>
+        <div class="branches-detail-grid stagger">
+          <article class="bd-card">
+            <span class="bd-num">01</span>
+            <span class="bd-role">Position</span>
+            <h3>三番手</h3>
+            <p><span class="mark-u mark-u--gold">主役を争わないから、警戒されない。</span>リーダーでも右腕でもなく、現場を自由に動き回って、手が止まっている人の隣にスッと座る。組織にこの席が一つあるだけで、空気は驚くほど軽くなる。</p>
+          </article>
+          <article class="bd-card">
+            <span class="bd-num">02</span>
+            <span class="bd-role">Stance</span>
+            <h3>第三者</h3>
+            <p>怒られたくないスタッフと、辞められたくない管理職。どちらも悪くないのに言葉が詰まるあいだに、<span class="mark-u mark-u--gold">上から目線ではない第三者</span>として入って風を通す。それが現場を回りやすくする近道になる。</p>
+          </article>
+          <article class="bd-card">
+            <span class="bd-num">03</span>
+            <span class="bd-role">Vision</span>
+            <h3>第三の目</h3>
+            <p>全体の数字を見る目にも、手元の忙しさを見る目にも映らない死角がある。<span class="mark-u mark-u--gold">「なんか変だな」という小さな揺れ</span>を最初に拾えるから、大きな問題になる前に手を打つことができる。</p>
+          </article>
         </div>
       </div>
     </section>
@@ -638,7 +774,7 @@
     <!-- =====================================
          序 (Prologue - kept!)
          ===================================== -->
-    <section class="essay-sec" id="prologue" data-bg="#F5F1E8" data-mode="light" data-crumb="序 — 瀬戸と、三歳のトラック" data-rail="prologue">
+    <section class="essay-sec bg-paper" id="prologue" data-bg="#F5F1E8" data-mode="light" data-crumb="序 — 瀬戸と、三歳のトラック" data-rail="prologue">
       <div class="drift" data-drift="0.16" aria-hidden="true">PROLOGUE</div>
       <div class="container">
         <div class="split-essay">
@@ -666,7 +802,7 @@
     <!-- =====================================
          第一章: 三番目の席 (Story of the 3 positions!)
          ===================================== -->
-    <section class="fs" id="ch1" data-bg="#191716" data-mode="dark" data-crumb="第一章 — 三番目の席" data-rail="ch1">
+    <section class="fs bg-char" id="ch1" data-bg="#191716" data-mode="dark" data-crumb="第一章 — 三番目の席" data-rail="ch1">
       <div class="container">
         <div class="gate-row reveal">
           <div>
@@ -680,28 +816,28 @@
       </div>
     </section>
 
-    <section class="essay-sec" data-bg="#EDE7DB" data-mode="light" data-crumb="第一章 — 三番手 / 第三者" data-rail="ch1">
+    <section class="essay-sec bg-sepia" data-bg="#EDE7DB" data-mode="light" data-crumb="第一章 — 三番手 / 第三者" data-rail="ch1">
       <div class="drift" data-drift="-0.15" aria-hidden="true">THREE STORIES</div>
       <div class="container essay-col reveal">
         <span class="label">一 — 三番手</span>
-        <h3 class="sec-h">誰の隣にも座れる理由</h3>
+        <h3 class="sec-h"><span class="nw">誰の隣にも</span><span class="nw">座れる理由</span></h3>
         <p class="essay-p">高校3年間をラグビー部でやり切って、僕の中には「思い切りさ」が宿った。けれどその一方で、昔から誰かの前に立って旗を振る「一番手」や、規律でガチガチに固める「二番手」には、どこか息苦しさを感じていた。</p>
         <p class="essay-p">大学事務の裏方に配属された時、最初はそれがもどかしかった。けれど、先頭に立たないからこそ、学生の本音も上司の迷いも、同じ目線で見えることに気づいた。ジムでもサウナでも同じだった。<span class="mark">主役の座を争わない人間は、警戒されない。</span>だから、手が止まっている人の隣にスッと座って、一緒にほどくことができる。それが「三番手」の強さであり、組織にこの席が一つあるだけで、現場の空気は驚くほど軽くなる。</p>
 
         <div class="draw-line" style="margin:64px 0 48px;"></div>
 
         <span class="label">二 — 第三者</span>
-        <h3 class="sec-h">ハルピンがくれた、遠慮しない視点</h3>
+        <h3 class="sec-h"><span class="nw">ハルピンがくれた、</span><br><span class="nw">遠慮しない視点</span></h3>
         <p class="essay-p">2008年、僕はあえて日本人の少ない中国・ハルピンへ半年間留学した。もともとの僕は、根っから人に気を使いがちで、我慢しがちな性格だった。でも、日本のような「丁寧・厳か」とは違う勢いのある街で、遠慮ばかりしていると本当に損をする。そこで僕は「言いたいことは言う、おかしなことはおかしいと言う」という軸を手に入れた。</p>
         <p class="essay-p">帰国後に働いたどの職場でも、似たような詰まり方を見た。スタッフは怒られたくないから本音を飲み込み、管理職は辞められたくないから遠慮して言い出せない。どちらも悪くないのに、言葉だけが宙に浮く。</p>
         <p class="essay-p">そこで役に立ったのが、ハルピンで覚えた「遠慮しないけれど、攻撃もしない」という距離感だった。どちらの味方にもなりすぎず、コンサルのような上から目線でもない<span class="mark">「第三者」</span>として間に立つ。それだけで、「そこ、こう整理したらお互い楽じゃない？」と風を通すことができる。</p>
       </div>
     </section>
 
-    <section class="essay-sec" data-bg="#F5F1E8" data-mode="light" data-crumb="第一章 — 三つの視点" data-rail="ch1">
+    <section class="essay-sec bg-paper" data-bg="#F5F1E8" data-mode="light" data-crumb="第一章 — 三つの視点" data-rail="ch1">
       <div class="container">
         <span class="label">三 — 三つの視点</span>
-        <h3 class="sec-h wipe">数字の手前にある違和感</h3>
+        <h3 class="sec-h wipe"><span class="nw">数字の手前にある</span><span class="nw">違和感</span></h3>
         <div class="venn-grid reveal">
           <svg class="venn-svg" viewBox="0 0 400 360" role="img" aria-label="管理職の目、スタッフの目、第三の目のベン図">
             <circle class="venn-circle" cx="150" cy="145" r="90" fill="#171614" stroke="#171614"/>
@@ -726,7 +862,7 @@
     <!-- =====================================
          第二章: 三つの現場
          ===================================== -->
-    <section class="fs" id="ch2" data-bg="#15231D" data-mode="dark" data-crumb="第二章 — 三つの現場" data-rail="ch2">
+    <section class="fs bg-forest" id="ch2" data-bg="#15231D" data-mode="dark" data-crumb="第二章 — 三つの現場" data-rail="ch2">
       <div class="container">
         <div class="gate-row reveal">
           <div>
@@ -740,7 +876,7 @@
       </div>
     </section>
 
-    <section class="fs fs--mid" id="ch2-1" data-bg="#15231D" data-mode="dark" data-crumb="第二章 — 大学職員" data-rail="ch2">
+    <section class="fs fs--mid bg-forest" id="ch2-1" data-bg="#15231D" data-mode="dark" data-crumb="第二章 — 大学職員" data-rail="ch2">
       <img class="parallax-bg" data-speed="0.16" src="./assets/campus.jpg" alt="朝の光が差す大学の回廊">
       <div class="scrim-left"></div>
       <div class="container">
@@ -751,7 +887,7 @@
         </div>
       </div>
     </section>
-    <section class="essay-sec" data-bg="#F5F1E8" data-mode="light" data-crumb="第二章 — 大学職員" data-rail="ch2">
+    <section class="essay-sec bg-paper" data-bg="#F5F1E8" data-mode="light" data-crumb="第二章 — 大学職員" data-rail="ch2">
       <div class="container essay-col reveal">
         <p class="essay-p">母校の事務職員になったのは、在学中に頼まれて立ち上げた国際交流サークルの代表経験がきっかけだった。「不便だな」「事務は相手にしてくれない」。後輩たちがそんな空気の中で過ごすのが寂しくて、良い状態を提供する側に回りたいと思った。</p>
         <p class="essay-p">教職課程と教務課で、学生対応、ガイダンス、履修申告、シラバス作成、文科省や教育委員会への公文書。誰も手をつけていなかった資料を読みやすく書き換え、事務をマニュアル化して、<span class="mark">1週間かかっていた作業を1〜2日に短縮できた</span>時は嬉しかった。</p>
@@ -759,7 +895,7 @@
       </div>
     </section>
 
-    <section class="fs fs--mid" id="ch2-2" data-bg="#191716" data-mode="dark" data-crumb="第二章 — ジム" data-rail="ch2">
+    <section class="fs fs--mid bg-char" id="ch2-2" data-bg="#191716" data-mode="dark" data-crumb="第二章 — ジム" data-rail="ch2">
       <img class="parallax-bg" data-speed="0.16" src="./assets/gym.jpg" alt="ミニマルなジムスタジオ">
       <div class="scrim-right"></div>
       <div class="container">
@@ -770,7 +906,7 @@
         </div>
       </div>
     </section>
-    <section class="essay-sec" data-bg="#EDE7DB" data-mode="light" data-crumb="第二章 — ジム" data-rail="ch2">
+    <section class="essay-sec bg-sepia" data-bg="#EDE7DB" data-mode="light" data-crumb="第二章 — ジム" data-rail="ch2">
       <div class="container essay-col reveal">
         <p class="essay-p">入社してすぐ目についたのは、入会案内の説明があまりにも機械的で淡々としていることだった。「これじゃ楽しく入会しないよな」。僕は大学時代に気づいた「スタッフの話は基本つまらない」という前提を、そのまま受付のクロージングに持ち込んだ。</p>
         <p class="essay-p">ジムの現場は事務処理が苦手なことが多いから、大学時代の経験が面白いほど効いた。散らばっていたマニュアルを業務ごとに冊子化し、存在すらしなかった接客マニュアルをゼロから作った。</p>
@@ -778,7 +914,7 @@
       </div>
     </section>
 
-    <section class="fs fs--mid" id="ch2-3" data-bg="#15231D" data-mode="dark" data-crumb="第二章 — サウナ" data-rail="ch2">
+    <section class="fs fs--mid bg-forest" id="ch2-3" data-bg="#15231D" data-mode="dark" data-crumb="第二章 — サウナ" data-rail="ch2">
       <img class="parallax-bg" data-speed="0.16" src="./assets/sauna.jpg" alt="静かなプライベートサウナ">
       <div class="scrim-left"></div>
       <div class="container">
@@ -789,7 +925,7 @@
         </div>
       </div>
     </section>
-    <section class="essay-sec" data-bg="#F5F1E8" data-mode="light" data-crumb="第二章 — サウナ" data-rail="ch2">
+    <section class="essay-sec bg-paper" data-bg="#F5F1E8" data-mode="light" data-crumb="第二章 — サウナ" data-rail="ch2">
       <div class="container essay-col reveal">
         <p class="essay-p">2020年のコロナ禍でホットヨガ事業が厳しくなり、同じ場所で個室サウナ「ロウリュランド」を始めることになった。正直、それまでサウナにあまり興味がなかったのに、立ち上げの店長を任された以上は自分で研究するしかない。いろんな施設を巡りながら、サウナという世界の奥深さにハマっていった。</p>
         <p class="essay-p">そこで痛感したのが、ジムと温浴の決定的な違いだった。ジムは「新しい自分になろう」と来る場所だから、多少ビジネスライクでも問題ない。でも温浴はリラックスを求めて来る場所だ。<span class="mark">ビジネス臭が漂った瞬間、お客様の心はすっと離れてしまう。</span></p>
@@ -800,7 +936,7 @@
     <!-- =====================================
          第三章: 言葉と、道具
          ===================================== -->
-    <section class="fs" id="ch3" data-bg="#1C1917" data-mode="dark" data-crumb="第三章 — 言葉と、道具" data-rail="ch3">
+    <section class="fs bg-char" id="ch3" data-bg="#1C1917" data-mode="dark" data-crumb="第三章 — 言葉と、道具" data-rail="ch3">
       <img class="parallax-bg" data-speed="0.14" src="./assets/desk.jpg" alt="朝の光が差すワークデスク">
       <div class="scrim-soft"></div>
       <div class="container">
@@ -816,7 +952,7 @@
       </div>
     </section>
 
-    <section class="essay-sec" data-bg="#F5F1E8" data-mode="light" data-crumb="第三章 — 言葉と、道具" data-rail="ch3">
+    <section class="essay-sec bg-paper" data-bg="#F5F1E8" data-mode="light" data-crumb="第三章 — 言葉と、道具" data-rail="ch3">
       <div class="drift" data-drift="0.15" aria-hidden="true">CRAFT &amp; AI</div>
       <div class="container essay-col reveal">
         <span class="label">一 — 言葉</span>
@@ -825,7 +961,7 @@
         <p class="essay-p">そして、絶対にやらないのが知ったかぶり。相手が本当に好きなジャンルの話を薄い知識で合わせようとすると、一瞬で見透かされる。「詳しくないので教えてください！」と素直に聞いた方がずっと距離は縮まる。表面的な質問力より、相手の言葉を因果ごと受け止める理解力の方を信じている。</p>
         <p class="essay-p">コンビニでバイトしていた頃から、金額の大小に関わらず、1円でも払ってくれている人は大切なお客様だと思っていた。誰かが日々のストレスに耐えて稼いだ「苦労した1円」に見合う心地いい時間を返せば、結果として信頼はちゃんと積み上がっていく。</p>
 
-        <blockquote class="whisper-quote">カレーの基本レシピがあるからこそ、<br>隠し味やアレンジが活きる。</blockquote>
+        <blockquote class="whisper-quote float-up">カレーの基本レシピがあるからこそ、<br><span class="mark-u">隠し味やアレンジが活きる。</span></blockquote>
 
         <span class="label">二 — 仕組み</span>
         <h3 class="sec-h">カレーのレシピ</h3>
@@ -844,7 +980,7 @@
     <!-- =====================================
          第四章: 小さな矛盾
          ===================================== -->
-    <section class="fs" id="ch4" data-bg="#171618" data-mode="dark" data-crumb="第四章 — 小さな矛盾" data-rail="ch4">
+    <section class="fs bg-slate" id="ch4" data-bg="#171618" data-mode="dark" data-crumb="第四章 — 小さな矛盾" data-rail="ch4">
       <img class="parallax-bg" data-speed="0.14" src="./assets/offduty.jpg" alt="夜のデスクとマイクとヘッドホン">
       <div class="scrim-soft"></div>
       <div class="container">
@@ -860,9 +996,16 @@
       </div>
     </section>
 
-    <section class="essay-sec" data-bg="#EFEAE0" data-mode="light" data-crumb="第四章 — 小さな矛盾" data-rail="ch4">
+    <section class="essay-sec bg-sepia" data-bg="#EFEAE0" data-mode="light" data-crumb="第四章 — 小さな矛盾" data-rail="ch4">
       <div class="drift" data-drift="-0.15" aria-hidden="true">PARADOX &amp; CRAFT</div>
       <div class="container">
+        <div class="essay-col reveal" style="margin-bottom:56px;">
+          <span class="label">はじめに — 矛盾について</span>
+          <h3 class="sec-h wipe"><span class="nw">理屈っぽいくせに、</span><br><span class="nw">現場の空気が好き。</span></h3>
+          <p class="essay-p float-up">ここまで三番手や仕組みの話をしてきたけれど、自分でも少し不思議なところがある。僕は基本的に、物事の「なぜ」を頭の中でこねくり回す理屈っぽい人間だ。けれどその一方で、冷たい理論だけでは現場が動かないことも、身をもって知っている。</p>
+          <p class="essay-p float-up float-up--d1">たとえば、数字で説明すれば正しいのに人の心が離れてしまう瞬間があるし、逆に少しの冗談や気遣いだけで、詰まっていた作業がスッとほどけることもある。<span class="mark-u">そんな自分の性質を言葉で整理したくて、性格診断（INTP-T）や資質診断（CliftonStrengths®）を受けてみた</span>。眺めてみると、自分の中の「矛盾」が少しだけ腑に落ちた気がする。</p>
+        </div>
+
         <div class="reveal">
           <span class="label">一 — 資質</span>
           <h3 class="sec-h">五つの道具</h3>
@@ -920,7 +1063,7 @@
     <!-- =====================================
          第五章: 湯けむりの先へ
          ===================================== -->
-    <section class="fs" id="ch5" data-bg="#141918" data-mode="dark" data-crumb="第五章 — 湯けむりの先へ" data-rail="ch5">
+    <section class="fs bg-forest" id="ch5" data-bg="#141918" data-mode="dark" data-crumb="第五章 — 湯けむりの先へ" data-rail="ch5">
       <img class="parallax-bg" data-speed="0.14" src="./assets/hokkaido.jpg" alt="冬の朝の北海道、雪景色と温泉">
       <div class="scrim-soft"></div>
       <div class="container">
@@ -936,7 +1079,7 @@
       </div>
     </section>
 
-    <section class="essay-sec" data-bg="#F3F0EA" data-mode="light" data-crumb="第五章 — 三笠という場所" data-rail="ch5">
+    <section class="essay-sec bg-mist" data-bg="#F3F0EA" data-mode="light" data-crumb="第五章 — 三笠という場所" data-rail="ch5">
       <div class="drift" data-drift="0.15" aria-hidden="true">MIKASA 2027</div>
       <div class="container essay-col reveal">
         <span class="label">五 — 転機</span>
@@ -945,14 +1088,14 @@
         <p class="essay-p">10年間お世話になった会社や、これまで通ってくれたお客さん、関わってくれた人たちへの感謝は、本当に消えていない。だからこそ、このまま中途半端に続けるのは違うと区切りをつけ、2027年から心機一転することにした。</p>
         <p class="essay-p">転機が訪れたのは2025年5月、北海道のセミナーで「AIについて喋ってくれないか」と声をかけられたことだった。そこに偶然いたのが、三笠市「湯の元温泉旅館」のオーナー・杉浦一生さん。元・全日本プロレス「ブルート一生」として活躍し、今は福祉事業と地域コミュニティ「すぎうらんど」を率いる人だ。</p>
         <p class="essay-p">2027年1月から、僕はその旅館のWeb集客（SNS・Web・MEO）と、福祉事業の補助金事務サポートを担う。<span class="mark">「すぎうらんどの国王」の下で働く広報</span>として、杉浦さんや旅館の魅力を全国に広めていく。</p>
-        <blockquote class="whisper-quote">45歳頃に向けては、<br>走るプレイヤーから、後進を育てて「与える側」へ。</blockquote>
+        <blockquote class="whisper-quote float-up">45歳頃に向けては、<br>走るプレイヤーから、<span class="mark-u">後進を育てて「与える側」へ。</span></blockquote>
       </div>
     </section>
 
     <!-- =====================================
          あとがき (です・ます調 OK!)
          ===================================== -->
-    <section class="essay-sec" id="epilogue" data-bg="#171614" data-mode="dark" data-crumb="終 — あとがき" data-rail="epilogue" style="border-bottom:none;">
+    <section class="essay-sec bg-ink" id="epilogue" data-bg="#171614" data-mode="dark" data-crumb="終 — あとがき" data-rail="epilogue" style="border-bottom:none;">
       <div class="container essay-col reveal">
         <span class="label">終</span>
         <h2 class="sec-h wipe">あとがき</h2>
@@ -998,7 +1141,7 @@
         }
       });
     }, { threshold: 0.14 });
-    document.querySelectorAll('.reveal, .stagger, .mark, .wipe, .venn-grid, .bar-list, .branches-fs').forEach(el => io.observe(el));
+    document.querySelectorAll('.reveal, .stagger, .mark, .mark-u, .float-up, .wipe, .venn-grid, .bar-list, .branches-fs').forEach(el => io.observe(el));
 
     // Dynamic background morphing + scroll engine
     const progressBar = document.getElementById('progressBar');
@@ -1023,16 +1166,10 @@
         const r = sec.getBoundingClientRect();
         if (r.top <= vh * 0.45 && r.bottom >= vh * 0.45) cur = sec;
       });
-      const bg = cur.dataset.bg;
       const mode = cur.dataset.mode;
-      if (bg && bg !== lastBg) {
-        lastBg = bg;
-        document.documentElement.style.setProperty('--bg-cur', bg);
-        const isLight = mode === 'light';
-        document.documentElement.style.setProperty('--fg-cur', isLight ? '#171614' : '#F5F1E8');
-        document.documentElement.style.setProperty('--muted-cur', isLight ? 'rgba(23,22,20,0.66)' : 'rgba(245,241,232,0.72)');
-        document.documentElement.style.setProperty('--rule-cur', isLight ? 'rgba(23,22,20,0.16)' : 'rgba(245,241,232,0.18)');
-        document.body.classList.toggle('is-light-mode', isLight);
+      if (mode && mode !== lastBg) {
+        lastBg = mode;
+        document.body.classList.toggle('is-light-mode', mode === 'light');
       }
       if (cur.dataset.crumb) crumbEl.textContent = cur.dataset.crumb;
       const rk = cur.dataset.rail || '';
