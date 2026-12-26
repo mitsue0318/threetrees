@@ -179,11 +179,15 @@
       opacity: 0; transform: translateY(24px);
       transition: opacity 0.82s cubic-bezier(.22,.61,.36,1), transform 0.82s cubic-bezier(.22,.61,.36,1);
     }
-    .stagger.is-in > *:nth-child(1) { transition-delay: 0.05s; opacity: 1; transform: translateY(0); }
-    .stagger.is-in > *:nth-child(2) { transition-delay: 0.16s; opacity: 1; transform: translateY(0); }
-    .stagger.is-in > *:nth-child(3) { transition-delay: 0.27s; opacity: 1; transform: translateY(0); }
-    .stagger.is-in > *:nth-child(4) { transition-delay: 0.36s; opacity: 1; transform: translateY(0); }
-    .stagger.is-in > *:nth-child(5) { transition-delay: 0.44s; opacity: 1; transform: translateY(0); }
+    .stagger.is-in > * { opacity: 1; transform: translateY(0); }
+    .stagger.is-in > *:nth-child(1) { transition-delay: 0.04s; }
+    .stagger.is-in > *:nth-child(2) { transition-delay: 0.12s; }
+    .stagger.is-in > *:nth-child(3) { transition-delay: 0.20s; }
+    .stagger.is-in > *:nth-child(4) { transition-delay: 0.28s; }
+    .stagger.is-in > *:nth-child(5) { transition-delay: 0.36s; }
+    .stagger.is-in > *:nth-child(6) { transition-delay: 0.44s; }
+    .stagger.is-in > *:nth-child(7) { transition-delay: 0.52s; }
+    .stagger.is-in > *:nth-child(8) { transition-delay: 0.60s; }
 
     .mask-line { display: block; overflow: hidden; }
     .mask-line > span { display: block; transform: translateY(112%); animation: maskUp 1.15s cubic-bezier(.19,1,.22,1) forwards; }
@@ -674,7 +678,7 @@
     .fv-title .num3, .gate-title .num3, .sec-h .num3 { color: #B23A27; }
     section[data-mode="dark"] .gate-title .num3 { color: #E07A60; }
 
-    /* Fullscreen Number "3" Word-Cloud Scene */
+    /* Fullscreen Number "3" — Eva-title-card inspired giant translucent sequence */
     .num3-cloud {
       position: relative;
       min-height: 100svh;
@@ -684,91 +688,80 @@
       align-items: center;
       justify-content: center;
       background:
-        radial-gradient(circle at 50% 50%, rgba(178,58,39,0.16) 0%, rgba(20,19,18,0) 58%),
-        radial-gradient(circle at 22% 76%, rgba(31,59,48,0.4) 0%, rgba(20,19,18,0) 52%),
-        #141312;
+        radial-gradient(circle at 50% 50%, rgba(178,58,39,0.2) 0%, rgba(12,11,10,0) 60%),
+        #0B0A09;
       color: #F5F1E8;
       border-top: 1px solid rgba(245,241,232,0.08);
       border-bottom: 1px solid rgba(245,241,232,0.08);
     }
     .num3-center {
       position: relative;
-      z-index: 4;
+      z-index: 6;
       text-align: center;
       pointer-events: none;
     }
     .num3-hero {
       font-family: var(--font-latin);
-      font-size: clamp(11rem, 32vw, 24rem);
+      font-size: clamp(12rem, 36vw, 28rem);
       font-style: italic;
       font-weight: 500;
       line-height: 0.78;
       color: #E07A60;
-      text-shadow: 0 24px 80px rgba(178,58,39,0.28);
+      text-shadow: 0 24px 90px rgba(178,58,39,0.34);
       opacity: 0;
-      transform: scale(0.92);
-      transition: opacity 1.1s cubic-bezier(.22,.61,.36,1), transform 1.2s cubic-bezier(.22,.61,.36,1);
+      transform: scale(0.9);
+      transition: opacity 0.9s cubic-bezier(.22,.61,.36,1), transform 1.1s cubic-bezier(.22,.61,.36,1);
     }
     .num3-cloud.is-in .num3-hero { opacity: 1; transform: scale(1); }
     .num3-cap {
       font-family: var(--font-serif);
-      font-size: clamp(0.86rem, 1.3vw, 1rem);
-      letter-spacing: 0.34em;
-      color: rgba(245,241,232,0.72);
-      margin-top: 14px;
+      font-size: clamp(0.84rem, 1.3vw, 1rem);
+      letter-spacing: 0.36em;
+      color: rgba(245,241,232,0.78);
+      margin-top: 16px;
       opacity: 0;
-      transform: translateY(12px);
-      transition: opacity 0.9s ease 0.55s, transform 0.9s ease 0.55s;
+      transform: translateY(10px);
+      transition: opacity 0.8s ease 0.45s, transform 0.8s ease 0.45s;
     }
     .num3-cloud.is-in .num3-cap { opacity: 1; transform: translateY(0); }
 
-    .cw-layer {
+    .eva-layer {
       position: absolute;
       inset: 0;
       z-index: 2;
       pointer-events: none;
+      overflow: hidden;
     }
-    .cw {
+    .eva-word {
       position: absolute;
-      left: var(--x);
-      top: var(--y);
-      transform: translate(-50%, -50%) translateY(18px);
+      left: var(--x, 50%);
+      top: var(--y, 50%);
+      transform: translate(-50%, -50%) scale(1.06);
       font-family: var(--font-serif);
-      font-size: clamp(0.92rem, var(--sz, 2vw), 2.4rem);
-      letter-spacing: 0.08em;
+      font-weight: 700;
+      font-size: clamp(2.4rem, var(--sz, 9vw), 9.5rem);
+      line-height: 0.95;
+      letter-spacing: -0.02em;
       white-space: nowrap;
-      color: var(--c, rgba(245,241,232,0.58));
+      color: #F5F1E8;
       opacity: 0;
-      transition: opacity 1.05s cubic-bezier(.22,.61,.36,1) var(--d, 0.2s),
-                  transform 1.15s cubic-bezier(.22,.61,.36,1) var(--d, 0.2s);
+      will-change: opacity, transform;
     }
-    .cw--en {
-      font-family: var(--font-latin);
-      font-style: italic;
-      letter-spacing: 0.14em;
-    }
-    .cw--red { color: rgba(224,122,96,0.78); }
-    .cw--gold { color: rgba(223,195,174,0.82); }
-    .cw--dim { color: rgba(245,241,232,0.28); }
-    .cw--mid { color: rgba(245,241,232,0.56); }
-    .cw--hi  { color: rgba(245,241,232,0.86); font-weight: 600; }
+    .eva-word--red { color: #E07A60; }
+    .eva-word--vert { writing-mode: vertical-rl; letter-spacing: 0.04em; }
 
-    .num3-cloud.is-in .cw {
-      opacity: 1;
-      transform: translate(-50%, -50%) translateY(0);
+    /* One-by-one dramatic flash-in, settling to haunting translucent ghost */
+    @keyframes evaPop {
+      0%   { opacity: 0;    transform: translate(-50%, -50%) scale(1.09); }
+      18%  { opacity: 0.62; transform: translate(-50%, -50%) scale(1.0); }
+      45%  { opacity: 0.48; transform: translate(-50%, -50%) scale(1.0); }
+      100% { opacity: var(--end-op, 0.16); transform: translate(-50%, -50%) scale(1.0); }
     }
-    /* Gentle floating drift after reveal */
-    @keyframes cwFloat {
-      0%, 100% { margin-top: 0; }
-      50% { margin-top: -8px; }
+    .num3-cloud.is-in .eva-word {
+      animation: evaPop 2.4s cubic-bezier(.16,1,.3,1) var(--d, 0s) forwards;
     }
-    .num3-cloud.is-in .cw--fl1 { animation: cwFloat 7s ease-in-out infinite 1.8s; }
-    .num3-cloud.is-in .cw--fl2 { animation: cwFloat 9s ease-in-out infinite 2.2s; }
-    .num3-cloud.is-in .cw--fl3 { animation: cwFloat 11s ease-in-out infinite 2.6s; }
-
     @media (max-width: 640px) {
-      .cw--hide-sm { display: none; }
-      .cw { font-size: clamp(0.8rem, calc(var(--sz, 2vw) * 1.35), 1.45rem); }
+      .eva-word { font-size: clamp(2rem, calc(var(--sz, 9vw) * 1.2), 4.6rem); }
     }
   </style>
 </head>
@@ -877,24 +870,16 @@
     <!-- =====================================
          FULLSCREEN: "3" の数字と浮かび上がる関連ワード
          ===================================== -->
-    <section class="num3-cloud bg-ink" id="three-world" data-bg="#141312" data-mode="dark" data-crumb="3という数字" data-rail="intro">
-      <div class="cw-layer" aria-hidden="true">
-        <span class="cw cw--hi cw--fl1"   style="--x:20%;--y:22%;--sz:3.1vw;--d:0.35s;">三枝</span>
-        <span class="cw cw--en cw--gold cw--fl2" style="--x:78%;--y:18%;--sz:2.6vw;--d:0.45s;">Three Trees</span>
-        <span class="cw cw--red cw--fl3"  style="--x:16%;--y:48%;--sz:2.4vw;--d:0.55s;">3人兄弟</span>
-        <span class="cw cw--hi cw--fl2"   style="--x:82%;--y:46%;--sz:2.9vw;--d:0.65s;">三番手</span>
-        <span class="cw cw--mid cw--fl1"  style="--x:24%;--y:78%;--sz:2.2vw;--d:0.75s;">3月生まれ</span>
-        <span class="cw cw--gold cw--fl3" style="--x:76%;--y:76%;--sz:2.5vw;--d:0.85s;">第三者</span>
-        <span class="cw cw--dim cw--fl2 cw--hide-sm" style="--x:48%;--y:14%;--sz:1.9vw;--d:0.92s;">Third Eye</span>
-        <span class="cw cw--mid cw--fl1"  style="--x:49%;--y:85%;--sz:2.1vw;--d:1.0s;">第三の目</span>
-        <span class="cw cw--en cw--dim cw--fl3 cw--hide-sm" style="--x:12%;--y:34%;--sz:1.6vw;--d:1.08s;">Position #3</span>
-        <span class="cw cw--red cw--fl2"  style="--x:88%;--y:31%;--sz:2.0vw;--d:1.14s;">ラグビー3番</span>
-        <span class="cw cw--dim cw--fl1 cw--hide-sm" style="--x:14%;--y:64%;--sz:1.75vw;--d:1.22s;">3つのフィールド</span>
-        <span class="cw cw--dim cw--fl3 cw--hide-sm" style="--x:86%;--y:62%;--sz:1.75vw;--d:1.28s;">3つのパワー</span>
-        <span class="cw cw--gold cw--fl1" style="--x:32%;--y:33%;--sz:1.7vw;--d:1.35s;">3歳</span>
-        <span class="cw cw--en cw--mid cw--fl2 cw--hide-sm" style="--x:69%;--y:32%;--sz:1.5vw;--d:1.4s;">March</span>
-        <span class="cw cw--mid cw--fl3 cw--hide-sm" style="--x:35%;--y:68%;--sz:1.6vw;--d:1.45s;">3つの枝</span>
-        <span class="cw cw--en cw--dim cw--fl1 cw--hide-sm" style="--x:66%;--y:67%;--sz:1.55vw;--d:1.5s;">3 Elements</span>
+    <section class="num3-cloud bg-ink" id="three-world" data-bg="#0B0A09" data-mode="dark" data-crumb="3という数字" data-rail="intro">
+      <div class="eva-layer" aria-hidden="true">
+        <span class="eva-word"            style="--x:24%;--y:17%;--sz:10vw;--d:0.25s;--end-op:0.18;">三枝</span>
+        <span class="eva-word eva-word--red" style="--x:72%;--y:24%;--sz:7.6vw;--d:0.85s;--end-op:0.2;">3人兄弟</span>
+        <span class="eva-word"            style="--x:34%;--y:38%;--sz:6.8vw;--d:1.45s;--end-op:0.15;">3月生まれ</span>
+        <span class="eva-word eva-word--red" style="--x:78%;--y:48%;--sz:9.5vw;--d:2.05s;--end-op:0.17;">3歳</span>
+        <span class="eva-word"            style="--x:22%;--y:62%;--sz:6.2vw;--d:2.65s;--end-op:0.16;">ラグビー3番</span>
+        <span class="eva-word"            style="--x:66%;--y:68%;--sz:8.4vw;--d:3.25s;--end-op:0.18;">三番手</span>
+        <span class="eva-word eva-word--red" style="--x:28%;--y:83%;--sz:8vw;--d:3.85s;--end-op:0.17;">第三者</span>
+        <span class="eva-word"            style="--x:72%;--y:87%;--sz:7vw;--d:4.45s;--end-op:0.18;">第三の目</span>
       </div>
 
       <div class="num3-center">
