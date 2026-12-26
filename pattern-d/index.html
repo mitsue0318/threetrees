@@ -563,7 +563,7 @@
     .float-up--d1 { transition-delay: 0.12s; }
     .float-up--d2 { transition-delay: 0.28s; }
 
-    /* Fullscreen edge-to-edge 3-branches canvas */
+    /* Fullscreen 3-branches canvas (overlap-proof on mobile & desktop) */
     .branches-canvas {
       position: relative;
       min-height: 100svh;
@@ -571,51 +571,71 @@
       overflow: hidden;
       display: flex;
       flex-direction: column;
-      justify-content: flex-start;
-      padding-top: 86px;
+      justify-content: space-between;
+      padding: 88px 0 30px;
       color: #F5F1E8;
     }
     .branches-canvas .branches-head {
       position: relative;
       z-index: 3;
       text-align: center;
-      padding: 0 var(--pad-x);
+      padding: 0 var(--pad-x) 16px;
     }
-    .branches-svg-full {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
+    .branches-stage {
+      position: relative;
       z-index: 2;
-      pointer-events: none;
+      flex: 1;
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0 12px;
+    }
+    .branches-svg {
+      display: block;
+      width: 100%;
+      height: auto;
+      max-height: 70svh;
+    }
+    .branches-svg--desktop { display: none; max-width: 1320px; }
+    .branches-svg--mobile  { display: block; max-width: 440px; }
+    @media (min-width: 768px) {
+      .branches-svg--desktop { display: block; }
+      .branches-svg--mobile  { display: none; }
     }
     .branch-stroke {
       fill: none;
       stroke-linecap: round;
       stroke-linejoin: round;
-      stroke-dasharray: 1400;
-      stroke-dashoffset: 1400;
-      transition: stroke-dashoffset 1.8s cubic-bezier(.22,.61,.36,1);
+      stroke-dasharray: 1200;
+      stroke-dashoffset: 1200;
+      transition: stroke-dashoffset 1.7s cubic-bezier(.22,.61,.36,1);
     }
-    .branches-canvas.is-in .bs-trunk { stroke-dashoffset: 0; transition-duration: 1.1s; }
-    .branches-canvas.is-in .bs-l { stroke-dashoffset: 0; transition-delay: 0.55s; }
-    .branches-canvas.is-in .bs-m { stroke-dashoffset: 0; transition-delay: 0.72s; }
-    .branches-canvas.is-in .bs-r { stroke-dashoffset: 0; transition-delay: 0.88s; }
-    .branches-canvas.is-in .bs-twig { stroke-dashoffset: 0; transition-delay: 1.25s; transition-duration: 1.2s; }
+    .branches-canvas.is-in .bs-trunk { stroke-dashoffset: 0; transition-duration: 1.0s; }
+    .branches-canvas.is-in .bs-l { stroke-dashoffset: 0; transition-delay: 0.45s; }
+    .branches-canvas.is-in .bs-m { stroke-dashoffset: 0; transition-delay: 0.65s; }
+    .branches-canvas.is-in .bs-r { stroke-dashoffset: 0; transition-delay: 0.85s; }
+    .branches-canvas.is-in .bs-twig { stroke-dashoffset: 0; transition-delay: 1.15s; transition-duration: 1.1s; }
     .b-node { opacity: 0; transition: opacity 0.8s ease; }
-    .branches-canvas.is-in .b-node--1 { opacity: 1; transition-delay: 1.45s; }
-    .branches-canvas.is-in .b-node--2 { opacity: 1; transition-delay: 1.65s; }
-    .branches-canvas.is-in .b-node--3 { opacity: 1; transition-delay: 1.85s; }
+    .branches-canvas.is-in .b-node--1 { opacity: 1; transition-delay: 1.35s; }
+    .branches-canvas.is-in .b-node--2 { opacity: 1; transition-delay: 1.55s; }
+    .branches-canvas.is-in .b-node--3 { opacity: 1; transition-delay: 1.75s; }
     .b-root-label {
       position: relative;
       z-index: 3;
-      margin-top: auto;
-      padding-bottom: 28px;
+      padding-top: 12px;
       text-align: center;
       font-family: var(--font-serif);
-      font-size: 0.9rem;
-      letter-spacing: 0.42em;
+      font-size: 0.88rem;
+      letter-spacing: 0.38em;
       color: rgba(245,241,232,0.72);
+    }
+
+    /* Fix slight right gap on parallax bg in mobile browsers */
+    .branches-canvas .parallax-bg {
+      inset: -8% -8%;
+      width: 116%;
+      height: 116%;
     }
 
     /* 1st / 2nd / 3rd clear triad list */
@@ -815,63 +835,82 @@
 
     <!-- 第一章 内: 三つの枝 (画面いっぱいSVG描画) -->
     <section class="branches-canvas reveal bg-forest" id="branches" data-bg="#121A16" data-mode="dark" data-crumb="第一章 — 三つの枝" data-rail="ch1">
-      <img class="parallax-bg" data-speed="0.14" src="./assets/campus.jpg" alt="朝の光が差し込む建築空間">
+      <img class="parallax-bg" data-speed="0.1" src="./assets/campus.jpg" alt="朝の光が差し込む建築空間">
       <div class="branches-scrim"></div>
       <div class="branches-head">
         <span class="label" style="color:var(--gold);">Three Trees</span>
         <h2><span class="nw">一本の幹から、</span><span class="nw">三つの枝へ。</span></h2>
       </div>
 
-      <svg class="branches-svg-full" viewBox="0 0 1440 820" preserveAspectRatio="xMidYMid slice" role="img" aria-label="画面全体に広がる一本の幹から、三番手、第三者、第三の目の三つの枝へ分かれるアニメーション">
-        <!-- Main trunk rising from bottom center -->
-        <path class="branch-stroke bs-trunk" d="M720 820 C720 710, 720 620, 720 510 C720 465, 720 445, 720 420" stroke="#DFC3AE" stroke-width="5"/>
-        <path class="branch-stroke bs-trunk" d="M708 820 C712 700, 715 615, 716 510" stroke="rgba(223,195,174,0.3)" stroke-width="1.5"/>
+      <div class="branches-stage">
+        <!-- Desktop SVG (wide) -->
+        <svg class="branches-svg branches-svg--desktop" viewBox="0 0 1200 560" preserveAspectRatio="xMidYMid meet" role="img" aria-label="一本の幹から、三番手、第三者、第三の目の三つの枝へ分かれる図">
+          <path class="branch-stroke bs-trunk" d="M600 550 C600 470, 600 400, 600 325" stroke="#DFC3AE" stroke-width="4.5"/>
+          <path class="branch-stroke bs-l" d="M600 340 C510 305, 360 265, 200 185" stroke="#DFC3AE" stroke-width="3"/>
+          <path class="branch-stroke bs-m" d="M600 325 C600 250, 600 190, 600 130" stroke="#DFC3AE" stroke-width="3"/>
+          <path class="branch-stroke bs-r" d="M600 340 C690 305, 840 265, 1000 185" stroke="#DFC3AE" stroke-width="3"/>
+          <path class="branch-stroke bs-twig" d="M405 268 C365 225, 340 185, 315 145" stroke="rgba(223,195,174,0.42)" stroke-width="1.3"/>
+          <path class="branch-stroke bs-twig" d="M600 225 C555 195, 520 165, 490 130" stroke="rgba(223,195,174,0.38)" stroke-width="1.2"/>
+          <path class="branch-stroke bs-twig" d="M600 225 C645 195, 680 165, 710 130" stroke="rgba(223,195,174,0.38)" stroke-width="1.2"/>
+          <path class="branch-stroke bs-twig" d="M795 268 C835 225, 860 185, 885 145" stroke="rgba(223,195,174,0.42)" stroke-width="1.3"/>
 
-        <!-- Left main branch: 三番手 -->
-        <path class="branch-stroke bs-l" d="M720 480 C620 440, 440 390, 220 275" stroke="#DFC3AE" stroke-width="3.4"/>
-        <!-- Center main branch: 第三者 -->
-        <path class="branch-stroke bs-m" d="M720 420 C720 340, 720 280, 720 215" stroke="#DFC3AE" stroke-width="3.4"/>
-        <!-- Right main branch: 第三の目 -->
-        <path class="branch-stroke bs-r" d="M720 480 C820 440, 1000 390, 1220 275" stroke="#DFC3AE" stroke-width="3.4"/>
+          <g class="b-node b-node--1">
+            <circle cx="600" cy="340" r="7" fill="#DFC3AE"/>
+            <circle cx="600" cy="340" r="16" fill="none" stroke="rgba(223,195,174,0.35)" stroke-width="1"/>
+          </g>
+          <g class="b-node b-node--1">
+            <circle cx="200" cy="185" r="30" fill="#B23A27" fill-opacity="0.28" stroke="#DFC3AE" stroke-width="1.5"/>
+            <circle cx="200" cy="185" r="7" fill="#B23A27"/>
+            <text x="200" y="132" text-anchor="middle" font-family="Shippori Mincho, serif" font-size="28" font-weight="600" fill="#F5F1E8">三番手</text>
+            <text x="200" y="96" text-anchor="middle" font-family="Cormorant Garamond, serif" font-size="14" letter-spacing="3.5" fill="#DFC3AE">01 — POSITION</text>
+          </g>
+          <g class="b-node b-node--2">
+            <circle cx="600" cy="130" r="30" fill="#1F3B30" fill-opacity="0.62" stroke="#DFC3AE" stroke-width="1.5"/>
+            <circle cx="600" cy="130" r="7" fill="#DFC3AE"/>
+            <text x="600" y="78" text-anchor="middle" font-family="Shippori Mincho, serif" font-size="28" font-weight="600" fill="#F5F1E8">第三者</text>
+            <text x="600" y="42" text-anchor="middle" font-family="Cormorant Garamond, serif" font-size="14" letter-spacing="3.5" fill="#DFC3AE">02 — STANCE</text>
+          </g>
+          <g class="b-node b-node--3">
+            <circle cx="1000" cy="185" r="30" fill="#DFC3AE" fill-opacity="0.22" stroke="#DFC3AE" stroke-width="1.5"/>
+            <circle cx="1000" cy="185" r="7" fill="#F5F1E8"/>
+            <text x="1000" y="132" text-anchor="middle" font-family="Shippori Mincho, serif" font-size="28" font-weight="600" fill="#F5F1E8">第三の目</text>
+            <text x="1000" y="96" text-anchor="middle" font-family="Cormorant Garamond, serif" font-size="14" letter-spacing="3.5" fill="#DFC3AE">03 — VISION</text>
+          </g>
+        </svg>
 
-        <!-- Organic subtle twigs -->
-        <path class="branch-stroke bs-twig" d="M470 382 C420 330, 385 280, 350 225" stroke="rgba(223,195,174,0.45)" stroke-width="1.4"/>
-        <path class="branch-stroke bs-twig" d="M350 335 C295 340, 235 355, 165 385" stroke="rgba(223,195,174,0.35)" stroke-width="1.2"/>
-        <path class="branch-stroke bs-twig" d="M720 315 C665 280, 625 250, 585 210" stroke="rgba(223,195,174,0.4)" stroke-width="1.3"/>
-        <path class="branch-stroke bs-twig" d="M720 305 C775 270, 815 245, 855 205" stroke="rgba(223,195,174,0.4)" stroke-width="1.3"/>
-        <path class="branch-stroke bs-twig" d="M970 382 C1020 330, 1055 280, 1090 225" stroke="rgba(223,195,174,0.45)" stroke-width="1.4"/>
-        <path class="branch-stroke bs-twig" d="M1090 335 C1145 340, 1205 355, 1275 385" stroke="rgba(223,195,174,0.35)" stroke-width="1.2"/>
+        <!-- Mobile SVG (vertical, all 3 branches clearly visible with zero overlap) -->
+        <svg class="branches-svg branches-svg--mobile" viewBox="0 0 420 520" preserveAspectRatio="xMidYMid meet" role="img" aria-label="一本の幹から、三番手、第三者、第三の目の三つの枝へ分かれる図">
+          <path class="branch-stroke bs-trunk" d="M210 510 C210 430, 210 365, 210 300" stroke="#DFC3AE" stroke-width="4"/>
+          <path class="branch-stroke bs-l" d="M210 305 C165 270, 118 242, 74 200" stroke="#DFC3AE" stroke-width="2.6"/>
+          <path class="branch-stroke bs-m" d="M210 300 C210 225, 210 170, 210 112" stroke="#DFC3AE" stroke-width="2.6"/>
+          <path class="branch-stroke bs-r" d="M210 305 C255 270, 302 242, 346 200" stroke="#DFC3AE" stroke-width="2.6"/>
+          <path class="branch-stroke bs-twig" d="M148 258 C134 222, 128 195, 126 168" stroke="rgba(223,195,174,0.4)" stroke-width="1.1"/>
+          <path class="branch-stroke bs-twig" d="M272 258 C286 222, 292 195, 294 168" stroke="rgba(223,195,174,0.4)" stroke-width="1.1"/>
 
-        <!-- Trunk fork node -->
-        <g class="b-node b-node--1">
-          <circle cx="720" cy="480" r="8" fill="#DFC3AE"/>
-          <circle cx="720" cy="480" r="18" fill="none" stroke="rgba(223,195,174,0.35)" stroke-width="1"/>
-        </g>
-
-        <!-- Node 1: 三番手 -->
-        <g class="b-node b-node--1">
-          <circle cx="220" cy="275" r="34" fill="#B23A27" fill-opacity="0.26" stroke="#DFC3AE" stroke-width="1.6"/>
-          <circle cx="220" cy="275" r="8" fill="#B23A27"/>
-          <text x="220" y="218" text-anchor="middle" font-family="Shippori Mincho, serif" font-size="30" font-weight="600" fill="#F5F1E8">三番手</text>
-          <text x="220" y="182" text-anchor="middle" font-family="Cormorant Garamond, serif" font-size="16" letter-spacing="4" fill="#DFC3AE">01 — POSITION</text>
-        </g>
-
-        <!-- Node 2: 第三者 -->
-        <g class="b-node b-node--2">
-          <circle cx="720" cy="215" r="34" fill="#1F3B30" fill-opacity="0.62" stroke="#DFC3AE" stroke-width="1.6"/>
-          <circle cx="720" cy="215" r="8" fill="#DFC3AE"/>
-          <text x="720" y="158" text-anchor="middle" font-family="Shippori Mincho, serif" font-size="30" font-weight="600" fill="#F5F1E8">第三者</text>
-          <text x="720" y="122" text-anchor="middle" font-family="Cormorant Garamond, serif" font-size="16" letter-spacing="4" fill="#DFC3AE">02 — STANCE</text>
-        </g>
-
-        <!-- Node 3: 第三の目 -->
-        <g class="b-node b-node--3">
-          <circle cx="1220" cy="275" r="34" fill="#DFC3AE" fill-opacity="0.2" stroke="#DFC3AE" stroke-width="1.6"/>
-          <circle cx="1220" cy="275" r="8" fill="#F5F1E8"/>
-          <text x="1220" y="218" text-anchor="middle" font-family="Shippori Mincho, serif" font-size="30" font-weight="600" fill="#F5F1E8">第三の目</text>
-          <text x="1220" y="182" text-anchor="middle" font-family="Cormorant Garamond, serif" font-size="16" letter-spacing="4" fill="#DFC3AE">03 — VISION</text>
-        </g>
-      </svg>
+          <g class="b-node b-node--1">
+            <circle cx="210" cy="305" r="6" fill="#DFC3AE"/>
+            <circle cx="210" cy="305" r="14" fill="none" stroke="rgba(223,195,174,0.35)" stroke-width="1"/>
+          </g>
+          <g class="b-node b-node--1">
+            <circle cx="74" cy="200" r="22" fill="#B23A27" fill-opacity="0.3" stroke="#DFC3AE" stroke-width="1.4"/>
+            <circle cx="74" cy="200" r="5.5" fill="#B23A27"/>
+            <text x="74" y="158" text-anchor="middle" font-family="Shippori Mincho, serif" font-size="20" font-weight="600" fill="#F5F1E8">三番手</text>
+            <text x="74" y="132" text-anchor="middle" font-family="Cormorant Garamond, serif" font-size="11" letter-spacing="2.2" fill="#DFC3AE">01</text>
+          </g>
+          <g class="b-node b-node--2">
+            <circle cx="210" cy="112" r="22" fill="#1F3B30" fill-opacity="0.68" stroke="#DFC3AE" stroke-width="1.4"/>
+            <circle cx="210" cy="112" r="5.5" fill="#DFC3AE"/>
+            <text x="210" y="70" text-anchor="middle" font-family="Shippori Mincho, serif" font-size="20" font-weight="600" fill="#F5F1E8">第三者</text>
+            <text x="210" y="44" text-anchor="middle" font-family="Cormorant Garamond, serif" font-size="11" letter-spacing="2.2" fill="#DFC3AE">02</text>
+          </g>
+          <g class="b-node b-node--3">
+            <circle cx="346" cy="200" r="22" fill="#DFC3AE" fill-opacity="0.22" stroke="#DFC3AE" stroke-width="1.4"/>
+            <circle cx="346" cy="200" r="5.5" fill="#F5F1E8"/>
+            <text x="346" y="158" text-anchor="middle" font-family="Shippori Mincho, serif" font-size="20" font-weight="600" fill="#F5F1E8">第三の目</text>
+            <text x="346" y="132" text-anchor="middle" font-family="Cormorant Garamond, serif" font-size="11" letter-spacing="2.2" fill="#DFC3AE">03</text>
+          </g>
+        </svg>
+      </div>
 
       <div class="b-root-label">三枝という一本の幹</div>
     </section>
@@ -923,6 +962,11 @@
 
         <span class="label">二 — 第三者</span>
         <h3 class="sec-h"><span class="nw">ハルピンがくれた、</span><br><span class="nw">遠慮しない視点</span></h3>
+        <ul class="triad-list stagger">
+          <li><span class="triad-badge">第一人者</span><span class="triad-desc"><strong>現場のスタッフ。</strong>「怒られたくない」「今さら聞けない」と本音を飲み込みがち。</span></li>
+          <li><span class="triad-badge">第二人者</span><span class="triad-desc"><strong>管理職・店長。</strong>「嫌われたくない」「辞められたら困る」と遠慮して伝えきれない。</span></li>
+          <li class="is-me"><span class="triad-badge">第三者</span><span class="triad-desc"><strong>僕の立ち位置。</strong>どちらの味方にも偏らず話を聞き、双方が受け取れる言葉にほどく人。</span></li>
+        </ul>
         <p class="essay-p">2008年、僕はあえて日本人の少ない中国・ハルピンへ半年間留学した。もともとの僕は、根っから人に気を使いがちで、我慢しがちな性格だった。でも、日本のような「丁寧・厳か」とは違う勢いのある街で、遠慮ばかりしていると本当に損をする。そこで僕は「言いたいことは言う、おかしなことはおかしいと言う」という軸を手に入れた。</p>
         <p class="essay-p">帰国後に働いたどの職場でも、似たような詰まり方を見た。スタッフは怒られたくないから本音を飲み込み、管理職は辞められたくないから遠慮して言い出せない。どちらも悪くないのに、言葉だけが宙に浮く。</p>
         <p class="essay-p">そこで役に立ったのが、ハルピンで覚えた「遠慮しないけれど、攻撃もしない」という距離感だった。どちらの味方にもなりすぎず、コンサルのような上から目線でもない<span class="mark">「第三者」</span>として間に立つ。それだけで、「そこ、こう整理したらお互い楽じゃない？」と風を通すことができる。</p>
