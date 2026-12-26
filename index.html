@@ -670,6 +670,27 @@ footer a{font-weight:700}
   padding:4px 12px;
   border-radius:999px;
 }
+
+/* === v16: Profile kanji+kana display & clean 3-card OFF-DUTY grid === */
+.profile-intro-card h2 .name-kanji{display:inline-block;margin-right:.2em}
+.profile-intro-card h2 .name-kana{
+  display:block;margin-top:6px;
+  font-size:clamp(.875rem,1.4vw,1rem);
+  font-weight:700;color:var(--muted);
+  font-family:var(--sans);letter-spacing:.04em;
+}
+.off-head{margin-top:38px;margin-bottom:14px}
+.off3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+@media (max-width:760px){.off3{grid-template-columns:1fr;gap:12px}}
+.off-card{
+  border:2px solid var(--ink);
+  background:var(--cream);
+  padding:20px 22px;
+  box-shadow:5px 5px 0 var(--teal-soft);
+}
+.off-card .off-num{display:block;color:var(--red-text);font-weight:700;letter-spacing:.1em;margin-bottom:4px}
+.off-card h4{margin:0 0 8px;font-size:1.08rem;color:var(--ink)}
+.off-card p{margin:0;color:var(--muted);font-size:.93rem;line-height:1.7}
 </style>
 <noscript><style>.reveal{opacity:1;transform:none}</style></noscript>
 </head>
@@ -1055,18 +1076,19 @@ footer a{font-weight:700}
   <div class="wrap">
     <div class="profile-intro-card reveal">
       <p class="sec-label mono" style="color:var(--red-text);margin:0 0 10px">PROFILE — 改めまして、自己紹介</p>
-      <h2>はじめまして。<br>ミツエと言います。</h2>
-      <p class="pi-lead">ここまで「3つの要素 → 3つのフィールド → 3つのパワー」と並べてきましたが、改めまして、<strong>みつえ よしはる（YOSHIHARU MITSUE）</strong>です。</p>
-      <p>愛知県瀬戸市生まれの1987年3月（早生まれ）。理屈っぽく見えて、意外とゲーム感覚で面白がるタイプ。接客や話すのは好きなのに、実は新しいコミュニティだと地味に人見知りします。</p>
-      <p>ここからは、そんな僕の<strong>中身・性格・強みの道具箱・オフの顔</strong>を、もう少しだけ砕けて紹介します。「あ、なんとなく合いそうだな」と思ってもらえたら嬉しいです。</p>
+      <h2>はじめまして。<br><span class="name-kanji">三枝 よしはる</span><span class="name-kana">（みつえ よしはる / YOSHIHARU MITSUE）</span></h2>
+      <p class="pi-lead">愛知県瀬戸市生まれの1987年3月（早生まれ）。</p>
+      <p>もともと根っから人に気を使いがちで、我慢しがちなタイプでした。でも大学時代の中国・ハルピン留学をきっかけに、<strong>「言いたいことは言う、おかしなことはおかしいと言う」</strong>という軸ができました。</p>
+      <p>AIに触れ始めたきっかけは、<strong>ゲーム感覚</strong>。PC黎明期世代の好奇心と、自分の「面倒くさがり」が合わさって、「現場で手が止まる作業をAIで楽にしたら面白い」と仕事に組み込むようになりました。</p>
+      <p>根っこにあるのは、大学事務時代から変わらない<strong>「つまらない話を、いかに面白く届けるか」</strong>という工夫と、少しだけ達観した視点。接客や話すのは好きだけど、新しいコミュニティでは地味に人見知りします。</p>
       <div class="pi-tags">
         <span>愛知県瀬戸市出身</span>
         <span>1987年3月（早生まれ）</span>
         <span>INTP-T（論理学者型）</span>
-        <span>サウナ・RIZIN・ゲーム</span>
+        <span>AI × ホスピタリティ</span>
       </div>
     </div>
-    <a class="next-link" href="#persona-sec">次は、INTP-T × 強みTop 5・道具箱へ →</a>
+    <a class="next-link" href="#persona-sec">次は、INTP-T × 強みTop 5・道具箱・オフの顔へ →</a>
   </div>
 </section>
 <section id="persona-sec" class="alt">
@@ -1117,7 +1139,27 @@ footer a{font-weight:700}
       <article class="tool reveal" data-num="④"><h3>適応性</h3><p>急な予定変更やトラブルにも、「今、どう動くか」にすぐ切り替えられる。</p></article>
       <article class="tool reveal" data-num="⑤"><h3>着想</h3><p>無関係に見えるもの同士をつなげて、ありふれたものをひっくり返す。</p></article>
     </div>
-    <p class="note reveal">オフは、格闘技（RIZIN）の現地観戦、個室サウナ、FPS／オープンワールドゲーム、Photoshop／Illustrator、それに同級生コンビのPodcast『うちの犬が蝉を食った（犬蝉）』。長い準備のすべてを15分にぶつける格闘技に震えて、静かにととのうサウナで整える。その往復が、僕のエンジンです。（3歳でトラックに轢かれて無傷だった、という珍エピソードもあります。補助輪だけ乗れなくなったけど。）</p>
+    <div class="off-head reveal">
+      <p class="mono" style="color:var(--teal);margin:0 0 6px">OFF-DUTY — 仕事の外にある3つの時間</p>
+      <h3 style="margin:0">オフの顔</h3>
+    </div>
+    <div class="off3 reveal">
+      <article class="off-card">
+        <span class="off-num mono">01</span>
+        <h4>格闘技観戦（RIZIN）</h4>
+        <p>2019年頃から月1ペースで現地観戦。2021年からは毎年大晦日も現地へ。長い準備をわずか15分（早ければ1分）にぶつける姿にリスペクト。</p>
+      </article>
+      <article class="off-card">
+        <span class="off-num mono">02</span>
+        <h4>ゲーム</h4>
+        <p>昔からFPS系が好きで、最近はオープンワールドのTPSに夢中（『GTA6』『サイバーパンク』など）。AIを触り始めたきっかけも、このゲーム感覚。</p>
+      </article>
+      <article class="off-card">
+        <span class="off-num mono">03</span>
+        <h4>Podcast『犬蝉』</h4>
+        <p>同級生コンビで配信中のPodcast『うちの犬が蝉を食った』。肩の力を抜いて喋る、素の僕に近い場所。</p>
+      </article>
+    </div>
     <a class="next-link" href="#gap-zukan">次は、表と裏をひっくり返す「ギャップ図鑑」へ →</a>
   </div>
 </section>
