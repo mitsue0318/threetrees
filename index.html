@@ -643,6 +643,33 @@ footer a{font-weight:700}
 .fc-list--light{color:#EFECE4}
 .fc-list--light li::marker{color:var(--yellow)}
 .fc-list--light strong{color:var(--yellow)}
+
+/* === v15: Friendly Profile intro section right after 3 POWERS & AI === */
+.profile-intro-sec{background:var(--white);border-top:2px solid var(--ink)}
+.profile-intro-card{
+  border:2px solid var(--ink);
+  background:var(--cream);
+  padding:clamp(28px,4.5vw,48px);
+  box-shadow:8px 8px 0 var(--yellow);
+  max-width:860px;
+}
+.profile-intro-card h2{margin:0 0 18px;font-size:clamp(1.75rem,3.6vw,2.6rem);line-height:1.25}
+.profile-intro-card p{margin:0 0 14px;color:var(--muted);line-height:1.85;font-size:clamp(.98rem,1.2vw,1.05rem)}
+.profile-intro-card .pi-lead{color:var(--ink);font-weight:700;font-size:clamp(1.04rem,1.4vw,1.16rem)}
+.profile-intro-card .pi-lead strong,.profile-intro-card strong{
+  color:var(--ink);
+  background:linear-gradient(transparent 66%,var(--yellow) 66%);
+}
+.pi-tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+.pi-tags span{
+  border:1.5px solid var(--ink);
+  background:var(--white);
+  color:var(--ink);
+  font-size:.875rem;
+  font-weight:700;
+  padding:4px 12px;
+  border-radius:999px;
+}
 </style>
 <noscript><style>.reveal{opacity:1;transform:none}</style></noscript>
 </head>
@@ -663,9 +690,9 @@ footer a{font-weight:700}
     <nav aria-label="ページ内目次">
       <a href="#elements">1. 3つの要素</a>
       <a href="#fields">2. 3つの現場</a>
-      <a href="#gap-zukan">ギャップ図鑑</a>
-      <a href="#persona-sec">性格・道具箱</a>
       <a href="#powers">3. 3つのパワー</a>
+      <a href="#profile">自己紹介</a>
+      <a href="#persona-sec">性格・道具箱</a>
       <a href="#menu">ご相談</a>
       <a href="#qa">本音Q&amp;A</a>
       <a class="cta" href="#contact">相談する →</a>
@@ -684,10 +711,11 @@ footer a{font-weight:700}
   </div>
   <nav class="drawer-nav" aria-label="モバイル目次">
     <a href="#elements"><span class="drawer-num">1</span>3つの要素（三番手・第三者・第三の目）</a>
-    <a href="#fields"><span class="drawer-num">2</span>3つのフィールド（経歴・自己紹介）</a>
-    <a href="#gap-zukan"><span class="drawer-num">↳</span>ギャップ図鑑（6枚）</a>
-    <a href="#persona-sec"><span class="drawer-num">↳</span>性格グラフ・強みの道具箱</a>
+    <a href="#fields"><span class="drawer-num">2</span>3つのフィールド（経歴）</a>
     <a href="#powers"><span class="drawer-num">3</span>3つのパワー（言葉・仕組み・AI）</a>
+    <a href="#profile"><span class="drawer-num">P</span>はじめまして（自己紹介）</a>
+    <a href="#persona-sec"><span class="drawer-num">↳</span>INTP-T・強みの道具箱</a>
+    <a href="#gap-zukan"><span class="drawer-num">↳</span>ギャップ図鑑（6枚）</a>
     <a href="#menu"><span class="drawer-num">★</span>こんなご相談、待ってます（3つ）</a>
     <a href="#qa"><span class="drawer-num">Q</span>本音Q&amp;A（5問）</a>
     <a href="#next"><span class="drawer-num">→</span>次の舞台・北海道三笠</a>
@@ -907,7 +935,7 @@ footer a{font-weight:700}
 <section id="fields">
   <div class="wrap">
     <div class="sec-head reveal">
-      <p class="sec-label mono">STAGE 2 / 3 — 3 FIELDS（自己紹介）</p>
+      <p class="sec-label mono">STAGE 2 / 3 — 3 FIELDS</p>
       <h2>僕が経験してきた、<br>3つのフィールド。</h2>
       <p class="lead">愛知県瀬戸市で育ち、高校ラグビー部や中国・ハルピン留学を経て3つの現場へ。大学事務・ジム・個室サウナ、形は変わってもやってきたのは「言えない・聞けない」をほどき、現場を回りやすくすることです。</p>
     </div>
@@ -960,112 +988,9 @@ footer a{font-weight:700}
         </div>
       </article>
     </div>
-    <a class="next-link" href="#gap-zukan">次は、この中身を知る「ギャップ図鑑」へ →</a>
+    <a class="next-link" href="#powers">次は第3章、現場で磨いた「3つのパワー」へ →</a>
   </div>
 </section>
-<section id="gap-zukan" class="alt">
-  <div class="wrap">
-    <div class="sec-head reveal">
-      <p class="sec-label mono">Interlude — Gap Zukan</p>
-      <h2>ギャップ図鑑</h2>
-      <p class="lead">ここまで仕事での「三つの顔」を話してきました。ここからは、その中身である僕自身の話。まずはギャップから、気になるカードをめくってみてください。</p>
-    </div>
-    <div class="flip-tools"><button type="button" class="flip-all" id="flipAll">すべて裏返す</button></div>
-    <div class="flip-grid" id="flipGrid">
-<button type="button" class="flip" data-flipped="false" aria-pressed="false" aria-label="ギャップ1：接客が得意。ひっくり返すと地味に人見知り">
-      <span class="flip-inner">
-        <span class="face front"><span class="tag">GAP 01 — 接客 / コミュニケーション</span><span class="face-title">接客が得意</span><p>お店で話すのは平気です。初対面のお客さんでも、ちょっとした一言で距離を縮めるのが得意なんですよね。</p><span class="hint" style="align-self:flex-end">ひっくり返す →</span></span>
-        <span class="face back"><span class="tag">REAL SIDE 01</span><span class="face-title">地味に人見知り</span><p>新しいコミュニティに入ると、地味に人見知りを発揮します。でもそのおかげで、お客さんの緊張がわかるセンサーになってくれています。</p><span class="hint" style="align-self:flex-end">← 表に戻す</span></span>
-      </span>
-    </button>
-<button type="button" class="flip" data-flipped="false" aria-pressed="false" aria-label="ギャップ2：論理のINTP。ひっくり返すと感情に寄り添う">
-      <span class="flip-inner">
-        <span class="face front"><span class="tag">GAP 02 — 思考 / ホスピタリティ</span><span class="face-title">論理のINTP</span><p>「なぜそうなるのか？」の因果関係を追いかけるのが大好きなINTPです。</p><span class="hint" style="align-self:flex-end">ひっくり返す →</span></span>
-        <span class="face back"><span class="tag">REAL SIDE 02</span><span class="face-title">感情に寄り添う</span><p>ただ冷たく割り切るんじゃなくて、一人ひとりの違いや現場の空気を面白がるタイプだと思っています。</p><span class="hint" style="align-self:flex-end">← 表に戻す</span></span>
-      </span>
-    </button>
-<button type="button" class="flip" data-flipped="false" aria-pressed="false" aria-label="ギャップ3：面倒くさがり。ひっくり返すと徹底的に仕組み化">
-      <span class="flip-inner">
-        <span class="face front"><span class="tag">GAP 03 — 働き方 / AI活用</span><span class="face-title">面倒くさがり</span><p>正直、面倒くさがりで先延ばし癖も飽き性もあります。</p><span class="hint" style="align-self:flex-end">ひっくり返す →</span></span>
-        <span class="face back"><span class="tag">REAL SIDE 03</span><span class="face-title">徹底的に仕組み化</span><p>だから昔からExcel関数もAIも、原動力はいつも「自分が楽をするため」。その方が現場も回りやすくなるんですよね。</p><span class="hint" style="align-self:flex-end">← 表に戻す</span></span>
-      </span>
-    </button>
-<button type="button" class="flip" data-flipped="false" aria-pressed="false" aria-label="ギャップ4：真面目な元大学事務。ひっくり返すとハルピンで我慢をやめた">
-      <span class="flip-inner">
-        <span class="face front"><span class="tag">GAP 04 — キャリア / 原体験</span><span class="face-title">真面目な元大学事務</span><p>根は気遣いしがちで我慢しがちな性格でした。大学事務の地味で大事な仕事が土台です。</p><span class="hint" style="align-self:flex-end">ひっくり返す →</span></span>
-        <span class="face back"><span class="tag">REAL SIDE 04</span><span class="face-title">ハルピンで我慢をやめた</span><p>中国・ハルピンへの半年留学で「遠慮ばかりしてると損をする」と気づき、おかしなことはおかしいと言う軸ができました。</p><span class="hint" style="align-self:flex-end">← 表に戻す</span></span>
-      </span>
-    </button>
-<button type="button" class="flip" data-flipped="false" aria-pressed="false" aria-label="ギャップ5：格闘技の15分に震える。ひっくり返すと平和なサウナ好き">
-      <span class="flip-inner">
-        <span class="face front"><span class="tag">GAP 05 — オフ / カルチャー</span><span class="face-title">格闘技の15分に震える</span><p>長い準備のすべてをたった15分にぶつける格闘技（RIZIN）は、2019年から月1ペースで現地観戦。大晦日も欠かしません。</p><span class="hint" style="align-self:flex-end">ひっくり返す →</span></span>
-        <span class="face back"><span class="tag">REAL SIDE 05</span><span class="face-title">平和なサウナ好き</span><p>その一方、静かにととのう個室サウナも大好きです。熱さと静けさ、両方あるのがちょうどいいんですよね。</p><span class="hint" style="align-self:flex-end">← 表に戻す</span></span>
-      </span>
-    </button>
-<button type="button" class="flip" data-flipped="false" aria-pressed="false" aria-label="ギャップ6：SNSの発信がつまらない。ひっくり返すとリプライがめちゃくちゃ面白い">
-      <span class="flip-inner">
-        <span class="face front"><span class="tag">GAP 06 — SNS / 発信</span><span class="face-title">SNSの発信がつまらない</span><p>Xでは「オリジナルの投稿は面白くない」とよく言われます。主役として発信するのは、あまり得意じゃないんですよね。</p><span class="hint" style="align-self:flex-end">ひっくり返す →</span></span>
-        <span class="face back"><span class="tag">REAL SIDE 06</span><span class="face-title">リプライがめちゃくちゃ面白い</span><p>その代わり「リプライがすごく面白い」と言われます。主役ではなく、反応して面白くする。それも三番手の形です。</p><span class="hint" style="align-self:flex-end">← 表に戻す</span></span>
-      </span>
-    </button>
-    </div>
-    <a class="next-link" href="#persona-sec">中身はだいたい、こんな感じです（性格と道具箱）→</a>
-  </div>
-</section>
-<section id="persona-sec" class="alt">
-  <div class="wrap">
-    <div class="sec-head reveal">
-      <p class="sec-label mono">05 — Personality, Toolbox &amp; Off-Duty</p>
-      <h2>性格・強みの道具箱・<br>オフの顔。</h2>
-      <p class="lead">数値は検査の公式スコアではなく、結果をもとにした自己理解のイメージです。「性格合いそうだな」と思ってもらえたら嬉しいです。</p>
-    </div>
-    <div class="persona bars reveal" id="persona" style="margin-top:0">
-      <p class="mono" style="color:var(--teal)">INTP-T × CliftonStrengths®</p>
-      <h3>INTP-T × 強みTop 5</h3>
-      <p class="sub">思考のクセと、現場でよく使っている上位5つの資質です。</p>
-      <div class="persona-grid">
-        <div>
-          <h4>INTP-T（論理学者型）の傾向</h4>
-          <div class="axis" style="--w:78%"><div class="labels"><span>外向</span><b>内向寄り</b></div><div class="track"><div class="fill"></div><div class="dot"></div></div></div>
-          <div class="axis" style="--w:72%"><div class="labels"><span>感覚</span><b>直観寄り</b></div><div class="track"><div class="fill"></div><div class="dot"></div></div></div>
-          <div class="axis" style="--w:60%"><div class="labels"><span>感情</span><b>思考寄り（でも寄り添う）</b></div><div class="track"><div class="fill"></div><div class="dot"></div></div></div>
-          <div class="axis" style="--w:70%"><div class="labels"><span>判断</span><b>知覚寄り・柔軟</b></div><div class="track"><div class="fill"></div><div class="dot"></div></div></div>
-          <div class="axis" style="--w:76%"><div class="labels"><span>自己主張</span><b>慎重（T）</b></div><div class="track"><div class="fill"></div><div class="dot"></div></div></div>
-        </div>
-        <div>
-          <h4>CliftonStrengths Top 5</h4>
-          <div class="strength" style="--w:100%"><div class="labels"><span>01</span>慎重さ</div><div class="track"><div class="fill"></div></div></div>
-          <div class="strength" style="--w:92%"><div class="labels"><span>02</span>個別化</div><div class="track"><div class="fill"></div></div></div>
-          <div class="strength" style="--w:86%"><div class="labels"><span>03</span>学習欲</div><div class="track"><div class="fill"></div></div></div>
-          <div class="strength" style="--w:80%"><div class="labels"><span>04</span>適応性</div><div class="track"><div class="fill"></div></div></div>
-          <div class="strength" style="--w:74%"><div class="labels"><span>05</span>着想</div><div class="track"><div class="fill"></div></div></div>
-        </div>
-      </div>
-      <div class="compat">
-        <span>地味な仕事を面白くしたい人</span>
-        <span>知ったかぶりが苦手な人</span>
-        <span>AIと現場の間をつなぎたい人</span>
-      </div>
-      <p class="note">一見クールで冷静、実は知的好奇心の塊。まず慎重にリスクを測り、一人ひとりの違いを面白がり、知らないことを学ぶ過程そのものを楽しむタイプです。</p>
-    </div>
-    <div class="tools-head reveal">
-      <p class="mono" style="color:var(--red-text)">Toolbox — 強みという道具箱</p>
-      <h3>強みは、道具として使います。</h3>
-      <p>上のTop 5が、現場ではどういう道具になるかを短くまとめました。</p>
-    </div>
-    <div class="tools">
-      <article class="tool reveal" data-num="①"><h3>慎重さ（リスクの先読み）</h3><p>表面下のリスクを見て、無駄を減らす。聞くことが多く、口は堅い方です。</p></article>
-      <article class="tool reveal" data-num="②"><h3>個別化</h3><p>人をひとくくりにせず、一人ひとりの違いや「なぜそう動くか」を観察する。</p></article>
-      <article class="tool reveal" data-num="③"><h3>学習欲</h3><p>「知らない→できる」に変わる過程そのものが面白い。同じ繰り返しには飽きやすい。</p></article>
-      <article class="tool reveal" data-num="④"><h3>適応性</h3><p>急な予定変更やトラブルにも、「今、どう動くか」にすぐ切り替えられる。</p></article>
-      <article class="tool reveal" data-num="⑤"><h3>着想</h3><p>無関係に見えるもの同士をつなげて、ありふれたものをひっくり返す。</p></article>
-    </div>
-    <p class="note reveal">オフは、格闘技（RIZIN）の現地観戦、個室サウナ、FPS／オープンワールドゲーム、Photoshop／Illustrator、それに同級生コンビのPodcast『うちの犬が蝉を食った（犬蝉）』。長い準備のすべてを15分にぶつける格闘技に震えて、静かにととのうサウナで整える。その往復が、僕のエンジンです。（3歳でトラックに轢かれて無傷だった、という珍エピソードもあります。補助輪だけ乗れなくなったけど。）</p>
-    <a class="next-link" href="#powers">次は第3章、僕の「3つのパワー」へ →</a>
-  </div>
-</section>
-
-<!-- STAGE 3: 3 POWERS & AI PARTNER -->
 <section id="powers">
   <div class="wrap">
     <div class="sec-head reveal">
@@ -1123,7 +1048,126 @@ footer a{font-weight:700}
     </div>
     
     </div>
-    <a class="next-link" style="color:var(--yellow)" href="#menu">ここまでを踏まえて、3つのご相談へ →</a>
+    <a class="next-link" style="color:var(--yellow)" href="#profile">改めまして、自己紹介（はじめまして、ミツエです）→</a>
+  </div>
+</section>
+<section id="profile" class="profile-intro-sec">
+  <div class="wrap">
+    <div class="profile-intro-card reveal">
+      <p class="sec-label mono" style="color:var(--red-text);margin:0 0 10px">PROFILE — 改めまして、自己紹介</p>
+      <h2>はじめまして。<br>ミツエと言います。</h2>
+      <p class="pi-lead">ここまで「3つの要素 → 3つのフィールド → 3つのパワー」と並べてきましたが、改めまして、<strong>みつえ よしはる（YOSHIHARU MITSUE）</strong>です。</p>
+      <p>愛知県瀬戸市生まれの1987年3月（早生まれ）。理屈っぽく見えて、意外とゲーム感覚で面白がるタイプ。接客や話すのは好きなのに、実は新しいコミュニティだと地味に人見知りします。</p>
+      <p>ここからは、そんな僕の<strong>中身・性格・強みの道具箱・オフの顔</strong>を、もう少しだけ砕けて紹介します。「あ、なんとなく合いそうだな」と思ってもらえたら嬉しいです。</p>
+      <div class="pi-tags">
+        <span>愛知県瀬戸市出身</span>
+        <span>1987年3月（早生まれ）</span>
+        <span>INTP-T（論理学者型）</span>
+        <span>サウナ・RIZIN・ゲーム</span>
+      </div>
+    </div>
+    <a class="next-link" href="#persona-sec">次は、INTP-T × 強みTop 5・道具箱へ →</a>
+  </div>
+</section>
+<section id="persona-sec" class="alt">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <p class="sec-label mono">PROFILE 01 — Personality, Toolbox &amp; Off-Duty</p>
+      <h2>性格・強みの道具箱・<br>オフの顔。</h2>
+      <p class="lead">数値は検査の公式スコアではなく、結果をもとにした自己理解のイメージです。「性格合いそうだな」と思ってもらえたら嬉しいです。</p>
+    </div>
+    <div class="persona bars reveal" id="persona" style="margin-top:0">
+      <p class="mono" style="color:var(--teal)">INTP-T × CliftonStrengths®</p>
+      <h3>INTP-T × 強みTop 5</h3>
+      <p class="sub">思考のクセと、現場でよく使っている上位5つの資質です。</p>
+      <div class="persona-grid">
+        <div>
+          <h4>INTP-T（論理学者型）の傾向</h4>
+          <div class="axis" style="--w:78%"><div class="labels"><span>外向</span><b>内向寄り</b></div><div class="track"><div class="fill"></div><div class="dot"></div></div></div>
+          <div class="axis" style="--w:72%"><div class="labels"><span>感覚</span><b>直観寄り</b></div><div class="track"><div class="fill"></div><div class="dot"></div></div></div>
+          <div class="axis" style="--w:60%"><div class="labels"><span>感情</span><b>思考寄り（でも寄り添う）</b></div><div class="track"><div class="fill"></div><div class="dot"></div></div></div>
+          <div class="axis" style="--w:70%"><div class="labels"><span>判断</span><b>知覚寄り・柔軟</b></div><div class="track"><div class="fill"></div><div class="dot"></div></div></div>
+          <div class="axis" style="--w:76%"><div class="labels"><span>自己主張</span><b>慎重（T）</b></div><div class="track"><div class="fill"></div><div class="dot"></div></div></div>
+        </div>
+        <div>
+          <h4>CliftonStrengths Top 5</h4>
+          <div class="strength" style="--w:100%"><div class="labels"><span>01</span>慎重さ</div><div class="track"><div class="fill"></div></div></div>
+          <div class="strength" style="--w:92%"><div class="labels"><span>02</span>個別化</div><div class="track"><div class="fill"></div></div></div>
+          <div class="strength" style="--w:86%"><div class="labels"><span>03</span>学習欲</div><div class="track"><div class="fill"></div></div></div>
+          <div class="strength" style="--w:80%"><div class="labels"><span>04</span>適応性</div><div class="track"><div class="fill"></div></div></div>
+          <div class="strength" style="--w:74%"><div class="labels"><span>05</span>着想</div><div class="track"><div class="fill"></div></div></div>
+        </div>
+      </div>
+      <div class="compat">
+        <span>地味な仕事を面白くしたい人</span>
+        <span>知ったかぶりが苦手な人</span>
+        <span>AIと現場の間をつなぎたい人</span>
+      </div>
+      <p class="note">一見クールで冷静、実は知的好奇心の塊。まず慎重にリスクを測り、一人ひとりの違いを面白がり、知らないことを学ぶ過程そのものを楽しむタイプです。</p>
+    </div>
+    <div class="tools-head reveal">
+      <p class="mono" style="color:var(--red-text)">Toolbox — 強みという道具箱</p>
+      <h3>強みは、道具として使います。</h3>
+      <p>上のTop 5が、現場ではどういう道具になるかを短くまとめました。</p>
+    </div>
+    <div class="tools">
+      <article class="tool reveal" data-num="①"><h3>慎重さ（リスクの先読み）</h3><p>表面下のリスクを見て、無駄を減らす。聞くことが多く、口は堅い方です。</p></article>
+      <article class="tool reveal" data-num="②"><h3>個別化</h3><p>人をひとくくりにせず、一人ひとりの違いや「なぜそう動くか」を観察する。</p></article>
+      <article class="tool reveal" data-num="③"><h3>学習欲</h3><p>「知らない→できる」に変わる過程そのものが面白い。同じ繰り返しには飽きやすい。</p></article>
+      <article class="tool reveal" data-num="④"><h3>適応性</h3><p>急な予定変更やトラブルにも、「今、どう動くか」にすぐ切り替えられる。</p></article>
+      <article class="tool reveal" data-num="⑤"><h3>着想</h3><p>無関係に見えるもの同士をつなげて、ありふれたものをひっくり返す。</p></article>
+    </div>
+    <p class="note reveal">オフは、格闘技（RIZIN）の現地観戦、個室サウナ、FPS／オープンワールドゲーム、Photoshop／Illustrator、それに同級生コンビのPodcast『うちの犬が蝉を食った（犬蝉）』。長い準備のすべてを15分にぶつける格闘技に震えて、静かにととのうサウナで整える。その往復が、僕のエンジンです。（3歳でトラックに轢かれて無傷だった、という珍エピソードもあります。補助輪だけ乗れなくなったけど。）</p>
+    <a class="next-link" href="#gap-zukan">次は、表と裏をひっくり返す「ギャップ図鑑」へ →</a>
+  </div>
+</section>
+<section id="gap-zukan" class="alt">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <p class="sec-label mono">PROFILE 02 — Gap Zukan</p>
+      <h2>ギャップ図鑑</h2>
+      <p class="lead">ここまで仕事での「三つの顔」を話してきました。ここからは、その中身である僕自身の話。まずはギャップから、気になるカードをめくってみてください。</p>
+    </div>
+    <div class="flip-tools"><button type="button" class="flip-all" id="flipAll">すべて裏返す</button></div>
+    <div class="flip-grid" id="flipGrid">
+<button type="button" class="flip" data-flipped="false" aria-pressed="false" aria-label="ギャップ1：接客が得意。ひっくり返すと地味に人見知り">
+      <span class="flip-inner">
+        <span class="face front"><span class="tag">GAP 01 — 接客 / コミュニケーション</span><span class="face-title">接客が得意</span><p>お店で話すのは平気です。初対面のお客さんでも、ちょっとした一言で距離を縮めるのが得意なんですよね。</p><span class="hint" style="align-self:flex-end">ひっくり返す →</span></span>
+        <span class="face back"><span class="tag">REAL SIDE 01</span><span class="face-title">地味に人見知り</span><p>新しいコミュニティに入ると、地味に人見知りを発揮します。でもそのおかげで、お客さんの緊張がわかるセンサーになってくれています。</p><span class="hint" style="align-self:flex-end">← 表に戻す</span></span>
+      </span>
+    </button>
+<button type="button" class="flip" data-flipped="false" aria-pressed="false" aria-label="ギャップ2：論理のINTP。ひっくり返すと感情に寄り添う">
+      <span class="flip-inner">
+        <span class="face front"><span class="tag">GAP 02 — 思考 / ホスピタリティ</span><span class="face-title">論理のINTP</span><p>「なぜそうなるのか？」の因果関係を追いかけるのが大好きなINTPです。</p><span class="hint" style="align-self:flex-end">ひっくり返す →</span></span>
+        <span class="face back"><span class="tag">REAL SIDE 02</span><span class="face-title">感情に寄り添う</span><p>ただ冷たく割り切るんじゃなくて、一人ひとりの違いや現場の空気を面白がるタイプだと思っています。</p><span class="hint" style="align-self:flex-end">← 表に戻す</span></span>
+      </span>
+    </button>
+<button type="button" class="flip" data-flipped="false" aria-pressed="false" aria-label="ギャップ3：面倒くさがり。ひっくり返すと徹底的に仕組み化">
+      <span class="flip-inner">
+        <span class="face front"><span class="tag">GAP 03 — 働き方 / AI活用</span><span class="face-title">面倒くさがり</span><p>正直、面倒くさがりで先延ばし癖も飽き性もあります。</p><span class="hint" style="align-self:flex-end">ひっくり返す →</span></span>
+        <span class="face back"><span class="tag">REAL SIDE 03</span><span class="face-title">徹底的に仕組み化</span><p>だから昔からExcel関数もAIも、原動力はいつも「自分が楽をするため」。その方が現場も回りやすくなるんですよね。</p><span class="hint" style="align-self:flex-end">← 表に戻す</span></span>
+      </span>
+    </button>
+<button type="button" class="flip" data-flipped="false" aria-pressed="false" aria-label="ギャップ4：真面目な元大学事務。ひっくり返すとハルピンで我慢をやめた">
+      <span class="flip-inner">
+        <span class="face front"><span class="tag">GAP 04 — キャリア / 原体験</span><span class="face-title">真面目な元大学事務</span><p>根は気遣いしがちで我慢しがちな性格でした。大学事務の地味で大事な仕事が土台です。</p><span class="hint" style="align-self:flex-end">ひっくり返す →</span></span>
+        <span class="face back"><span class="tag">REAL SIDE 04</span><span class="face-title">ハルピンで我慢をやめた</span><p>中国・ハルピンへの半年留学で「遠慮ばかりしてると損をする」と気づき、おかしなことはおかしいと言う軸ができました。</p><span class="hint" style="align-self:flex-end">← 表に戻す</span></span>
+      </span>
+    </button>
+<button type="button" class="flip" data-flipped="false" aria-pressed="false" aria-label="ギャップ5：格闘技の15分に震える。ひっくり返すと平和なサウナ好き">
+      <span class="flip-inner">
+        <span class="face front"><span class="tag">GAP 05 — オフ / カルチャー</span><span class="face-title">格闘技の15分に震える</span><p>長い準備のすべてをたった15分にぶつける格闘技（RIZIN）は、2019年から月1ペースで現地観戦。大晦日も欠かしません。</p><span class="hint" style="align-self:flex-end">ひっくり返す →</span></span>
+        <span class="face back"><span class="tag">REAL SIDE 05</span><span class="face-title">平和なサウナ好き</span><p>その一方、静かにととのう個室サウナも大好きです。熱さと静けさ、両方あるのがちょうどいいんですよね。</p><span class="hint" style="align-self:flex-end">← 表に戻す</span></span>
+      </span>
+    </button>
+<button type="button" class="flip" data-flipped="false" aria-pressed="false" aria-label="ギャップ6：SNSの発信がつまらない。ひっくり返すとリプライがめちゃくちゃ面白い">
+      <span class="flip-inner">
+        <span class="face front"><span class="tag">GAP 06 — SNS / 発信</span><span class="face-title">SNSの発信がつまらない</span><p>Xでは「オリジナルの投稿は面白くない」とよく言われます。主役として発信するのは、あまり得意じゃないんですよね。</p><span class="hint" style="align-self:flex-end">ひっくり返す →</span></span>
+        <span class="face back"><span class="tag">REAL SIDE 06</span><span class="face-title">リプライがめちゃくちゃ面白い</span><p>その代わり「リプライがすごく面白い」と言われます。主役ではなく、反応して面白くする。それも三番手の形です。</p><span class="hint" style="align-self:flex-end">← 表に戻す</span></span>
+      </span>
+    </button>
+    </div>
+    <a class="next-link" href="#menu">ここまでを踏まえて、こんなご相談（3つ）へ →</a>
   </div>
 </section>
 
