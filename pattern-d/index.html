@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>退屈を、ひっくり返す。 | 三枝 祥栄 — Pattern D</title>
-  <meta name="description" content="CHAPTER 01〜05 × ACT構成。三番手 × 第三者 × 第三の目。現場の「言えない」をほどく、三枝祥栄（ミツエ）のスクロールする読み物。">
+  <title>退屈を、ひっくり返す。 — ロングインタビュー | 三枝 祥栄（ミツエ）</title>
+  <meta name="description" content="大学職員、ジム、個室サウナ「ロウリュランド」、そして北海道・三笠「湯の元温泉旅館」へ。三枝祥栄（ミツエ）のインタビュー記事ベースのスクロールする読み物。">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Noto+Sans+JP:wght@300;400;500;700&family=Shippori+Mincho:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -14,10 +14,10 @@
       --paper-alt: #ECE6DA;
       --paper-card: #FCFBF8;
       --ink: #171614;
-      --ink-soft: #524E46;
-      --ink-faint: #847E73;
-      --rule: #D4CBBC;
-      --rule-dark: #A79C8A;
+      --ink-soft: #4F4B43;
+      --ink-faint: #817B70;
+      --rule: #D3CABA;
+      --rule-dark: #A59A88;
       --accent-green: #1F3B30;
       --accent-red: #B23A27;
       --gold: #DFC3AE;
@@ -25,7 +25,7 @@
       --font-serif: 'Shippori Mincho', 'Hiragino Mincho ProN', 'Yu Mincho', serif;
       --font-latin: 'Cormorant Garamond', Georgia, serif;
       --font-sans: 'Noto Sans JP', -apple-system, BlinkMacSystemFont, sans-serif;
-      --max-w: 1200px;
+      --max-w: 1180px;
       --pad-x: clamp(20px, 5vw, 64px);
     }
 
@@ -36,7 +36,7 @@
       color: var(--ink);
       font-family: var(--font-sans);
       font-weight: 400;
-      line-height: 1.9;
+      line-height: 1.95;
       letter-spacing: 0.03em;
       -webkit-font-smoothing: antialiased;
       overflow-x: hidden;
@@ -54,6 +54,7 @@
     }
 
     .container { width: 100%; max-width: var(--max-w); margin: 0 auto; padding: 0 var(--pad-x); }
+    .container--narrow { max-width: 820px; }
 
     /* Scroll progress bar */
     .progress-bar {
@@ -62,7 +63,7 @@
       z-index: 400; pointer-events: none;
     }
 
-    /* Floating header */
+    /* Header */
     .masthead {
       position: fixed; top: 0; left: 0; right: 0; z-index: 200;
       color: var(--cream);
@@ -79,8 +80,8 @@
     .brand { display: flex; align-items: baseline; gap: 14px; white-space: nowrap; }
     .brand-name { font-family: var(--font-serif); font-size: 0.96rem; font-weight: 600; letter-spacing: 0.12em; }
     .brand-crumb {
-      font-family: var(--font-latin); font-size: 0.82rem; letter-spacing: 0.16em; text-transform: uppercase;
-      opacity: 0.78; border-left: 1px solid currentColor; padding-left: 14px; display: none;
+      font-family: var(--font-latin); font-size: 0.82rem; letter-spacing: 0.15em; text-transform: uppercase;
+      opacity: 0.8; border-left: 1px solid currentColor; padding-left: 14px; display: none;
     }
     @media (min-width: 720px) { .brand-crumb { display: inline; } }
     .nav-btn {
@@ -90,18 +91,18 @@
     .nav-btn:hover { background: var(--cream); color: var(--ink); }
     .masthead.is-light .nav-btn:hover { background: var(--ink); color: var(--cream); }
 
-    /* Right-side chapter rail */
+    /* Right chapter rail */
     .chapter-rail {
-      position: fixed; right: 20px; top: 50%; transform: translateY(-50%); z-index: 180;
-      display: none; flex-direction: column; gap: 12px; align-items: center;
+      position: fixed; right: 18px; top: 50%; transform: translateY(-50%); z-index: 180;
+      display: none; flex-direction: column; gap: 11px; align-items: center;
     }
-    @media (min-width: 1024px) { .chapter-rail { display: flex; } }
+    @media (min-width: 1080px) { .chapter-rail { display: flex; } }
     .rail-dot {
       font-family: var(--font-latin); font-size: 0.74rem; letter-spacing: 0.08em;
       width: 30px; height: 30px; display: grid; place-items: center; border-radius: 50%;
       border: 1px solid transparent; color: rgba(246, 243, 236, 0.48); transition: all 0.25s;
     }
-    .rail-dot.is-active { color: var(--cream); border-color: var(--gold); background: rgba(178, 58, 39, 0.28); }
+    .rail-dot.is-active { color: var(--cream); border-color: var(--gold); background: rgba(178, 58, 39, 0.32); }
     .chapter-rail.is-dark .rail-dot { color: rgba(23, 22, 20, 0.36); }
     .chapter-rail.is-dark .rail-dot.is-active { color: var(--ink); border-color: var(--accent-red); background: rgba(178, 58, 39, 0.1); }
 
@@ -112,7 +113,7 @@
     }
     .drawer-backdrop.is-open { opacity: 1; pointer-events: auto; }
     .drawer {
-      position: fixed; top: 0; right: 0; bottom: 0; width: min(440px, 92vw);
+      position: fixed; top: 0; right: 0; bottom: 0; width: min(460px, 92vw);
       background: var(--paper); color: var(--ink); z-index: 310; padding: 36px 36px 56px;
       transform: translateX(100%); transition: transform 0.38s cubic-bezier(.22,.61,.36,1); overflow-y: auto;
     }
@@ -122,34 +123,26 @@
     .drawer-list li { border-bottom: 1px solid var(--rule); }
     .drawer-list a { display: flex; align-items: baseline; gap: 14px; padding: 13px 4px; font-family: var(--font-serif); font-size: 0.98rem; transition: padding-left 0.2s, color 0.2s; }
     .drawer-list a:hover { padding-left: 10px; color: var(--accent-red); }
-    .drawer-idx { font-family: var(--font-latin); font-size: 0.8rem; letter-spacing: 0.12em; color: var(--accent-red); width: 72px; flex-shrink: 0; }
-    .drawer-sub { padding-left: 86px; font-size: 0.8rem; color: var(--ink-faint); padding-bottom: 10px; margin-top: -6px; }
+    .drawer-idx { font-family: var(--font-latin); font-size: 0.8rem; letter-spacing: 0.12em; color: var(--accent-red); width: 74px; flex-shrink: 0; }
+    .drawer-sub { padding-left: 88px; font-size: 0.78rem; color: var(--ink-faint); padding-bottom: 10px; margin-top: -6px; }
 
-    /* Typography & helpers */
-    h1, h2, h3 { font-family: var(--font-serif); font-weight: 600; line-height: 1.3; letter-spacing: 0.04em; }
-
-    .crumb {
-      display: inline-flex; align-items: center; gap: 12px;
-      font-family: var(--font-latin); font-size: 0.84rem; letter-spacing: 0.22em; text-transform: uppercase;
-      color: var(--ink-faint);
-    }
-    .crumb .sep { color: var(--accent-red); }
-    .crumb--light { color: rgba(246, 243, 236, 0.82); }
-    .crumb--light .sep { color: var(--gold); }
+    /* Shared typography & ambient/kinetic animations */
+    h1, h2, h3 { font-family: var(--font-serif); font-weight: 600; line-height: 1.32; letter-spacing: 0.04em; }
 
     .act-badge {
-      display: inline-flex; align-items: center; gap: 12px;
+      display: inline-flex; align-items: center; gap: 10px;
       font-family: var(--font-latin); font-size: 0.82rem; letter-spacing: 0.24em; text-transform: uppercase;
-      padding: 6px 0; border-bottom: 1px solid var(--accent-red); color: var(--accent-red);
+      padding: 5px 0; border-bottom: 1px solid var(--accent-red); color: var(--accent-red);
       margin-bottom: 18px;
     }
     .act-badge--light { border-bottom-color: var(--gold); color: var(--gold); }
 
     .reveal {
-      opacity: 0; transform: translateY(26px);
-      transition: opacity 0.85s cubic-bezier(.22,.61,.36,1), transform 0.85s cubic-bezier(.22,.61,.36,1);
+      opacity: 0; transform: translateY(28px);
+      transition: opacity 0.9s cubic-bezier(.22,.61,.36,1), transform 0.9s cubic-bezier(.22,.61,.36,1);
     }
     .reveal.is-in { opacity: 1; transform: translateY(0); }
+
     .stagger > * {
       opacity: 0; transform: translateY(22px);
       transition: opacity 0.78s cubic-bezier(.22,.61,.36,1), transform 0.78s cubic-bezier(.22,.61,.36,1);
@@ -161,6 +154,13 @@
     .stagger.is-in > *:nth-child(5) { transition-delay: 0.4s; opacity: 1; transform: translateY(0); }
     .stagger.is-in > *:nth-child(6) { transition-delay: 0.48s; opacity: 1; transform: translateY(0); }
 
+    /* Title clip-path wipe */
+    .wipe {
+      clip-path: inset(0 100% 0 0);
+      transition: clip-path 1.1s cubic-bezier(.22,.61,.36,1);
+    }
+    .is-in .wipe, .wipe.is-in { clip-path: inset(0 0% 0 0); }
+
     .mask-line { display: block; overflow: hidden; }
     .mask-line > span { display: block; transform: translateY(112%); animation: maskUp 1.05s cubic-bezier(.19,1,.22,1) forwards; }
     .mask-line--2 > span { animation-delay: 0.2s; }
@@ -168,18 +168,43 @@
     .flip-word { display: inline-block; transition: transform 0.65s cubic-bezier(.22,.61,.36,1), color 0.35s; }
     .hero-title:hover .flip-word { transform: rotateX(180deg); color: var(--gold); }
 
+    /* Marker highlight sweep */
     .mark-line {
       background-image: linear-gradient(transparent 64%, rgba(178, 58, 39, 0.26) 64%, rgba(178, 58, 39, 0.26) 95%, transparent 95%);
       background-repeat: no-repeat; background-size: 0% 100%;
-      transition: background-size 1s cubic-bezier(.22,.61,.36,1) 0.2s; padding: 0 2px;
+      transition: background-size 1.05s cubic-bezier(.22,.61,.36,1) 0.2s; padding: 0 2px;
+    }
+    .mark-line--gold {
+      background-image: linear-gradient(transparent 64%, rgba(223, 195, 174, 0.35) 64%, rgba(223, 195, 174, 0.35) 95%, transparent 95%);
     }
     .is-in .mark-line, .mark-line.is-in { background-size: 100% 100%; }
 
+    /* Ambient floating aura on dark chapter gates */
+    .ambient-orb {
+      position: absolute; border-radius: 50%; filter: blur(90px); pointer-events: none; z-index: 0; opacity: 0.36;
+      animation: orbDrift 18s ease-in-out infinite alternate;
+    }
+    .ambient-orb--1 { width: 52vw; height: 52vw; top: -18vw; right: -10vw; background: radial-gradient(circle, rgba(178,58,39,0.48), transparent 70%); }
+    .ambient-orb--2 { width: 46vw; height: 46vw; bottom: -16vw; left: -8vw; background: radial-gradient(circle, rgba(31,59,48,0.85), transparent 70%); animation-duration: 24s; animation-direction: alternate-reverse; }
+    @keyframes orbDrift {
+      0% { transform: translate(0, 0) scale(1); }
+      50% { transform: translate(-4%, 6%) scale(1.08); }
+      100% { transform: translate(5%, -3%) scale(0.95); }
+    }
+
+    /* Decorative animated stroke line */
+    .draw-line {
+      width: 0; height: 1px; background: var(--gold); margin: 22px 0;
+      transition: width 1.15s cubic-bezier(.22,.61,.36,1) 0.25s;
+    }
+    .is-in .draw-line { width: 96px; }
+
+    /* Parallax & drift text */
     .parallax-bg {
       position: absolute; inset: -6%; width: 112%; height: 112%; object-fit: cover; object-position: center; will-change: transform;
     }
     .drift-word {
-      position: absolute; top: 28px; left: 0; font-family: var(--font-latin);
+      position: absolute; top: 30px; left: 0; font-family: var(--font-latin);
       font-size: clamp(4.8rem, 14vw, 12.5rem); font-style: italic; font-weight: 500;
       line-height: 0.88; white-space: nowrap; pointer-events: none; user-select: none; will-change: transform; z-index: 0;
     }
@@ -197,32 +222,33 @@
     .btn-outline:hover { background: var(--ink); color: var(--cream); border-color: var(--ink); }
 
     /* =========================================
-       FULLSCREEN CHAPTER GATE & ACT SCENES
+       FULLSCREEN CHAPTER GATES
        ========================================= */
     .fs {
       position: relative; min-height: 100svh; overflow: hidden;
       display: flex; align-items: center; background: #141312; color: var(--cream);
-      border-bottom: 1px solid rgba(246, 243, 236, 0.12);
+      border-bottom: 1px solid rgba(246, 243, 236, 0.1);
     }
     .fs--cover { align-items: flex-end; }
-    .fs--green { background: #162620; }
+    .fs--green { background: #14231D; }
+    .fs--short { min-height: 78svh; }
     .scrim-cover {
       position: absolute; inset: 0; z-index: 1;
       background:
-        linear-gradient(to bottom, rgba(16,15,13,0.48) 0%, rgba(16,15,13,0.12) 42%, rgba(16,15,13,0.82) 100%),
+        linear-gradient(to bottom, rgba(16,15,13,0.48) 0%, rgba(16,15,13,0.14) 42%, rgba(16,15,13,0.84) 100%),
         linear-gradient(to right, rgba(16,15,13,0.52) 0%, rgba(16,15,13,0.06) 68%);
     }
     .scrim-gate {
       position: absolute; inset: 0; z-index: 1;
-      background: linear-gradient(to top, rgba(14,13,12,0.86) 0%, rgba(14,13,12,0.48) 52%, rgba(14,13,12,0.58) 100%);
+      background: linear-gradient(to top, rgba(14,13,12,0.88) 0%, rgba(14,13,12,0.48) 54%, rgba(14,13,12,0.58) 100%);
     }
     .scrim-left {
       position: absolute; inset: 0; z-index: 1;
-      background: linear-gradient(to right, rgba(14,13,12,0.85) 0%, rgba(14,13,12,0.5) 54%, rgba(14,13,12,0.2) 100%);
+      background: linear-gradient(to right, rgba(14,13,12,0.86) 0%, rgba(14,13,12,0.52) 56%, rgba(14,13,12,0.18) 100%);
     }
     .scrim-right {
       position: absolute; inset: 0; z-index: 1;
-      background: linear-gradient(to left, rgba(14,13,12,0.86) 0%, rgba(14,13,12,0.5) 54%, rgba(14,13,12,0.2) 100%);
+      background: linear-gradient(to left, rgba(14,13,12,0.88) 0%, rgba(14,13,12,0.52) 56%, rgba(14,13,12,0.18) 100%);
     }
     .fs-inner { position: relative; z-index: 2; width: 100%; padding: 120px 0 clamp(60px, 9vw, 108px); }
 
@@ -230,104 +256,157 @@
       display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px;
       font-family: var(--font-latin); font-size: 0.82rem; letter-spacing: 0.24em; text-transform: uppercase;
       color: rgba(246,243,236,0.78); border-bottom: 1px solid rgba(246,243,236,0.25);
-      padding-bottom: 14px; margin-bottom: clamp(40px, 8vw, 88px);
+      padding-bottom: 14px; margin-bottom: clamp(40px, 8vw, 84px);
     }
-    .hero-title { font-size: clamp(3rem, 8vw, 7rem); font-weight: 600; line-height: 1.1; margin: 16px 0 26px; text-shadow: 0 4px 32px rgba(0,0,0,0.28); }
+    .hero-title { font-size: clamp(2.8rem, 7.6vw, 6.6rem); font-weight: 600; line-height: 1.12; margin: 16px 0 24px; text-shadow: 0 4px 32px rgba(0,0,0,0.28); }
     .cover-bottom { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 28px; }
-    .scroll-cue { font-family: var(--font-latin); font-size: 0.86rem; letter-spacing: 0.22em; text-transform: uppercase; color: rgba(246,243,236,0.86); display: inline-flex; align-items: center; gap: 10px; }
+    .scroll-cue { font-family: var(--font-latin); font-size: 0.86rem; letter-spacing: 0.22em; text-transform: uppercase; color: rgba(246,243,236,0.88); display: inline-flex; align-items: center; gap: 10px; }
     .scroll-cue span { display: inline-block; animation: cueBob 2s ease-in-out infinite; }
     @keyframes cueBob { 0%,100%{transform:translateY(0);} 50%{transform:translateY(6px);} }
 
-    /* Chapter Gate Layout */
     .gate-layout { display: flex; justify-content: space-between; align-items: flex-end; gap: 36px; }
-    .gate-kicker { font-family: var(--font-latin); font-size: clamp(0.95rem, 1.5vw, 1.15rem); letter-spacing: 0.34em; text-transform: uppercase; color: var(--gold); display: block; margin-bottom: 18px; }
-    .gate-title { font-family: var(--font-serif); font-size: clamp(2.8rem, 7.6vw, 6.2rem); font-weight: 600; line-height: 1.14; letter-spacing: 0.05em; margin-bottom: 24px; }
-    .gate-lead { font-family: var(--font-serif); font-size: clamp(1.04rem, 1.8vw, 1.26rem); line-height: 2; color: rgba(246,243,236,0.88); max-width: 44ch; border-left: 2px solid var(--gold); padding-left: 20px; }
+    .gate-kicker { font-family: var(--font-latin); font-size: clamp(0.95rem, 1.5vw, 1.15rem); letter-spacing: 0.34em; text-transform: uppercase; color: var(--gold); display: block; margin-bottom: 16px; }
+    .gate-title { font-family: var(--font-serif); font-size: clamp(2.6rem, 6.8vw, 5.6rem); font-weight: 600; line-height: 1.18; letter-spacing: 0.04em; margin-bottom: 20px; }
+    .gate-lead { font-family: var(--font-serif); font-size: clamp(1.04rem, 1.7vw, 1.24rem); line-height: 2; color: rgba(246,243,236,0.88); max-width: 46ch; border-left: 2px solid var(--gold); padding-left: 20px; }
     .gate-acts {
       display: none; list-style: none; border-left: 1px solid rgba(246,243,236,0.22); padding-left: 28px;
-      font-family: var(--font-serif); font-size: 0.94rem; color: rgba(246,243,236,0.72); line-height: 2.2; min-width: 240px;
+      font-family: var(--font-serif); font-size: 0.94rem; color: rgba(246,243,236,0.74); line-height: 2.25; min-width: 260px;
     }
     @media (min-width: 860px) { .gate-acts { display: block; } }
     .gate-acts span { font-family: var(--font-latin); letter-spacing: 0.14em; color: var(--gold); margin-right: 10px; }
 
-    /* Fullscreen Act (light or dark) */
-    .act-panel { max-width: 600px; }
-    .act-panel--right { margin-left: auto; }
-    .act-big-num { font-family: var(--font-latin); font-size: clamp(4.2rem, 10vw, 8.6rem); font-style: italic; line-height: 0.88; color: rgba(246,243,236,0.92); margin: 6px 0 8px; }
-    .act-period { font-family: var(--font-latin); font-size: 0.95rem; letter-spacing: 0.18em; color: var(--gold); display: block; margin-bottom: 6px; }
-    .act-panel h3 { font-size: clamp(2rem, 4vw, 3.2rem); margin-bottom: 10px; }
-    .act-sub { font-family: var(--font-serif); font-size: 1.06rem; color: var(--gold); margin-bottom: 20px; }
-    .act-list { list-style: none; display: grid; gap: 12px; border-top: 1px solid rgba(246,243,236,0.28); padding-top: 18px; font-size: 0.94rem; color: rgba(246,243,236,0.92); line-height: 1.85; }
-    .act-list li { padding-left: 16px; position: relative; }
-    .act-list li::before { content: "—"; position: absolute; left: 0; color: var(--gold); }
-
-    /* Light Fullscreen Act (Chapter 1 Acts, etc.) */
-    .act-light {
-      position: relative;
-      min-height: 82svh;
-      display: flex;
-      align-items: center;
-      background: var(--paper);
-      color: var(--ink);
-      padding: clamp(72px, 10vw, 128px) 0;
-      border-bottom: 1px solid var(--rule);
-      overflow: hidden;
+    /* =========================================
+       EDITORIAL READING SECTIONS (インタビュー本文)
+       ========================================= */
+    .story {
+      position: relative; background: var(--paper); color: var(--ink);
+      padding: clamp(80px, 10vw, 132px) 0;
+      border-bottom: 1px solid var(--rule); overflow: hidden;
     }
-    .act-light--alt { background: var(--paper-alt); }
-    .act-light--auto { min-height: auto; }
-    .act-light .drift-word { color: rgba(23, 22, 20, 0.04); }
-    .act-light > .container { position: relative; z-index: 1; }
+    .story--alt { background: var(--paper-alt); }
+    .story .drift-word { color: rgba(23, 22, 20, 0.04); }
+    .story > .container { position: relative; z-index: 1; }
 
-    .act-split { display: grid; grid-template-columns: 1fr; gap: clamp(28px, 5vw, 72px); align-items: center; }
-    @media (min-width: 860px) { .act-split { grid-template-columns: 0.42fr 0.58fr; } }
-    .act-giant-idx {
-      font-family: var(--font-latin); font-size: clamp(6rem, 16vw, 14rem); font-weight: 400; font-style: italic;
-      line-height: 0.82; color: var(--accent-green); opacity: 0.9;
-    }
-    .act-giant-idx--red { color: var(--accent-red); }
-    .sec-title { font-size: clamp(1.95rem, 3.8vw, 3.1rem); margin: 8px 0 20px; }
-    .prose { max-width: 62ch; }
-    .prose p { margin-bottom: 20px; font-size: 1rem; color: var(--ink-soft); line-height: 2.05; }
+    .sec-title { font-size: clamp(1.85rem, 3.5vw, 2.85rem); margin: 8px 0 22px; }
+    .prose { max-width: 66ch; }
+    .prose p { margin-bottom: 22px; font-size: 1rem; color: var(--ink-soft); line-height: 2.1; }
     .prose p:last-child { margin-bottom: 0; }
-    .act-quote {
-      margin-top: 24px; border-left: 3px solid var(--accent-red); padding: 6px 0 6px 20px;
-      font-family: var(--font-serif); font-size: 1.12rem; color: var(--ink);
+
+    /* Interview Question / Answer styling */
+    .qa-ask {
+      font-family: var(--font-serif); font-size: clamp(1.08rem, 1.8vw, 1.24rem); font-weight: 600;
+      color: var(--ink); margin: 36px 0 16px; padding-left: 16px; border-left: 3px solid var(--accent-red);
+      max-width: 62ch; line-height: 1.75;
+    }
+    .qa-ask::before {
+      content: "INTERVIEW"; display: block; font-family: var(--font-latin); font-size: 0.72rem;
+      letter-spacing: 0.22em; color: var(--accent-red); margin-bottom: 4px;
     }
 
-    /* Prologue */
-    .prologue-grid { display: grid; grid-template-columns: 1fr; gap: clamp(32px, 5vw, 68px); align-items: center; }
-    @media (min-width: 860px) { .prologue-grid { grid-template-columns: 0.85fr 1.15fr; } }
+    /* Pull quote */
+    .pull-quote {
+      font-family: var(--font-serif); font-size: clamp(1.25rem, 2.5vw, 1.85rem); font-weight: 500;
+      line-height: 1.75; color: var(--ink); margin: 40px 0; padding: 28px 0;
+      border-top: 1px solid var(--ink); border-bottom: 1px solid var(--rule-dark); max-width: 52ch;
+    }
+    .pull-quote cite {
+      display: block; font-style: normal; font-family: var(--font-latin); font-size: 0.82rem;
+      letter-spacing: 0.2em; color: var(--ink-faint); margin-top: 10px;
+    }
+
+    /* Prologue split */
+    .prologue-grid { display: grid; grid-template-columns: 1fr; gap: clamp(32px, 5vw, 68px); align-items: start; }
+    @media (min-width: 880px) { .prologue-grid { grid-template-columns: 0.78fr 1.22fr; } }
     .frame-img { border: 1px solid var(--rule); background: var(--paper-card); padding: 12px; }
     .frame-img img { width: 100%; aspect-ratio: 3 / 4; object-fit: cover; }
-    .facts { margin-top: 28px; border-top: 2px solid var(--ink); padding-top: 12px; display: grid; gap: 10px; }
-    .fact-row { display: flex; justify-content: space-between; gap: 12px; border-bottom: 1px solid var(--rule); padding-bottom: 10px; font-size: 0.9rem; }
+    .sticky-col { position: relative; }
+    @media (min-width: 880px) { .sticky-col { position: sticky; top: 96px; } }
+    .facts { margin-top: 22px; border-top: 2px solid var(--ink); padding-top: 12px; display: grid; gap: 8px; }
+    .fact-row { display: flex; justify-content: space-between; gap: 12px; border-bottom: 1px solid var(--rule); padding-bottom: 8px; font-size: 0.86rem; }
     .fact-k { font-family: var(--font-latin); letter-spacing: 0.14em; color: var(--ink-faint); }
 
-    /* Partner table */
-    .partner-cols { display: grid; grid-template-columns: 1fr; gap: 36px; margin-top: 48px; border-top: 1px solid var(--rule); padding-top: 44px; }
-    @media (min-width: 820px) { .partner-cols { grid-template-columns: 1fr auto 1fr; gap: 48px; } }
+    /* Act split with big editorial numeral */
+    .act-split { display: grid; grid-template-columns: 1fr; gap: clamp(28px, 5vw, 68px); align-items: start; }
+    @media (min-width: 860px) { .act-split { grid-template-columns: 0.34fr 0.66fr; } }
+    .act-num-lg {
+      font-family: var(--font-latin); font-size: clamp(5.5rem, 13vw, 11rem); font-style: italic; line-height: 0.84;
+      color: var(--accent-green); opacity: 0.9;
+    }
+    .act-num-lg--red { color: var(--accent-red); }
+    .act-num-cap { font-family: var(--font-latin); font-size: 0.8rem; letter-spacing: 0.2em; color: var(--ink-faint); margin-top: 12px; text-transform: uppercase; }
+
+    /* Field Fullscreen Banner + Story */
+    .field-banner { max-width: 620px; }
+    .field-banner--right { margin-left: auto; }
+    .field-banner h3 { font-size: clamp(2.1rem, 4.4vw, 3.4rem); margin: 10px 0 8px; }
+    .field-period { font-family: var(--font-latin); font-size: 0.96rem; letter-spacing: 0.2em; color: var(--gold); display: block; margin-bottom: 8px; }
+    .field-sub { font-family: var(--font-serif); font-size: 1.1rem; color: var(--gold); margin-bottom: 18px; }
+    .field-stat {
+      display: inline-block; margin-top: 16px; padding: 10px 18px;
+      border: 1px solid rgba(223,195,174,0.55); background: rgba(16,15,13,0.45);
+      font-family: var(--font-serif); font-size: 0.95rem; color: var(--cream);
+    }
+
+    /* SVG Venn diagram stroke animation */
+    .venn-wrap { display: grid; grid-template-columns: 1fr; gap: 36px; align-items: center; margin-top: 32px; }
+    @media (min-width: 820px) { .venn-wrap { grid-template-columns: 1fr 1fr; } }
+    .venn-svg { width: 100%; max-width: 420px; height: auto; margin: 0 auto; }
+    .venn-circle {
+      fill-opacity: 0.08; stroke-width: 2;
+      stroke-dasharray: 570; stroke-dashoffset: 570;
+      transition: stroke-dashoffset 1.4s cubic-bezier(.22,.61,.36,1), fill-opacity 1s ease 0.8s;
+    }
+    .venn-wrap.is-in .venn-circle { stroke-dashoffset: 0; fill-opacity: 0.14; }
+    .venn-wrap.is-in .venn-c2 { transition-delay: 0.25s; }
+    .venn-wrap.is-in .venn-c3 { transition-delay: 0.5s; }
+
+    /* Before/After mini card */
+    .compare-grid { display: grid; grid-template-columns: 1fr; gap: 20px; margin: 32px 0; }
+    @media (min-width: 720px) { .compare-grid { grid-template-columns: 1fr 1fr; } }
+    .compare-box { background: var(--paper-card); border: 1px solid var(--rule); padding: 24px; }
+    .compare-box .c-tag { font-family: var(--font-latin); font-size: 0.78rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--accent-red); display: block; margin-bottom: 6px; }
+    .compare-box--after { border-top: 3px solid var(--accent-green); }
+    .compare-box--after .c-tag { color: var(--accent-green); }
+    .compare-box h4 { font-family: var(--font-serif); font-size: 1.15rem; margin-bottom: 8px; }
+    .compare-box p { font-size: 0.92rem; color: var(--ink-soft); }
+
+    /* Partner Table */
+    .partner-cols { display: grid; grid-template-columns: 1fr; gap: 36px; margin-top: 40px; border-top: 1px solid var(--rule); padding-top: 40px; }
+    @media (min-width: 820px) { .partner-cols { grid-template-columns: 1fr auto 1fr; gap: 44px; } }
     .p-tag { font-family: var(--font-latin); font-size: 0.82rem; letter-spacing: 0.2em; text-transform: uppercase; display: block; margin-bottom: 6px; }
     .p-tag--human { color: var(--accent-red); }
     .p-tag--ai { color: var(--accent-green); }
-    .partner-cols h4 { font-family: var(--font-serif); font-size: 1.45rem; margin-bottom: 20px; }
-    .p-list { list-style: none; display: grid; gap: 16px; }
-    .p-list li { border-bottom: 1px solid var(--rule); padding-bottom: 14px; font-size: 0.92rem; color: var(--ink-soft); }
-    .p-list strong { display: block; color: var(--ink); font-weight: 500; margin-bottom: 2px; font-size: 0.98rem; }
+    .partner-cols h4 { font-family: var(--font-serif); font-size: 1.4rem; margin-bottom: 18px; }
+    .p-list { list-style: none; display: grid; gap: 14px; }
+    .p-list li { border-bottom: 1px solid var(--rule); padding-bottom: 12px; font-size: 0.92rem; color: var(--ink-soft); }
+    .p-list strong { display: block; color: var(--ink); font-weight: 500; margin-bottom: 2px; font-size: 0.96rem; }
     .p-sep { font-family: var(--font-latin); font-size: 2rem; color: var(--ink-faint); align-self: center; text-align: center; }
 
+    /* INTP Animated Bars */
+    .bar-list { display: grid; gap: 18px; margin-top: 24px; }
+    .bar-row { display: grid; gap: 6px; }
+    .bar-labels { display: flex; justify-content: space-between; font-size: 0.86rem; color: var(--ink-soft); }
+    .bar-track { height: 6px; background: rgba(23,22,20,0.1); position: relative; overflow: hidden; }
+    .bar-fill {
+      position: absolute; top: 0; bottom: 0; left: 0; width: 0%;
+      background: linear-gradient(90deg, var(--accent-green), var(--accent-red));
+      transition: width 1.15s cubic-bezier(.22,.61,.36,1) 0.15s;
+    }
+    .bar-list.is-in .bar-fill { width: var(--pct); }
+
     /* Toolbox, Off-duty, Gap Zukan */
-    .toolbox-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 18px; margin-top: 32px; }
+    .toolbox-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(215px, 1fr)); gap: 18px; margin-top: 32px; }
     .tool-box { background: var(--paper-card); border: 1px solid var(--rule); border-top: 2px solid var(--accent-green); padding: 24px; }
     .tool-box .t-num { font-family: var(--font-serif); color: var(--accent-green); font-size: 1.15rem; }
     .tool-box h4 { font-family: var(--font-serif); font-size: 1.08rem; margin: 6px 0 8px; }
-    .tool-box p { font-size: 0.88rem; color: var(--ink-soft); line-height: 1.75; }
+    .tool-box p { font-size: 0.88rem; color: var(--ink-soft); line-height: 1.78; }
 
-    .off-row { display: grid; grid-template-columns: 1fr; gap: 28px; margin-top: 32px; }
+    .off-row { display: grid; grid-template-columns: 1fr; gap: 28px; margin-top: 28px; }
     @media (min-width: 780px) { .off-row { grid-template-columns: repeat(3, 1fr); } }
     .off-item { border-left: 2px solid var(--accent-red); padding: 6px 0 6px 22px; }
     .off-item .o-num { font-family: var(--font-latin); font-size: 0.84rem; letter-spacing: 0.16em; color: var(--accent-red); }
-    .off-item h4 { font-family: var(--font-serif); font-size: 1.3rem; margin: 6px 0 10px; }
-    .off-item p { font-size: 0.92rem; color: var(--ink-soft); }
+    .off-item h4 { font-family: var(--font-serif); font-size: 1.28rem; margin: 6px 0 10px; }
+    .off-item p { font-size: 0.92rem; color: var(--ink-soft); line-height: 1.85; }
 
     .gap-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 16px; margin-bottom: 32px; }
     .gap-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(295px, 1fr)); gap: 24px; }
@@ -346,7 +425,7 @@
     .flip-back .flip-hint { color: rgba(246,243,236,0.72); border-top-color: rgba(246,243,236,0.25); }
 
     /* Epilogue */
-    .menu-grid { display: grid; grid-template-columns: 1fr; gap: 28px; margin: 36px 0 56px; }
+    .menu-grid { display: grid; grid-template-columns: 1fr; gap: 28px; margin: 36px 0 36px; }
     @media (min-width: 820px) { .menu-grid { grid-template-columns: repeat(3, 1fr); } }
     .menu-card { background: var(--paper-card); border: 1px solid var(--rule); border-top: 3px solid var(--ink); padding: 30px 26px; }
     .menu-num { font-family: var(--font-latin); font-size: 1.5rem; color: var(--accent-red); }
@@ -354,6 +433,14 @@
     .menu-card p { font-size: 0.9rem; color: var(--ink-soft); margin-bottom: 16px; }
     .menu-tags { list-style: none; display: flex; flex-wrap: wrap; gap: 6px; }
     .menu-tags li { font-size: 0.78rem; padding: 3px 9px; border: 1px solid var(--rule-dark); color: var(--ink-soft); }
+
+    .fit-grid { display: grid; grid-template-columns: 1fr; gap: 24px; margin-bottom: 64px; }
+    @media (min-width: 720px) { .fit-grid { grid-template-columns: 1fr 1fr; } }
+    .fit-box { background: var(--paper-card); border: 1px solid var(--rule); padding: 24px; }
+    .fit-box h4 { font-family: var(--font-serif); font-size: 1.1rem; margin-bottom: 12px; }
+    .fit-box ul { list-style: none; display: grid; gap: 8px; font-size: 0.92rem; color: var(--ink-soft); }
+    .fit-box--yes h4 { color: var(--accent-green); }
+    .fit-box--no h4 { color: var(--accent-red); }
 
     .qa-list { margin: 28px 0 72px; border-top: 1px solid var(--ink); }
     .qa-item { border-bottom: 1px solid var(--rule); }
@@ -375,7 +462,7 @@
 <body>
   <div class="progress-bar" id="progressBar" aria-hidden="true"></div>
 
-  <!-- Floating Header -->
+  <!-- Header -->
   <header class="masthead" id="masthead">
     <div class="container masthead-in">
       <a href="#cover" class="brand">
@@ -386,7 +473,7 @@
     </div>
   </header>
 
-  <!-- Right-side Rail -->
+  <!-- Rail -->
   <nav class="chapter-rail" id="chapterRail" aria-label="チャプターナビ">
     <a href="#prologue" class="rail-dot" data-target="prologue" title="PROLOGUE">P</a>
     <a href="#ch1" class="rail-dot" data-target="ch1" title="CHAPTER 01">01</a>
@@ -401,65 +488,88 @@
   <div class="drawer-backdrop" id="drawerBackdrop"></div>
   <aside class="drawer" id="indexDrawer" aria-label="目次">
     <div class="drawer-head">
-      <span class="crumb">Contents <span class="sep">/</span> 目次</span>
+      <span class="act-badge" style="margin:0;">Contents — 目次</span>
       <button class="btn-outline" id="closeDrawer">Close ×</button>
     </div>
     <ul class="drawer-list">
       <li><a href="#cover"><span class="drawer-idx">COVER</span>退屈を、ひっくり返す。</a></li>
-      <li><a href="#prologue"><span class="drawer-idx">PROLOGUE</span>はじめまして、ミツエです。</a></li>
-      <li><a href="#ch1"><span class="drawer-idx">CH 01</span>三つの要素</a><div class="drawer-sub">ACT 01 三番手 ／ ACT 02 第三者 ／ ACT 03 第三の目</div></li>
-      <li><a href="#ch2"><span class="drawer-idx">CH 02</span>3つのフィールド</a><div class="drawer-sub">ACT 01 大学職員 ／ ACT 02 ジム ／ ACT 03 個室サウナ</div></li>
-      <li><a href="#ch3"><span class="drawer-idx">CH 03</span>3つのパワー</a><div class="drawer-sub">ACT 01 言葉 ／ ACT 02 仕組み ／ ACT 03 AIの下準備</div></li>
-      <li><a href="#ch4"><span class="drawer-idx">CH 04</span>素顔とギャップ</a><div class="drawer-sub">ACT 01 道具箱 ／ ACT 02 オフの顔 ／ ACT 03 ギャップ図鑑</div></li>
-      <li><a href="#ch5"><span class="drawer-idx">CH 05</span>次の舞台へ</a><div class="drawer-sub">ACT 01 北海道・三笠市（2027.01〜）</div></li>
+      <li><a href="#prologue"><span class="drawer-idx">PROLOGUE</span>瀬戸市の幼少期〜思春期</a></li>
+      <li><a href="#ch1"><span class="drawer-idx">CH 01</span>原点と転機</a><div class="drawer-sub">ACT 01 ラグビー ／ ACT 02 ハルピン留学 ／ ACT 03 三つの立場</div></li>
+      <li><a href="#ch2"><span class="drawer-idx">CH 02</span>三つの現場</a><div class="drawer-sub">ACT 01 大学職員 ／ ACT 02 ジム ／ ACT 03 個室サウナ</div></li>
+      <li><a href="#ch3"><span class="drawer-idx">CH 03</span>言葉・仕組み・AI</a><div class="drawer-sub">ACT 01 翻訳の技術 ／ ACT 02 カレーのレシピ ／ ACT 03 優秀な副店長</div></li>
+      <li><a href="#ch4"><span class="drawer-idx">CH 04</span>素顔とギャップ</a><div class="drawer-sub">ACT 01 INTP-T &amp; Top 5 ／ ACT 02 オフの顔 ／ ACT 03 ギャップ図鑑</div></li>
+      <li><a href="#ch5"><span class="drawer-idx">CH 05</span>葛藤と、三笠への転機</a><div class="drawer-sub">ACT 01 2025年 ／ ACT 02 杉浦さんとの出会い ／ ACT 03 広報として</div></li>
       <li><a href="#epilogue"><span class="drawer-idx">EPILOGUE</span>ご相談・本音Q&amp;A・連絡先</a></li>
     </ul>
   </aside>
 
   <main>
-    <!-- COVER -->
+    <!-- =====================================
+         COVER
+         ===================================== -->
     <section class="fs fs--cover" id="cover" data-theme="dark" data-crumb="Cover" data-rail="cover">
       <img class="parallax-bg" data-speed="0.18" src="./assets/hero.jpg" alt="柔らかな朝の光とリネンカーテンのミニマル建築空間">
+      <div class="ambient-orb ambient-orb--1" aria-hidden="true"></div>
       <div class="scrim-cover"></div>
       <div class="container fs-inner">
         <div class="cover-meta">
-          <span>Personal Story — Pattern D</span>
+          <span>Long Interview — Pattern D</span>
           <span>Yoshiharu Mitsue</span>
           <span>Seto → Mikasa</span>
         </div>
-        <span class="crumb crumb--light">三枝 祥栄 <span class="sep">/</span> The Third Position</span>
+        <span class="act-badge act-badge--light">三枝 祥栄 ／ INTERVIEW &amp; STORY</span>
         <h1 class="hero-title">
           <span class="mask-line"><span>退屈を、</span></span>
           <span class="mask-line mask-line--2"><span><span class="flip-word">ひっくり返す。</span></span></span>
         </h1>
         <div class="cover-bottom">
-          <p class="gate-lead">三番手 × 第三者 × 第三の目。<br>現場の「言えない」を、ほどく物語。</p>
+          <p class="gate-lead">
+            「つまらない話を、いかに面白く届けるか。」<br>
+            大学職員、ジム、個室サウナを経て、北海道・三笠へ。
+          </p>
           <a href="#prologue" class="scroll-cue">Scroll to read <span>↓</span></a>
         </div>
       </div>
     </section>
 
-    <!-- PROLOGUE -->
-    <section class="act-light" id="prologue" data-theme="light" data-crumb="Prologue" data-rail="prologue">
+    <!-- =====================================
+         PROLOGUE: 原点となった瀬戸市での日々
+         ===================================== -->
+    <section class="story" id="prologue" data-theme="light" data-crumb="Prologue — 瀬戸市の原点" data-rail="prologue">
       <div class="drift-word" data-drift="0.18" aria-hidden="true">PROLOGUE</div>
       <div class="container">
-        <div class="prologue-grid reveal">
-          <figure class="frame-img">
-            <img src="./assets/stilllife.jpg" alt="瀬戸焼風のマグカップ、眼鏡、リネン装丁の本、真鍮のオブジェ">
-          </figure>
-          <div>
-            <span class="act-badge">PROLOGUE — 序章</span>
-            <h2 class="sec-title">はじめまして。<br>ミツエって言います。<br><span style="font-size:0.46em;font-weight:400;color:var(--ink-soft);">（三枝 祥栄 ／ MITSUE YOSHIHARU）</span></h2>
-            <div class="prose">
-              <p>愛知県瀬戸市生まれ、1987年3月の早生まれです。</p>
-              <p>高校ではラグビー部で「思い切りさ」を学び、大学時代の中国・ハルピンへの半年留学をきっかけに、<strong class="mark-line">「言いたいことは言う、おかしなことはおかしいと言う」</strong>という軸ができました。</p>
-              <p>根っこにあるのは、昔から変わらない<strong class="mark-line">「つまらない話を、いかに面白く届けるか」</strong>という工夫。ここからは <strong>CHAPTER 01〜05</strong> の順に、僕の立ち位置・現場・武器・素顔をめくっていきます。</p>
-            </div>
+        <div class="prologue-grid">
+          <div class="sticky-col reveal">
+            <figure class="frame-img">
+              <img src="./assets/stilllife.jpg" alt="瀬戸焼風のマグカップ、眼鏡、リネン装丁の本、真鍮のオブジェ">
+            </figure>
             <div class="facts">
+              <div class="fact-row"><span class="fact-k">NAME</span><span>三枝 祥栄（ミツエ）</span></div>
               <div class="fact-row"><span class="fact-k">ORIGIN</span><span>愛知県瀬戸市</span></div>
               <div class="fact-row"><span class="fact-k">BIRTH</span><span>1987年3月（早生まれ）</span></div>
-              <div class="fact-row"><span class="fact-k">TYPE</span><span>INTP-T（論理学者型）</span></div>
               <div class="fact-row"><span class="fact-k">NEXT</span><span>北海道・三笠市（2027.01〜）</span></div>
+            </div>
+          </div>
+
+          <div class="reveal">
+            <span class="act-badge">PROLOGUE — 序章</span>
+            <h2 class="sec-title wipe">はじめまして、ミツエです。<br>絵画と剣道、そして思春期の達観。</h2>
+
+            <p class="qa-ask">子どもの頃や学生時代は、どんな環境で過ごされましたか？</p>
+            <div class="prose">
+              <p>愛知県瀬戸市で生まれ、小学校時代は<strong>絵画教室</strong>に通いながら、<strong>剣道</strong>もずっとやっていました。絵画教室ではデザインの素地が身についた気がしますし、剣道では礼儀正しさや人としての強さみたいなものを習得できました。中学でも油絵を続けて受賞したこともあります。</p>
+              <p>ただ中学入学の日、「剣道部は廃部になるので募集しません」と言われて始められなくて（笑）。代わりに入った卓球部で変な顧問に当たってしまい、今となっては帰宅部に徹して絵画と剣道を続けていればよかったな、というのは少しあります。</p>
+              <p>ちなみに3歳の頃、酒屋のトラックに轢かれたのに<strong>たんこぶと足の皮がめくれた程度で無傷</strong>だったという奇跡のエピソードもあります。なぜかそれまで乗れていた補助輪付き自転車には乗れなくなりましたけど。</p>
+            </div>
+
+            <div class="pull-quote">
+              「なんかやってんな、バカだなこいつ」くらいにしか思わず、その頃から少し達観していたのかもしれません。
+              <cite>— 中学時代のエピソードより</cite>
+            </div>
+
+            <div class="prose">
+              <p>兄とめちゃくちゃ喧嘩していたおかげか、中学時代にヤンキーかぶれから嫌がらせを受けた時も正直まったく怖くなかったんです。自分が悩まなかったからエスカレートもせず、一瞬で終わりました。</p>
+              <p>一方で、思春期の家族喧嘩（兄の反抗期、姉の不調）の空気を受けたダメージは意外と大きかったかもしれません。でも、<strong class="mark-line">「ダメージがあったからダメかというと、それは全くない」</strong>んですよね。</p>
             </div>
           </div>
         </div>
@@ -467,195 +577,259 @@
     </section>
 
     <!-- =====================================
-         CHAPTER 01: 三つの要素
+         CHAPTER 01: 原点と転機
          ===================================== -->
-    <section class="fs" id="ch1" data-theme="dark" data-crumb="Chapter 01 — 三つの要素" data-rail="ch1">
+    <section class="fs" id="ch1" data-theme="dark" data-crumb="Chapter 01 — 原点と転機" data-rail="ch1">
+      <div class="ambient-orb ambient-orb--1" aria-hidden="true"></div>
+      <div class="ambient-orb ambient-orb--2" aria-hidden="true"></div>
       <div class="container fs-inner">
         <div class="gate-layout reveal">
           <div>
             <span class="gate-kicker">Chapter 01</span>
-            <h2 class="gate-title">三つの要素</h2>
-            <p class="gate-lead">リーダーよりも、二番手よりも。<br>苗字に入った「三」の字を軸に、僕を構成する三つの立ち位置の話。</p>
+            <h2 class="gate-title">原点と転機。</h2>
+            <div class="draw-line"></div>
+            <p class="gate-lead">高校ラグビー、中国・ハルピン留学。<br>そして苗字の「三」につながる、僕だけの立ち位置の話。</p>
           </div>
           <ul class="gate-acts">
-            <li><span>ACT 01</span>三番手</li>
-            <li><span>ACT 02</span>第三者</li>
-            <li><span>ACT 03</span>第三の目</li>
+            <li><span>ACT 01</span>高校ラグビー部</li>
+            <li><span>ACT 02</span>中国・ハルピン留学</li>
+            <li><span>ACT 03</span>三つの立場（SVG図解）</li>
           </ul>
         </div>
       </div>
     </section>
 
     <!-- CH 01 / ACT 01 -->
-    <section class="act-light" id="ch1-act1" data-theme="light" data-crumb="CH 01 / ACT 01 — 三番手" data-rail="ch1">
-      <div class="drift-word" data-drift="-0.16" aria-hidden="true">ACT 01 — THIRD POSITION</div>
+    <section class="story story--alt" id="ch1-act1" data-theme="light" data-crumb="CH 01 / ACT 01 — ラグビー" data-rail="ch1">
+      <div class="drift-word" data-drift="-0.16" aria-hidden="true">ACT 01 — RUGBY</div>
       <div class="container">
         <div class="act-split reveal">
-          <div class="act-giant-idx">01</div>
+          <div>
+            <div class="act-num-lg">01</div>
+            <div class="act-num-cap">2002 — 2005 / Seto</div>
+          </div>
           <div>
             <span class="act-badge">CHAPTER 01 / ACT 01</span>
-            <h3 class="sec-title">三番手。</h3>
+            <h3 class="sec-title">「思い切り」と「強さ」をくれた、3年間のラグビー。</h3>
             <div class="prose">
-              <p>サードプレイスの話ではありません。組織の中の「三番目の頼れるポジション」の話です。</p>
-              <p>一番手のリーダーとして先頭に立って引っ張るのでも、二番手として右腕で固めるのでもなく、現場を自由に動き回って<strong class="mark-line">手が止まっているところをほどく</strong>のが三番手です。</p>
+              <p>瀬戸の高校に入学して、3年間ラグビー部でやり切りました。高校ラグビーは本当に楽しかったですね。今でも当時の仲間とは定期的に会っています。</p>
+              <p>これまでの経歴の中で「一番影響を与えた転機は？」と聞かれたら、ひとつは間違いなくこの3年間。自分の中の<strong class="mark-line">「思い切りさ」と「強さ」</strong>が身についた原体験です。</p>
             </div>
-            <p class="act-quote">主役の座を争わないからこそ、誰の隣にも座れます。</p>
           </div>
         </div>
       </div>
     </section>
 
     <!-- CH 01 / ACT 02 -->
-    <section class="act-light act-light--alt" id="ch1-act2" data-theme="light" data-crumb="CH 01 / ACT 02 — 第三者" data-rail="ch1">
-      <div class="drift-word" data-drift="0.16" aria-hidden="true">ACT 02 — THIRD PARTY</div>
+    <section class="story" id="ch1-act2" data-theme="light" data-crumb="CH 01 / ACT 02 — ハルピン留学" data-rail="ch1">
+      <div class="drift-word" data-drift="0.16" aria-hidden="true">ACT 02 — HARBIN</div>
       <div class="container">
         <div class="act-split reveal">
-          <div class="act-giant-idx act-giant-idx--red">02</div>
+          <div>
+            <div class="act-num-lg act-num-lg--red">02</div>
+            <div class="act-num-cap">2008.03 — 2008.08 / China</div>
+          </div>
           <div>
             <span class="act-badge">CHAPTER 01 / ACT 02</span>
-            <h3 class="sec-title">第三者。</h3>
+            <h3 class="sec-title">我慢ばかりしていると、損をする。<br>中国・ハルピン留学の半年。</h3>
             <div class="prose">
-              <p>スタッフは怒られたくないから、言えない。管理職は辞められたくない、嫌われたくないから、言えない。どちらも悪くないのに、本音が通らない。</p>
-              <p>その間に、コンサルのような上から目線ではなく、<strong class="mark-line">第三者として入って「双方が受け取れる形」にほどく</strong>のが僕の立ち位置です。</p>
+              <p>2005年に国際関係学部に入学したものの、入りたいゼミがなくて。3年生の時に国際文化学科の中国人ゼミに入り、そのまま4年次の半年、あえて日本人の少ない<strong>ハルピン</strong>へ留学しました。</p>
+              <p>当時は中国で反日思想が報道されていた時期でしたが、実際に行ってみると「意外とそんなことないんだな」と実感。日本みたいな「丁寧・厳か」とは違う、勢いと思い切りさに触れて価値観がアップデートされました。</p>
+              <p>もともと僕は、根っから人に気を使いがちで我慢しがちなタイプ。でも中国で我慢ばかりしていると本当に損をするんです。そこから<strong class="mark-line">「言いたいことは言う、おかしなことはおかしいと言う」</strong>という軸ができました。</p>
             </div>
-            <p class="act-quote">どちらの味方にもなりすぎず、現場に風を通す。</p>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- CH 01 / ACT 03 -->
-    <section class="act-light" id="ch1-act3" data-theme="light" data-crumb="CH 01 / ACT 03 — 第三の目" data-rail="ch1">
-      <div class="drift-word" data-drift="-0.16" aria-hidden="true">ACT 03 — THIRD EYE</div>
+    <!-- CH 01 / ACT 03: Three Positions + SVG Venn Draw -->
+    <section class="story story--alt" id="ch1-act3" data-theme="light" data-crumb="CH 01 / ACT 03 — 三つの立場" data-rail="ch1">
+      <div class="drift-word" data-drift="-0.16" aria-hidden="true">ACT 03 — THIRD POSITION</div>
       <div class="container">
-        <div class="act-split reveal">
-          <div class="act-giant-idx">03</div>
-          <div>
-            <span class="act-badge">CHAPTER 01 / ACT 03</span>
-            <h3 class="sec-title">第三の目。</h3>
-            <div class="prose">
-              <p>全体を見る「管理職の目」。手元の忙しさを見る「スタッフの目」。そのどちらにも映りにくい空気や違和感を、直感で拾う「第三の目」。</p>
-              <p>大きな改善は、立派な会議室からではなく、いつも<strong class="mark-line">「なんか変だな」</strong>という小さな気づきから始まります。</p>
-            </div>
-            <p class="act-quote">数字の手前にある空気の揺れを、見落とさない。</p>
+        <div class="reveal">
+          <span class="act-badge">CHAPTER 01 / ACT 03</span>
+          <h3 class="sec-title">三番手 × 第三者 × 第三の目。</h3>
+        </div>
+        <div class="venn-wrap reveal">
+          <svg class="venn-svg" viewBox="0 0 400 360" role="img" aria-label="管理職の目、スタッフの目、第三の目が重なり中心に改善のきっかけが生まれるベン図">
+            <circle class="venn-circle" cx="150" cy="145" r="90" fill="#171614" stroke="#171614"/>
+            <circle class="venn-circle venn-c2" cx="250" cy="145" r="90" fill="#1F3B30" stroke="#1F3B30"/>
+            <circle class="venn-circle venn-c3" cx="200" cy="230" r="90" fill="#B23A27" stroke="#B23A27"/>
+            <text x="115" y="128" font-family="Shippori Mincho, serif" font-size="14" fill="#171614" text-anchor="middle">管理職の目</text>
+            <text x="115" y="146" font-family="Noto Sans JP, sans-serif" font-size="10" fill="#524E46" text-anchor="middle">辞められたくない</text>
+            <text x="285" y="128" font-family="Shippori Mincho, serif" font-size="14" fill="#1F3B30" text-anchor="middle">スタッフの目</text>
+            <text x="285" y="146" font-family="Noto Sans JP, sans-serif" font-size="10" fill="#524E46" text-anchor="middle">怒られたくない</text>
+            <text x="200" y="272" font-family="Shippori Mincho, serif" font-size="15" font-weight="600" fill="#B23A27" text-anchor="middle">第三の目</text>
+            <text x="200" y="290" font-family="Noto Sans JP, sans-serif" font-size="10" fill="#B23A27" text-anchor="middle">空気・違和感・直感</text>
+            <text x="200" y="182" font-family="Shippori Mincho, serif" font-size="13" font-weight="700" fill="#171614" text-anchor="middle">ほどける</text>
+          </svg>
+          <div class="prose">
+            <p>苗字に入った「三」の字の通り、組織の中ではいつも<strong>リーダー（一番手）でも管理職（二番手）でもない、三番目の席</strong>が一番しっくり来ます。主役を争わないから、誰の隣にも座れる。</p>
+            <p>スタッフは「怒られたくない」から言えない。管理職は「辞められたくない」から言えない。どちらも悪くないのに本音が通らない間に、<strong class="mark-line">第三者として入って風を通す</strong>。</p>
+            <p>そして、どちらの目にも映りにくい空気を直感で拾う<strong>「第三の目」</strong>。大きな改善は、会議室ではなくいつも「なんか変だな」から始まります。</p>
           </div>
         </div>
       </div>
     </section>
 
     <!-- =====================================
-         CHAPTER 02: 3つのフィールド
+         CHAPTER 02: 三つの現場
          ===================================== -->
-    <section class="fs fs--green" id="ch2" data-theme="dark" data-crumb="Chapter 02 — 3つのフィールド" data-rail="ch2">
+    <section class="fs fs--green" id="ch2" data-theme="dark" data-crumb="Chapter 02 — 三つの現場" data-rail="ch2">
+      <div class="ambient-orb ambient-orb--2" aria-hidden="true"></div>
       <div class="container fs-inner">
         <div class="gate-layout reveal">
           <div>
             <span class="gate-kicker">Chapter 02</span>
-            <h2 class="gate-title">3つのフィールド</h2>
-            <p class="gate-lead">大学職員、ジム、個室サウナ。<br>形は変わっても、ずっとやってきたのは「言えない・聞けない」をほどくことでした。</p>
+            <h2 class="gate-title">三つの現場。</h2>
+            <div class="draw-line"></div>
+            <p class="gate-lead">大学職員、ホットヨガ・ジム、そして個室サウナ。<br>現場が変わるたび、僕の中の「翻訳力」と「仕組み化」が鍛えられていきました。</p>
           </div>
           <ul class="gate-acts">
-            <li><span>ACT 01</span>大学職員</li>
-            <li><span>ACT 02</span>ジム</li>
-            <li><span>ACT 03</span>PRIVATE SAUNA</li>
+            <li><span>ACT 01</span>母校の大学職員</li>
+            <li><span>ACT 02</span>ホットヨガ・ジム</li>
+            <li><span>ACT 03</span>個室サウナ・店長</li>
           </ul>
         </div>
       </div>
     </section>
 
-    <!-- CH 02 / ACT 01 -->
-    <section class="fs" id="ch2-act1" data-theme="dark" data-crumb="CH 02 / ACT 01 — 大学職員" data-rail="ch2">
+    <!-- CH 02 / ACT 01: 大学職員 -->
+    <section class="fs fs--short" id="ch2-act1" data-theme="dark" data-crumb="CH 02 / ACT 01 — 大学職員" data-rail="ch2">
       <img class="parallax-bg" data-speed="0.16" src="./assets/campus.jpg" alt="朝の光が差し込む静かな大学の回廊">
       <div class="scrim-left"></div>
       <div class="container fs-inner">
-        <div class="act-panel reveal">
+        <div class="field-banner reveal">
           <span class="act-badge act-badge--light">CHAPTER 02 / ACT 01</span>
-          <div class="act-big-num">01</div>
-          <span class="act-period">2009.04 — 2015.10（約6年半）</span>
-          <h3>大学職員</h3>
-          <p class="act-sub">事務の効率化と、「つまらない話」の土台</p>
-          <ul class="act-list">
-            <li>教職課程・教務課で、学生対応・ガイダンス運営・履修申告・シラバス作成・公文書作成を担当</li>
-            <li>未改善だった資料を読みやすく改良し、事務をマニュアル化（<strong>1週間→1〜2日に短縮</strong>）</li>
-            <li>「事務の話は相手からすると基本つまらない」と気づき、楽しく聞いてもらう工夫の原点に</li>
-          </ul>
+          <span class="field-period">2009.04 — 2015.10（約6年半）</span>
+          <h3>母校の大学職員</h3>
+          <p class="field-sub">「事務の話は、相手にとって基本つまらない」と知った場所。</p>
+          <span class="field-stat">事務改善：1週間かかっていた業務 → 1〜2日に短縮</span>
+        </div>
+      </div>
+    </section>
+    <section class="story" data-theme="light" data-crumb="CH 02 / ACT 01 — 大学職員" data-rail="ch2">
+      <div class="container container--narrow reveal">
+        <p class="qa-ask">なぜ母校の大学職員になろうと思ったのですか？</p>
+        <div class="prose">
+          <p>きっかけは大学からの要請で立ち上げた<strong>「国際交流サークル」の代表経験</strong>でした。活動の中で見えてきたのは、学生が大学に対して「不便だな」、事務職に対して「相手にしてくれない」という冷たい感情を持っている現実でした。</p>
+          <p>後輩たちがそんな環境で学ぶのが寂しくて、「自分が良い状態を提供する側に回りたい」と入職しました。主に<strong>教職課程や教務課</strong>で、学生相談、ガイダンス運営、履修申告、シラバス作成、文科省や教育委員会向けの公文書作成を担当しました。</p>
+          <p>最初は裏方で縛りも多くてもどかしかったけれど、ずっと改善されていなかった資料を学生が読みやすい形に改良したり、事務をマニュアル化して<strong>1週間の業務を1〜2日に短縮</strong>したりと、やりたかったことが形になりました。</p>
+        </div>
+        <div class="compare-grid">
+          <div class="compare-box">
+            <span class="c-tag">気づいたこと</span>
+            <h4>事務職の話は「つまらない」前提</h4>
+            <p>お店の店員や大学事務の話は、相手からすると基本的に退屈。だからこそ、どう面白く届けるかを日々工夫する土台ができました。</p>
+          </div>
+          <div class="compare-box compare-box--after">
+            <span class="c-tag">退職を決めた理由</span>
+            <h4>残業月130時間と、ビジネス感覚への危機感</h4>
+            <p>手取りは多かったけどメンタルが削られたのと、「売上や利益の観点がないままではダメになりそう」と関東への転職を決意しました。</p>
+          </div>
         </div>
       </div>
     </section>
 
-    <!-- CH 02 / ACT 02 -->
-    <section class="fs" id="ch2-act2" data-theme="dark" data-crumb="CH 02 / ACT 02 — ジム" data-rail="ch2">
+    <!-- CH 02 / ACT 02: ジム -->
+    <section class="fs fs--short" id="ch2-act2" data-theme="dark" data-crumb="CH 02 / ACT 02 — ジム" data-rail="ch2">
       <img class="parallax-bg" data-speed="0.16" src="./assets/gym.jpg" alt="自然光が差し込むミニマルで洗練されたジムスタジオ">
       <div class="scrim-right"></div>
       <div class="container fs-inner">
-        <div class="act-panel act-panel--right reveal">
+        <div class="field-banner field-banner--right reveal">
           <span class="act-badge act-badge--light">CHAPTER 02 / ACT 02</span>
-          <div class="act-big-num">02</div>
-          <span class="act-period">2015.11 — 2021.7頃（約6年）</span>
-          <h3>ジム</h3>
-          <p class="act-sub">業務別の冊子化と、働く基準づくり</p>
-          <ul class="act-list">
-            <li>受付・入会案内に「楽しく聞いてもらう」工夫を応用。その後マネージャーとして売上管理・広報を担当</li>
-            <li>散らばっていたマニュアルを業務別に冊子化し、存在しなかった<strong>接客マニュアルを新規作成</strong></li>
-            <li>ポスター制作を機に Photoshop / Illustrator を使い始め、デザイン業務も担当</li>
-          </ul>
+          <span class="field-period">2015.11 — 2021.7頃（約6年）</span>
+          <h3>ホットヨガ・ジム</h3>
+          <p class="field-sub">事務の効率化 × 楽しく伝えるクロージング × デザイン。</p>
+        </div>
+      </div>
+    </section>
+    <section class="story story--alt" data-theme="light" data-crumb="CH 02 / ACT 02 — ジム" data-rail="ch2">
+      <div class="container container--narrow reveal">
+        <p class="qa-ask">大学職員の経験は、ジムの現場でどう活きましたか？</p>
+        <div class="prose">
+          <p>入社当時の「クロージング（入会案内）」は淡々として機械的な説明が多くて、「これだとお客様は楽しく入会しないな」と思ったんです。そこで大学時代に学んだ<strong class="mark-line">「スタッフの話は基本つまらない」という視点を応用</strong>しました。</p>
+          <p>さらにジムの職場は書類作業や事務処理が得意ではないことが多く、大学事務の経験がドンピシャで効きました。散らばっていたマニュアルを業務別に冊子化し、存在しなかった<strong>接客マニュアルを新規作成</strong>して標準化を進めました。</p>
+          <p>その後マネージャーとして売上管理・広告宣伝・メディア対応も担当。ポスター制作をきっかけに仕事で初めて <strong>Photoshop / Illustrator</strong> を使い始めたのも、この現場の面白い収穫でした。</p>
         </div>
       </div>
     </section>
 
-    <!-- CH 02 / ACT 03 -->
-    <section class="fs" id="ch2-act3" data-theme="dark" data-crumb="CH 02 / ACT 03 — PRIVATE SAUNA" data-rail="ch2">
+    <!-- CH 02 / ACT 03: 個室サウナ -->
+    <section class="fs fs--short" id="ch2-act3" data-theme="dark" data-crumb="CH 02 / ACT 03 — 個室サウナ" data-rail="ch2">
       <img class="parallax-bg" data-speed="0.16" src="./assets/sauna.jpg" alt="柔らかな光と湯気に包まれた木と石のプライベートサウナ">
       <div class="scrim-left"></div>
       <div class="container fs-inner">
-        <div class="act-panel reveal">
+        <div class="field-banner reveal">
           <span class="act-badge act-badge--light">CHAPTER 02 / ACT 03</span>
-          <div class="act-big-num">03</div>
-          <span class="act-period">2021.11 — 2026.12（約5年）</span>
-          <h3>PRIVATE SAUNA</h3>
-          <p class="act-sub">おもてなしへの転換と、AIでほどく仕組み</p>
-          <ul class="act-list">
-            <li>コロナ禍の業態転換で立ち上げ・店長に就任。「ハードよりソフト（おもてなし）」へ転換</li>
-            <li>紙のマニュアルを Googleドキュメント／Drive でオンライン化。Gemini Notebook でAI化し、聞きづらい疑問を自分で確認できる形に</li>
-            <li>口コミ返信やSNS投稿の文面作成にもAIを組み込み、育成と接客の質に集中できる環境を整備</li>
-          </ul>
+          <span class="field-period">2020 — 2026（立ち上げ・店長）</span>
+          <h3>個室サウナ「ロウリュランド」</h3>
+          <p class="field-sub">「ハードよりソフト」——ビジネスライクから、おもてなしへ。</p>
+        </div>
+      </div>
+    </section>
+    <section class="story" data-theme="light" data-crumb="CH 02 / ACT 03 — 個室サウナ" data-rail="ch2">
+      <div class="container container--narrow reveal">
+        <p class="qa-ask">コロナ禍の業態転換で、どんな発見がありましたか？</p>
+        <div class="prose">
+          <p>2020年のコロナ禍でホットヨガ事業が厳しくなり、同じ場所で「個室サウナ」を立ち上げることになりました。正直それまでサウナにあまり興味がなかったのですが、いろんなサウナを巡って徹底的に研究しました。</p>
+          <p>一番の気づきは、ジムと温浴の空気の違いです。ジムは「新しい自分になろう！」と来る人が多いからビジネスライクでも問題ない。でも温浴はリラックスしに来る場所だから、<strong class="mark-line">ビジネス臭を出した瞬間にお客様の心が離れてしまう</strong>んですよね。</p>
+        </div>
+        <div class="compare-grid">
+          <div class="compare-box">
+            <span class="c-tag">Gym / Fitness</span>
+            <h4>「頑張ろう！」のエネルギー</h4>
+            <p>目的が明確で、ビジネスライクな案内でも受け入れられやすい現場。</p>
+          </div>
+          <div class="compare-box compare-box--after">
+            <span class="c-tag">Private Sauna</span>
+            <h4>「ととのいたい」の余白</h4>
+            <p>紙マニュアル → Googleドキュメント → Gemini Notebook（AI化）で聞きづらい疑問を減らし、スタッフはおもてなしに集中。</p>
+          </div>
         </div>
       </div>
     </section>
 
     <!-- =====================================
-         CHAPTER 03: 3つのパワー
+         CHAPTER 03: 言葉・仕組み・AI
          ===================================== -->
-    <section class="fs" id="ch3" data-theme="dark" data-crumb="Chapter 03 — 3つのパワー" data-rail="ch3">
+    <section class="fs" id="ch3" data-theme="dark" data-crumb="Chapter 03 — 言葉・仕組み・AI" data-rail="ch3">
       <img class="parallax-bg" data-speed="0.14" src="./assets/desk.jpg" alt="朝の光が差すミニマルなワークデスクとノートとコーヒー">
+      <div class="ambient-orb ambient-orb--1" aria-hidden="true"></div>
       <div class="scrim-gate"></div>
       <div class="container fs-inner">
         <div class="gate-layout reveal">
           <div>
             <span class="gate-kicker">Chapter 03</span>
-            <h2 class="gate-title">3つのパワー</h2>
-            <p class="gate-lead">3つの現場で育った武器たち。<br>言葉を整え、仕組みに落とし、面倒な下準備はAIに預ける。</p>
+            <h2 class="gate-title">言葉・仕組み・AI。</h2>
+            <div class="draw-line"></div>
+            <p class="gate-lead">現場で磨いた3つの武器の正体。<br>すべては、目の前の人に心地いい時間を返すための工夫です。</p>
           </div>
           <ul class="gate-acts">
-            <li><span>ACT 01</span>聞いてもらえる言葉</li>
-            <li><span>ACT 02</span>迷わない仕組み</li>
-            <li><span>ACT 03</span>AIの下準備</li>
+            <li><span>ACT 01</span>翻訳する言葉</li>
+            <li><span>ACT 02</span>カレーのレシピ（仕組み）</li>
+            <li><span>ACT 03</span>優秀な副店長（AI）</li>
           </ul>
         </div>
       </div>
     </section>
 
     <!-- CH 03 / ACT 01 -->
-    <section class="act-light" id="ch3-act1" data-theme="light" data-crumb="CH 03 / ACT 01 — 言葉" data-rail="ch3">
+    <section class="story story--alt" id="ch3-act1" data-theme="light" data-crumb="CH 03 / ACT 01 — 言葉" data-rail="ch3">
       <div class="drift-word" data-drift="0.16" aria-hidden="true">ACT 01 — WORDS</div>
       <div class="container">
         <div class="act-split reveal">
-          <div class="act-giant-idx">01</div>
+          <div>
+            <div class="act-num-lg">01</div>
+            <div class="act-num-cap">Translation &amp; Warmth</div>
+          </div>
           <div>
             <span class="act-badge">CHAPTER 03 / ACT 01</span>
-            <h3 class="sec-title">聞いてもらえる言葉。</h3>
+            <h3 class="sec-title">「つまらない話」を、翻訳する技術。</h3>
             <div class="prose">
-              <p>店員や事務員の話は、相手からすると基本つまらない。だからこそ、難しい横文字を使わず、実体験・ロジック・少しの冗談で「ちょっと面白いな」と届ける工夫を磨きました。</p>
+              <p>難しい横文字や意識高いフレーズは使いません。最初にちょっと冗談を言ったり軽くふざけたりして距離を縮め、実体験とロジックを混ぜて「ちょっと面白いな」と届けるのが僕のやり方です。</p>
+              <p>絶対にやらないのは<strong>知ったかぶり</strong>。相手が本当に好きなジャンルの話で薄い知識を合わせようとすると一瞬で見透かされます。知らないことは「詳しくないので教えてください！」と素直に聞く方が、ずっと距離が縮まります。表面的な質問力より、因果をちゃんと受け止める<strong class="mark-line">「理解力」</strong>を大事にしています。</p>
+              <p>根っこにあるのはコンビニバイト時代からの感覚です。少額でも高額でも、1円でも払ってくれている人は大切なお客様。日々のストレスに耐えて稼いだ<strong>「苦労した1円」</strong>に見合う心地いい時間を返せば、信頼はちゃんと積み上がります。</p>
             </div>
           </div>
         </div>
@@ -663,16 +837,21 @@
     </section>
 
     <!-- CH 03 / ACT 02 -->
-    <section class="act-light act-light--alt" id="ch3-act2" data-theme="light" data-crumb="CH 03 / ACT 02 — 仕組み" data-rail="ch3">
+    <section class="story" id="ch3-act2" data-theme="light" data-crumb="CH 03 / ACT 02 — 仕組み" data-rail="ch3">
       <div class="drift-word" data-drift="-0.16" aria-hidden="true">ACT 02 — SYSTEMS</div>
       <div class="container">
         <div class="act-split reveal">
-          <div class="act-giant-idx act-giant-idx--red">02</div>
+          <div>
+            <div class="act-num-lg act-num-lg--red">02</div>
+            <div class="act-num-cap">Manual as a Recipe</div>
+          </div>
           <div>
             <span class="act-badge">CHAPTER 03 / ACT 02</span>
-            <h3 class="sec-title">迷わない仕組み。</h3>
+            <h3 class="sec-title">マニュアルは、「個性を殺すもの」じゃない。</h3>
             <div class="prose">
-              <p>冊子化 → オンライン化 → AIに聞ける形へ。初めて入るスタッフでも「なぜそうするのか」が分かる粒度で整え、現場が止まらない土台を作ります。</p>
+              <p>「マニュアルがあると接客の個性が死ぬ」という意見には、僕は反対です。<strong class="mark-line">カレーの基本レシピがあるからこそ、隠し味やアレンジが活きる</strong>のと同じなんですよね。土台がないまま「臨機応変にやって」と言うのは、ただの丸投げで現場が苦しくなるだけです。</p>
+              <p>理想は、初めてバイトする高校生でも分かる粒度で、感情論ではなく<strong>「行動と結果の因果関係（なぜそうするのか）」</strong>を明記して、常にアップデートし続ける形。冊子化 → オンライン化 → AIに聞ける形へと、道具を進化させてきました。</p>
+              <p>ちなみに僕自身、昔からミスは多い方です。もちろん反省して仕組みは直しますが、心が折れそうな時は<strong>「飛行機を墜落させたわけじゃないし、医療ミスで人の生き死にが関わったわけじゃない」</strong>と切り替える図太さを持つようにしています。</p>
             </div>
           </div>
         </div>
@@ -680,14 +859,15 @@
     </section>
 
     <!-- CH 03 / ACT 03 -->
-    <section class="act-light act-light--auto" id="ch3-act3" data-theme="light" data-crumb="CH 03 / ACT 03 — AIの下準備" data-rail="ch3">
+    <section class="story story--alt" id="ch3-act3" data-theme="light" data-crumb="CH 03 / ACT 03 — AI" data-rail="ch3">
       <div class="drift-word" data-drift="0.16" aria-hidden="true">ACT 03 — AI PARTNER</div>
       <div class="container">
         <div class="reveal">
           <span class="act-badge">CHAPTER 03 / ACT 03</span>
-          <h3 class="sec-title">AIの下準備。</h3>
+          <h3 class="sec-title">ゲーム感覚と「面倒くさがり」が生んだ、優秀な副店長。</h3>
           <div class="prose">
-            <p>正直、面倒くさがりだからこそ仕組み化する。頭と感情をすり減らす下準備をAIという優秀なパートナーに預けて、人間は目の前の人に<strong class="mark-line">体温で返します</strong>。</p>
+            <p>AIを触り始めたきっかけは、本当に<strong>「ゲーム感覚」</strong>でした。PC黎明期・創成期世代の好奇心に加えて、自覚している「面倒くさがり・先延ばし癖・飽き性」。Excel関数もAIも、原動力はずっと「自分が楽をするため」です。</p>
+            <p>印象的だったのは、パソコンに疎くメール文面が苦手だったスタッフにAIの使い方を教えたこと。<strong class="mark-line">問い合わせメールを物怖じせず送れるようになった</strong>瞬間、「あ、AIって冷たい自動化じゃなく、現場の安心感を作る相棒なんだ」と確信しました。</p>
           </div>
         </div>
 
@@ -722,16 +902,18 @@
          ===================================== -->
     <section class="fs" id="ch4" data-theme="dark" data-crumb="Chapter 04 — 素顔とギャップ" data-rail="ch4">
       <img class="parallax-bg" data-speed="0.14" src="./assets/offduty.jpg" alt="暖かいランプの光に照らされた夜のデスクとマイクとヘッドホン">
+      <div class="ambient-orb ambient-orb--2" aria-hidden="true"></div>
       <div class="scrim-gate"></div>
       <div class="container fs-inner">
         <div class="gate-layout reveal">
           <div>
             <span class="gate-kicker">Chapter 04</span>
-            <h2 class="gate-title">素顔とギャップ</h2>
-            <p class="gate-lead">ここからは少し肩の力を抜いて。<br>仕事で使っている道具箱と、オフの時間、そして表と裏の顔をめくってみてください。</p>
+            <h2 class="gate-title">素顔とギャップ。</h2>
+            <div class="draw-line"></div>
+            <p class="gate-lead">冷たい理屈屋ではなく、人の違いと現場の空気をロジカルに面白がるタイプ。<br>道具箱とオフの時間、そして表と裏。</p>
           </div>
           <ul class="gate-acts">
-            <li><span>ACT 01</span>強みの道具箱</li>
+            <li><span>ACT 01</span>INTP-T × Top 5</li>
             <li><span>ACT 02</span>オフの顔</li>
             <li><span>ACT 03</span>ギャップ図鑑</li>
           </ul>
@@ -739,30 +921,40 @@
       </div>
     </section>
 
-    <!-- CH 04 / ACTS -->
-    <section class="act-light act-light--alt act-light--auto" id="ch4-act1" data-theme="light" data-crumb="CH 04 — 素顔とギャップ" data-rail="ch4">
+    <!-- CH 04 BODY -->
+    <section class="story" id="ch4-act1" data-theme="light" data-crumb="CH 04 — 素顔とギャップ" data-rail="ch4">
       <div class="drift-word" data-drift="-0.16" aria-hidden="true">TOOLBOX &amp; GAPS</div>
       <div class="container">
         <div class="reveal">
           <span class="act-badge">CHAPTER 04 / ACT 01</span>
-          <h3 class="sec-title">INTP-T × 強みの道具箱。</h3>
-        </div>
-        <div class="toolbox-row stagger">
-          <div class="tool-box"><div class="t-num">①</div><h4>慎重さ</h4><p>表面下のリスクを見て無駄を減らす。聞くことが多く、口は堅い方です。</p></div>
-          <div class="tool-box"><div class="t-num">②</div><h4>個別化</h4><p>人をひとくくりにせず、一人ひとりの違いや「なぜそう動くか」を観察する。</p></div>
-          <div class="tool-box"><div class="t-num">③</div><h4>学習欲</h4><p>「知らない→できる」に変わる過程そのものが面白い。同じ繰り返しには飽きやすい。</p></div>
-          <div class="tool-box"><div class="t-num">④</div><h4>適応性</h4><p>急な予定変更やトラブルにも、「今、どう動くか」にすぐ切り替えられる。</p></div>
-          <div class="tool-box"><div class="t-num">⑤</div><h4>着想</h4><p>無関係に見えるもの同士をつなげて、ありふれたものをひっくり返す。</p></div>
+          <h3 class="sec-title">INTP-T × CliftonStrengths® Top 5。</h3>
+          <p style="color:var(--ink-soft);max-width:62ch;">※バーは公式スコアではなく、診断結果をもとにした自己理解のイメージです。</p>
         </div>
 
-        <div style="margin-top:80px;" class="reveal">
+        <div class="bar-list reveal" style="max-width:680px;">
+          <div class="bar-row"><div class="bar-labels"><span>外向（E）</span><span><strong>内向（I）寄り</strong></span></div><div class="bar-track"><div class="bar-fill" style="--pct:68%"></div></div></div>
+          <div class="bar-row"><div class="bar-labels"><span>感覚（S）</span><span><strong>直観（N）寄り</strong></span></div><div class="bar-track"><div class="bar-fill" style="--pct:74%"></div></div></div>
+          <div class="bar-row"><div class="bar-labels"><span>感情（F）</span><span><strong>思考（T）寄り（でも寄り添う）</strong></span></div><div class="bar-track"><div class="bar-fill" style="--pct:64%"></div></div></div>
+          <div class="bar-row"><div class="bar-labels"><span>判断（J）</span><span><strong>知覚（P）寄り・柔軟</strong></span></div><div class="bar-track"><div class="bar-fill" style="--pct:78%"></div></div></div>
+          <div class="bar-row"><div class="bar-labels"><span>自己主張（A）</span><span><strong>慎重（T）</strong></span></div><div class="bar-track"><div class="bar-fill" style="--pct:72%"></div></div></div>
+        </div>
+
+        <div class="toolbox-row stagger">
+          <div class="tool-box"><div class="t-num">① 慎重さ</div><h4>リスクを先に見抜く</h4><p>良い点・悪い点を秤にかけ、資源を無駄にしない。聞くことが多く、口は堅い方です。</p></div>
+          <div class="tool-box"><div class="t-num">② 個別化</div><h4>違いを面白がる</h4><p>人をひとくくりにせず、一人ひとりの違いや行動の因果関係を鋭く観察します。</p></div>
+          <div class="tool-box"><div class="t-num">③ 学習欲</div><h4>知らない→できる</h4><p>肩書きより学習プロセス自体が楽しい。同じことの繰り返しには飽きやすい。</p></div>
+          <div class="tool-box"><div class="t-num">④ 適応性</div><h4>今、どう動くか</h4><p>急な変化やトラブルにも動じず対応。古い手順の強制は少し苦手です。</p></div>
+          <div class="tool-box"><div class="t-num">⑤ 着想</div><h4>ありふれたものを反転</h4><p>無関係に見えるものを結びつけて、新しい視点からひっくり返すのが得意。</p></div>
+        </div>
+
+        <div style="margin-top:88px;" class="reveal">
           <span class="act-badge">CHAPTER 04 / ACT 02</span>
           <h3 class="sec-title">オフの顔。</h3>
         </div>
         <div class="off-row stagger">
-          <div class="off-item"><div class="o-num">01</div><h4>格闘技観戦（RIZIN）</h4><p>2019年から月1ペースで現地観戦。大晦日も欠かさず、15分にぶつける姿にリスペクト。</p></div>
-          <div class="off-item"><div class="o-num">02</div><h4>ゲーム</h4><p>FPSからオープンワールドTPSまで（『GTA6』『サイバーパンク』）。AIもこのゲーム感覚から。</p></div>
-          <div class="off-item"><div class="o-num">03</div><h4>Podcast『犬蝉』</h4><p>同級生コンビで配信中の『うちの犬が蝉を食った』。素の僕に近い場所。</p></div>
+          <div class="off-item"><div class="o-num">01</div><h4>格闘技観戦（RIZIN）</h4><p>2019年頃から月1ペースで現地観戦。2021年からは毎年大晦日も現地へ。長い準備をわずか15分（早ければ1分）にぶつける姿に強い敬意を抱いています。</p></div>
+          <div class="off-item"><div class="o-num">02</div><h4>ゲーム</h4><p>昔からFPSが好きで、最近はオープンワールドのTPSに夢中（『GTA6』『サイバーパンク』など）。AIを触り始めたきっかけも、このゲーム感覚。</p></div>
+          <div class="off-item"><div class="o-num">03</div><h4>Podcast『犬蝉』</h4><p>同級生コンビで配信中のPodcast『うちの犬が蝉を食った』。肩の力を抜いて喋る、素の僕に近い場所。</p></div>
         </div>
 
         <div style="margin-top:88px;" class="gap-head reveal">
@@ -785,38 +977,58 @@
     </section>
 
     <!-- =====================================
-         CHAPTER 05: 次の舞台へ
+         CHAPTER 05: 2025年の葛藤と、三笠への転機
          ===================================== -->
-    <section class="fs" id="ch5" data-theme="dark" data-crumb="Chapter 05 — 次の舞台へ" data-rail="ch5">
+    <section class="fs" id="ch5" data-theme="dark" data-crumb="Chapter 05 — 葛藤と三笠への転機" data-rail="ch5">
       <img class="parallax-bg" data-speed="0.14" src="./assets/hokkaido.jpg" alt="冬の朝の北海道、雪景色と湯けむりが立ちのぼる温泉">
       <div class="scrim-gate"></div>
       <div class="container fs-inner">
         <div class="gate-layout reveal">
           <div>
-            <span class="gate-kicker">Chapter 05 / ACT 01 — 2027.01</span>
-            <h2 class="gate-title">北海道・三笠市へ。</h2>
-            <p class="gate-lead">
-              2027年1月から、北海道・三笠市の温泉旅館へ参画します。<br>
-              メインは旅館のWeb集客と、国王のプリン売り。<br>
-              これまでの引き出しを全部持って、新しい現場で走ります。
-            </p>
-            <p style="margin-top:22px;font-size:0.94rem;color:rgba(246,243,236,0.82);max-width:46ch;">
-              45歳頃に向けては、自分が走るプレイヤーから後進を育てて「与える側」の仕事へ。手を動かしながら、少しずつ役割を広げていきたいと思っています。
-            </p>
+            <span class="gate-kicker">Chapter 05</span>
+            <h2 class="gate-title">葛藤と、三笠へ。</h2>
+            <div class="draw-line"></div>
+            <p class="gate-lead">2025年、心が折れたこと。<br>北海道のAIセミナーで出会った、運命の次の舞台。</p>
           </div>
           <ul class="gate-acts">
-            <li><span>ACT 01</span>北海道・三笠市</li>
-            <li><span>VISION</span>与える側の仕事へ</li>
+            <li><span>ACT 01</span>2025年の葛藤</li>
+            <li><span>ACT 02</span>杉浦さんとの出会い</li>
+            <li><span>ACT 03</span>すぎうらんどの広報へ</li>
           </ul>
         </div>
       </div>
     </section>
 
+    <section class="story story--alt" data-theme="light" data-crumb="CH 05 — 葛藤と三笠への転機" data-rail="ch5">
+      <div class="drift-word" data-drift="0.16" aria-hidden="true">MIKASA 2027</div>
+      <div class="container container--narrow reveal">
+        <span class="act-badge">CHAPTER 05 / ACT 01 — 03</span>
+        <h3 class="sec-title">「肩透かし」の先にあった、北海道・三笠市。</h3>
+
+        <p class="qa-ask">2025年の転機について、率直に教えていただけますか？</p>
+        <div class="prose">
+          <p>2025年あたりから、個室サウナに対して本腰が入らなくなってしまいました。いろんなサウナに行ってレポートや共有をしても、現場に刺さらず流れていく「肩透かし」が続いて。1月に入社した社員がすぐ辞めてしまったことも重なり、一度心が折れてしまったんです。</p>
+          <p>それでも10年間お世話になった会社や、これまでのお客さん・関係者の方々への感謝はずっと大切にしています。その上で「このまま続けても会社のためにも自分のためにもならない」と区切りをつけ、2027年から心機一転することにしました。</p>
+        </div>
+
+        <p class="qa-ask">北海道・三笠「湯の元温泉旅館」との出会いは？</p>
+        <div class="prose">
+          <p>転機は2025年5月、北海道のセミナーで「AIについて喋ってくれないか」と言われたことでした。そこに偶然参加されていたのが、<strong>湯の元温泉旅館</strong>のオーナー・<strong>杉浦 一生（すぎうら いっせい）さん</strong>（元・全日本プロレス「ブルート一生」として活躍後、福祉事業や地域コミュニティ「すぎうらんど」を展開）だったんです。</p>
+          <p>「うちで働いてほしい」と声をかけていただき、2027年1月から参画することになりました。役割は、旅館のWeb集客（SNS・Web・MEOでの広報）と、福祉事業の補助金事務サポート。<strong class="mark-line">「すぎうらんどの国王」の下で働く広報</strong>として、杉浦さんや旅館の魅力を全国に広めていきます。</p>
+        </div>
+
+        <div class="pull-quote">
+          45歳頃に向けては、現場で自分が走るプレイヤーから、後進を育てて誰かに「与える側」の仕事へ。
+          <cite>— 5年後のビジョン</cite>
+        </div>
+      </div>
+    </section>
+
     <!-- =====================================
-         EPILOGUE
+         EPILOGUE: あとがき
          ===================================== -->
-    <section class="act-light act-light--auto" id="epilogue" data-theme="light" data-crumb="Epilogue — あとがき" data-rail="epilogue">
-      <div class="drift-word" data-drift="0.16" aria-hidden="true">EPILOGUE</div>
+    <section class="story" id="epilogue" data-theme="light" data-crumb="Epilogue — あとがき" data-rail="epilogue">
+      <div class="drift-word" data-drift="-0.16" aria-hidden="true">EPILOGUE</div>
       <div class="container">
         <div class="reveal">
           <span class="act-badge">EPILOGUE — あとがき</span>
@@ -830,13 +1042,32 @@
           <article class="menu-card"><div class="menu-num">03</div><h3>小さい現場へのAI導入の下準備</h3><p>GoogleドキュメントとAIチャットのような手の届く道具から。何を任せて何を人間がやるかの線引きを決める下準備です。</p><ul class="menu-tags"><li>道具選びの壁打ち</li><li>マニュアルのAI化</li><li>任せる範囲の線引き</li></ul></article>
         </div>
 
-        <span class="crumb" style="margin-top:16px;">Honest Q&amp;A <span class="sep">/</span> 本音で答えます</span>
+        <div class="fit-grid reveal">
+          <div class="fit-box fit-box--yes">
+            <h4>◎ 向いている相談</h4>
+            <ul>
+              <li>・地味な案内を、聞いてもらえる形にしたい</li>
+              <li>・スタッフが迷うポイントを、仕組みで減らしたい</li>
+              <li>・AIを使いたいけど、現場が不安がっている</li>
+            </ul>
+          </div>
+          <div class="fit-box fit-box--no">
+            <h4>× 向いていない相談</h4>
+            <ul>
+              <li>・売り込みの文句だけがほしい</li>
+              <li>・現場の声を聞かずに、丸投げで進めたい</li>
+              <li>・知ったかぶりのまま、体裁だけ整えたい</li>
+            </ul>
+          </div>
+        </div>
+
+        <span class="act-badge">HONEST Q&amp;A — 本音で答えます</span>
         <div class="qa-list reveal">
           <div class="qa-item is-open"><button class="qa-q" aria-expanded="true"><span><span class="q-num">Q.01</span>なぜ「三番手」なんですか？</span><span class="qa-sign">−</span></button><div class="qa-a">リーダーとして引っ張るより、二番手として固めるより、現場を自由に動き回って、手が止まっているところをほどく方が得意なんですよね。主役を争わないぶん本音も言いやすいし、誰の隣にも座れる。名前の「三」もあって、三番目の頼れるポジションが一番しっくり来ています。</div></div>
           <div class="qa-item"><button class="qa-q" aria-expanded="false"><span><span class="q-num">Q.02</span>マニュアルがあると、接客の個性が死にませんか？</span><span class="qa-sign">＋</span></button><div class="qa-a">僕は逆だと思っています。カレーの基本レシピがあるからこそ、隠し味やアレンジが活きるのと同じなんですよね。土台がないまま「臨機応変にやって」と言うのはただの丸投げで、現場が苦しくなるだけ。初めてバイトする高校生でも「なぜそうするのか」がわかる粒度で作って、常にアップデートし続けるのが理想です。</div></div>
           <div class="qa-item"><button class="qa-q" aria-expanded="false"><span><span class="q-num">Q.03</span>お客さんと話すとき、一番気をつけていることは？</span><span class="qa-sign">＋</span></button><div class="qa-a">知ったかぶりを絶対にしないことです。知らないことは「詳しくないので教えてください！」と素直に聞いた方がずっと距離が縮まります。表面的な質問力より、相手の話をちゃんと受け止める「理解力」を大事にしたいですね。</div></div>
-          <div class="qa-item"><button class="qa-q" aria-expanded="false"><span><span class="q-num">Q.04</span>仕事でミスをしてしまったとき、どう立て直しますか？</span><span class="qa-sign">＋</span></button><div class="qa-a">正直、昔からミスは多い方です。もちろん反省して仕組みは直しますが、心が折れそうなときは「飛行機を墜落させたわけじゃないし、人の生き死にが関わったわけじゃない」と切り替えるようにしています。</div></div>
-          <div class="qa-item"><button class="qa-q" aria-expanded="false"><span><span class="q-num">Q.05</span>「売り込み臭」が苦手って、どういう意味ですか？</span><span class="qa-sign">＋</span></button><div class="qa-a">今のお客さんは「売り込み」をすぐに見抜きます。日々の仕事やストレスに耐えて稼いだ「苦労した1円」に見合う心地いい時間を返せば、結果的に信頼はちゃんと積み上がっていきます。</div></div>
+          <div class="qa-item"><button class="qa-q" aria-expanded="false"><span><span class="q-num">Q.04</span>仕事でミスをしてしまったとき、どう立て直しますか？</span><span class="qa-sign">＋</span></button><div class="qa-a">正直、昔からミスは多い方です。もちろん反省して仕組みは直しますが、心が折れそうなときは「飛行機を墜落させたわけじゃないし、医療ミスで人の生き死にが関わったわけじゃない」と切り替えるようにしています。</div></div>
+          <div class="qa-item"><button class="qa-q" aria-expanded="false"><span><span class="q-num">Q.05</span>「売り込み臭」が苦手って、どういう意味ですか？</span><span class="qa-sign">＋</span></button><div class="qa-a">売上が大事なのは大前提ですが、今のお客さんは「売り込み」をすぐに見抜きます。コンビニでバイトしていた頃から、1円でも払ってくれている人は大切なお客さんだと思ってきました。日々のストレスに耐えて稼いだ「苦労した1円」に見合う心地いい時間を返せば、結果的に信頼はちゃんと積み上がっていきます。</div></div>
         </div>
 
         <div class="cta-box reveal" id="contact">
@@ -855,7 +1086,7 @@
   <footer class="colophon">
     <div class="container colophon-in">
       <div><span class="colophon-name">YOSHIHARU MITSUE（三枝 祥栄）</span> — 退屈を、ひっくり返す。</div>
-      <div><span>Pattern D — © 2026</span> <a href="#cover" style="margin-left:16px;text-decoration:underline;text-underline-offset:4px;">Cover ↑</a></div>
+      <div><span>Pattern D: Long Interview — © 2026</span> <a href="#cover" style="margin-left:16px;text-decoration:underline;text-underline-offset:4px;">Cover ↑</a></div>
     </div>
   </footer>
 
@@ -903,7 +1134,7 @@
       });
     });
 
-    // Reveal observer
+    // Reveal observer (covers .reveal, .stagger, .mark-line, .wipe, .venn-wrap, .bar-list)
     const io = new IntersectionObserver(entries => {
       entries.forEach(e => {
         if (e.isIntersecting) {
@@ -912,7 +1143,7 @@
         }
       });
     }, { threshold: 0.1 });
-    document.querySelectorAll('.reveal, .stagger, .mark-line').forEach(el => io.observe(el));
+    document.querySelectorAll('.reveal, .stagger, .mark-line, .wipe, .venn-wrap, .bar-list').forEach(el => io.observe(el));
 
     // Scroll engine
     const progressBar = document.getElementById('progressBar');
