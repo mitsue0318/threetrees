@@ -691,6 +691,182 @@ footer a{font-weight:700}
 .off-card .off-num{display:block;color:var(--red-text);font-weight:700;letter-spacing:.1em;margin-bottom:4px}
 .off-card h4{margin:0 0 8px;font-size:1.08rem;color:var(--ink)}
 .off-card p{margin:0;color:var(--muted);font-size:.93rem;line-height:1.7}
+
+/* === v17: Stylized geometric person-silhouette buttons for 02 第三者 === */
+.person-row{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:24px;
+  margin:8px 0 22px;
+  align-items:stretch;
+}
+.person-btn{
+  appearance:none;
+  background:none;
+  border:none;
+  padding:0;
+  cursor:pointer;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  text-align:center;
+  color:var(--ink);
+  font-family:var(--sans);
+  transition:transform .18s cubic-bezier(.22,1,.36,1);
+}
+.person-btn:hover{transform:translateY(-4px)}
+.person-btn:focus-visible{outline:3px solid var(--teal);outline-offset:4px;border-radius:20px}
+
+.p-head{
+  width:62px;height:62px;
+  border-radius:50%;
+  border:2.5px solid var(--ink);
+  background:var(--white);
+  color:#766D5E;
+  font-family:var(--mono);
+  font-size:1.75rem;
+  font-weight:700;
+  display:flex;align-items:center;justify-content:center;
+  margin-bottom:8px;
+  box-shadow:4px 4px 0 rgba(20,20,20,.14);
+  transition:background .18s ease,color .18s ease,box-shadow .18s ease,transform .18s ease;
+}
+.p-body{
+  width:100%;
+  flex:1;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:space-between;
+  gap:8px;
+  padding:22px 18px 16px;
+  border:2.5px solid var(--ink);
+  border-radius:48px 48px 18px 18px;
+  background:var(--white);
+  box-shadow:6px 6px 0 rgba(20,20,20,.14);
+  transition:background .18s ease,color .18s ease,box-shadow .18s ease;
+}
+.p-role{font-size:1.25rem;font-weight:900;line-height:1.2;color:var(--ink)}
+.p-desc{font-size:.92rem;line-height:1.6;color:var(--muted)}
+
+.p-tap{
+  display:inline-flex;align-items:center;gap:4px;
+  margin-top:6px;
+  padding:3px 11px 3px 12px;
+  border-radius:999px;
+  border:1.5px solid var(--ink);
+  background:var(--cream);
+  color:#141414;
+  font-size:.875rem;font-weight:700;line-height:1.25;
+  white-space:nowrap;
+  transition:background .15s ease,transform .15s ease;
+}
+.p-tap .pt-active,.p-tap .pt-ico-down{display:none}
+.person-btn:hover .p-tap{background:var(--yellow)}
+
+/* Active states: distinct role colors */
+.person-btn.is-staff[aria-selected="true"] .p-head,
+.person-btn.is-staff[aria-selected="true"] .p-body{
+  background:var(--teal);color:#FAF7F0;box-shadow:6px 6px 0 var(--ink);
+}
+.person-btn.is-mgr[aria-selected="true"] .p-head,
+.person-btn.is-mgr[aria-selected="true"] .p-body{
+  background:var(--ink);color:#FAF7F0;box-shadow:6px 6px 0 var(--teal);
+}
+.person-btn.is-three[aria-selected="true"] .p-head,
+.person-btn.is-three[aria-selected="true"] .p-body{
+  background:var(--red-text);color:#FAF7F0;box-shadow:6px 6px 0 var(--ink);
+}
+.person-btn[aria-selected="true"] .p-head{color:var(--yellow);transform:scale(1.06)}
+.person-btn[aria-selected="true"] .p-role{color:#FAF7F0}
+.person-btn[aria-selected="true"] .p-desc{color:#F2ECE0}
+.person-btn[aria-selected="true"] .p-tap{
+  background:var(--yellow);color:#141414;border-color:var(--ink);
+}
+.person-btn[aria-selected="true"] .p-tap .pt-view,
+.person-btn[aria-selected="true"] .p-tap .pt-ico-right{display:none}
+.person-btn[aria-selected="true"] .p-tap .pt-active{display:inline}
+.person-btn[aria-selected="true"] .p-tap .pt-ico-down{display:block}
+
+@media (max-width:760px){
+  .person-row{grid-template-columns:1fr;gap:14px}
+  .person-btn{flex-direction:row;align-items:center;text-align:left;gap:12px}
+  .p-head{width:50px;height:50px;font-size:1.45rem;margin-bottom:0;flex:0 0 50px}
+  .p-body{
+    align-items:flex-start;
+    border-radius:18px 34px 18px 18px;
+    padding:14px 16px 12px;
+    gap:4px;
+  }
+  .p-role{font-size:1.08rem}
+  .p-desc{font-size:.875rem;line-height:1.5}
+  .p-tap{align-self:flex-end;margin-top:4px}
+}
+
+/* === v18: True horizontal 3D Y-axis card flip for Toolbox ①–⑤ === */
+.tools.tools-3d{perspective:1200px}
+.tools.tools-3d .tool.tool-flip{
+  position:relative;
+  background:none;
+  border:none;
+  padding:0;
+  opacity:1!important;
+  transform:none!important;
+}
+.tools.tools-3d .tool.tool-flip::before{display:none!important;content:none!important}
+.tool-inner{
+  position:relative;
+  width:100%;
+  height:100%;
+  min-height:176px;
+  display:grid;
+  transform-style:preserve-3d;
+  -webkit-transform-style:preserve-3d;
+  transform:rotateY(0deg);
+  transition:transform .72s cubic-bezier(.22,1,.36,1);
+}
+.tools.tools-3d .tool.tool-flip.in .tool-inner{transform:rotateY(180deg)}
+.tools.tools-3d .tool.tool-flip:nth-child(2) .tool-inner{transition-delay:.14s}
+.tools.tools-3d .tool.tool-flip:nth-child(3) .tool-inner{transition-delay:.28s}
+.tools.tools-3d .tool.tool-flip:nth-child(4) .tool-inner{transition-delay:.42s}
+.tools.tools-3d .tool.tool-flip:nth-child(5) .tool-inner{transition-delay:.56s}
+
+.tool-front,.tool-back{
+  grid-area:1 / 1;
+  backface-visibility:hidden;
+  -webkit-backface-visibility:hidden;
+  border:2px solid var(--ink);
+  box-sizing:border-box;
+}
+.tool-front{
+  background:var(--ink);
+  color:var(--yellow);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-size:3.2rem;
+  font-weight:900;
+  box-shadow:5px 5px 0 rgba(20,20,20,.14);
+}
+.tool-back{
+  background:var(--white);
+  color:var(--ink);
+  border-top:5px solid var(--red);
+  padding:18px;
+  transform:rotateY(180deg);
+  box-shadow:5px 5px 0 var(--tint);
+}
+.tool-back.tool-face--teal{border-top-color:var(--teal)}
+.tool-back h3{margin:0 0 8px;font-size:1.08rem;line-height:1.35}
+.tool-back p{margin:0;font-size:.9rem;color:var(--muted);line-height:1.65}
+
+@media (max-width:760px){
+  .tool-inner{min-height:132px}
+}
+@media (prefers-reduced-motion:reduce){
+  .tool-inner{transform:rotateY(180deg)!important;transition:none!important}
+  .tool-front{display:none!important}
+}
 </style>
 <noscript><style>.reveal{opacity:1;transform:none}</style></noscript>
 </head>
@@ -893,10 +1069,31 @@ footer a{font-weight:700}
       <p class="lead">スタッフは怒られたくない。管理職は辞められたくない、嫌われたくない。どちらも悪くないのに、本音が通らない。その間に、コンサルではなく第三者として入ってきたのが、僕の現場経験です。</p>
     </div>
     <p class="tap-hint" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 11V4a2 2 0 1 1 4 0v7"/><path d="M16 11a2 2 0 0 1 4 0v5a6 6 0 0 1-6 6h-2a6 6 0 0 1-5-2.7l-2.4-3.6a1.8 1.8 0 0 1 2.7-2.3L9 15V9a2 2 0 0 1 3 0"/></svg><span>1・2・3 をタップして切り替え</span></p>
-    <div class="pos-row reveal" id="valTabList" role="tablist" aria-label="スタッフ・管理職・第三者の構図">
-      <button type="button" class="pos-btn val-btn" id="valTab1" role="tab" aria-controls="valPanel" aria-selected="false" tabindex="-1" data-val="1"><span class="pn">1</span><b>スタッフ</b><span>第一人者。怒られたくないから、言えない。</span><span class="tap-aff" aria-hidden="true"><span class="ta-view">見る</span><span class="ta-active">表示中</span><svg class="ta-ico ta-ico-right" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg><svg class="ta-ico ta-ico-down" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14"/><path d="m6 13 6 6 6-6"/></svg></span></button>
-      <button type="button" class="pos-btn val-btn" id="valTab2" role="tab" aria-controls="valPanel" aria-selected="false" tabindex="-1" data-val="2"><span class="pn">2</span><b>管理職</b><span>第二人者。辞められたくないから、言えない。</span><span class="tap-aff" aria-hidden="true"><span class="ta-view">見る</span><span class="ta-active">表示中</span><svg class="ta-ico ta-ico-right" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg><svg class="ta-ico ta-ico-down" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14"/><path d="m6 13 6 6 6-6"/></svg></span></button>
-      <button type="button" class="pos-btn val-btn is-three" id="valTab3" role="tab" aria-controls="valPanel" aria-selected="true" tabindex="0" data-val="3"><span class="pn">3</span><b>第三者</b><span>その間に入り、言える形にほどく。</span><span class="tap-aff" aria-hidden="true"><span class="ta-view">見る</span><span class="ta-active">表示中</span><svg class="ta-ico ta-ico-right" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg><svg class="ta-ico ta-ico-down" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14"/><path d="m6 13 6 6 6-6"/></svg></span></button>
+    <div class="person-row reveal" id="valTabList" role="tablist" aria-label="スタッフ・管理職・第三者の構図">
+      <button type="button" class="person-btn val-btn is-staff" id="valTab1" role="tab" aria-controls="valPanel" aria-selected="false" tabindex="-1" data-val="1">
+        <span class="p-head" aria-hidden="true">1</span>
+        <span class="p-body">
+          <b class="p-role">スタッフ</b>
+          <span class="p-desc">第一人者。怒られたくないから、言えない。</span>
+          <span class="p-tap" aria-hidden="true"><span class="pt-view">見る</span><span class="pt-active">表示中</span><svg class="pt-ico-right" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg><svg class="pt-ico-down" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14"/><path d="m6 13 6 6 6-6"/></svg></span>
+        </span>
+      </button>
+      <button type="button" class="person-btn val-btn is-mgr" id="valTab2" role="tab" aria-controls="valPanel" aria-selected="false" tabindex="-1" data-val="2">
+        <span class="p-head" aria-hidden="true">2</span>
+        <span class="p-body">
+          <b class="p-role">管理職</b>
+          <span class="p-desc">第二人者。辞められたくないから、言えない。</span>
+          <span class="p-tap" aria-hidden="true"><span class="pt-view">見る</span><span class="pt-active">表示中</span><svg class="pt-ico-right" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg><svg class="pt-ico-down" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14"/><path d="m6 13 6 6 6-6"/></svg></span>
+        </span>
+      </button>
+      <button type="button" class="person-btn val-btn is-three" id="valTab3" role="tab" aria-controls="valPanel" aria-selected="true" tabindex="0" data-val="3">
+        <span class="p-head" aria-hidden="true">3</span>
+        <span class="p-body">
+          <b class="p-role">第三者</b>
+          <span class="p-desc">その間に入り、言える形にほどく。</span>
+          <span class="p-tap" aria-hidden="true"><span class="pt-view">見る</span><span class="pt-active">表示中</span><svg class="pt-ico-right" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg><svg class="pt-ico-down" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14"/><path d="m6 13 6 6 6-6"/></svg></span>
+        </span>
+      </button>
     </div>
     <div class="pos-panel reveal" id="valPanel" role="tabpanel" aria-labelledby="valTab3">
       <p class="mono" id="valTag" style="color:var(--red-text);margin:0 0 6px">03 — THIRD PARTY</p>
@@ -1076,7 +1273,7 @@ footer a{font-weight:700}
   <div class="wrap">
     <div class="profile-intro-card reveal">
       <p class="sec-label mono" style="color:var(--red-text);margin:0 0 10px">PROFILE — 改めまして、自己紹介</p>
-      <h2>はじめまして。<br><span class="name-kanji">三枝 よしはる</span><span class="name-kana">（みつえ よしはる / YOSHIHARU MITSUE）</span></h2>
+      <h2>はじめまして。<br><span class="name-kanji">三枝 祥栄</span><span class="name-kana">（みつえ よしはる / YOSHIHARU MITSUE）</span></h2>
       <p class="pi-lead">愛知県瀬戸市生まれの1987年3月（早生まれ）。</p>
       <p>もともと根っから人に気を使いがちで、我慢しがちなタイプでした。でも大学時代の中国・ハルピン留学をきっかけに、<strong>「言いたいことは言う、おかしなことはおかしいと言う」</strong>という軸ができました。</p>
       <p>AIに触れ始めたきっかけは、<strong>ゲーム感覚</strong>。PC黎明期世代の好奇心と、自分の「面倒くさがり」が合わさって、「現場で手が止まる作業をAIで楽にしたら面白い」と仕事に組み込むようになりました。</p>
@@ -1132,12 +1329,12 @@ footer a{font-weight:700}
       <h3>強みは、道具として使います。</h3>
       <p>上のTop 5が、現場ではどういう道具になるかを短くまとめました。</p>
     </div>
-    <div class="tools">
-      <article class="tool reveal" data-num="①"><h3>慎重さ（リスクの先読み）</h3><p>表面下のリスクを見て、無駄を減らす。聞くことが多く、口は堅い方です。</p></article>
-      <article class="tool reveal" data-num="②"><h3>個別化</h3><p>人をひとくくりにせず、一人ひとりの違いや「なぜそう動くか」を観察する。</p></article>
-      <article class="tool reveal" data-num="③"><h3>学習欲</h3><p>「知らない→できる」に変わる過程そのものが面白い。同じ繰り返しには飽きやすい。</p></article>
-      <article class="tool reveal" data-num="④"><h3>適応性</h3><p>急な予定変更やトラブルにも、「今、どう動くか」にすぐ切り替えられる。</p></article>
-      <article class="tool reveal" data-num="⑤"><h3>着想</h3><p>無関係に見えるもの同士をつなげて、ありふれたものをひっくり返す。</p></article>
+    <div class="tools tools-3d">
+      <article class="tool tool-flip reveal" data-num="①"><div class="tool-inner"><div class="tool-front" aria-hidden="true"><span>①</span></div><div class="tool-back"><h3>慎重さ（リスクの先読み）</h3><p>表面下のリスクを見て、無駄を減らす。聞くことが多く、口は堅い方です。</p></div></div></article>
+      <article class="tool tool-flip reveal" data-num="②"><div class="tool-inner"><div class="tool-front" aria-hidden="true"><span>②</span></div><div class="tool-back tool-face--teal"><h3>個別化</h3><p>人をひとくくりにせず、一人ひとりの違いや「なぜそう動くか」を観察する。</p></div></div></article>
+      <article class="tool tool-flip reveal" data-num="③"><div class="tool-inner"><div class="tool-front" aria-hidden="true"><span>③</span></div><div class="tool-back"><h3>学習欲</h3><p>「知らない→できる」に変わる過程そのものが面白い。同じ繰り返しには飽きやすい。</p></div></div></article>
+      <article class="tool tool-flip reveal" data-num="④"><div class="tool-inner"><div class="tool-front" aria-hidden="true"><span>④</span></div><div class="tool-back tool-face--teal"><h3>適応性</h3><p>急な予定変更やトラブルにも、「今、どう動くか」にすぐ切り替えられる。</p></div></div></article>
+      <article class="tool tool-flip reveal" data-num="⑤"><div class="tool-inner"><div class="tool-front" aria-hidden="true"><span>⑤</span></div><div class="tool-back"><h3>着想</h3><p>無関係に見えるもの同士をつなげて、ありふれたものをひっくり返す。</p></div></div></article>
     </div>
     <div class="off-head reveal">
       <p class="mono" style="color:var(--teal);margin:0 0 6px">OFF-DUTY — 仕事の外にある3つの時間</p>
