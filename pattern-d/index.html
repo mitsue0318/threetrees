@@ -562,6 +562,91 @@
     .float-up.is-in, .is-in .float-up { opacity: 1; transform: translateY(0); }
     .float-up--d1 { transition-delay: 0.12s; }
     .float-up--d2 { transition-delay: 0.28s; }
+
+    /* Fullscreen edge-to-edge 3-branches canvas */
+    .branches-canvas {
+      position: relative;
+      min-height: 100svh;
+      width: 100%;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-start;
+      padding-top: 86px;
+      color: #F5F1E8;
+    }
+    .branches-canvas .branches-head {
+      position: relative;
+      z-index: 3;
+      text-align: center;
+      padding: 0 var(--pad-x);
+    }
+    .branches-svg-full {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 2;
+      pointer-events: none;
+    }
+    .branch-stroke {
+      fill: none;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      stroke-dasharray: 1400;
+      stroke-dashoffset: 1400;
+      transition: stroke-dashoffset 1.8s cubic-bezier(.22,.61,.36,1);
+    }
+    .branches-canvas.is-in .bs-trunk { stroke-dashoffset: 0; transition-duration: 1.1s; }
+    .branches-canvas.is-in .bs-l { stroke-dashoffset: 0; transition-delay: 0.55s; }
+    .branches-canvas.is-in .bs-m { stroke-dashoffset: 0; transition-delay: 0.72s; }
+    .branches-canvas.is-in .bs-r { stroke-dashoffset: 0; transition-delay: 0.88s; }
+    .branches-canvas.is-in .bs-twig { stroke-dashoffset: 0; transition-delay: 1.25s; transition-duration: 1.2s; }
+    .b-node { opacity: 0; transition: opacity 0.8s ease; }
+    .branches-canvas.is-in .b-node--1 { opacity: 1; transition-delay: 1.45s; }
+    .branches-canvas.is-in .b-node--2 { opacity: 1; transition-delay: 1.65s; }
+    .branches-canvas.is-in .b-node--3 { opacity: 1; transition-delay: 1.85s; }
+    .b-root-label {
+      position: relative;
+      z-index: 3;
+      margin-top: auto;
+      padding-bottom: 28px;
+      text-align: center;
+      font-family: var(--font-serif);
+      font-size: 0.9rem;
+      letter-spacing: 0.42em;
+      color: rgba(245,241,232,0.72);
+    }
+
+    /* 1st / 2nd / 3rd clear triad list */
+    .triad-list {
+      list-style: none;
+      margin: 28px 0 36px;
+      border-top: 1px solid rgba(23,22,20,0.2);
+    }
+    .triad-list li {
+      display: grid;
+      grid-template-columns: 96px 1fr;
+      gap: 14px 20px;
+      align-items: baseline;
+      padding: 18px 0;
+      border-bottom: 1px solid rgba(23,22,20,0.14);
+    }
+    .triad-badge {
+      font-family: var(--font-serif);
+      font-weight: 600;
+      font-size: 1.02rem;
+      letter-spacing: 0.08em;
+      color: var(--ink);
+    }
+    .triad-list li.is-me .triad-badge { color: var(--accent); }
+    .triad-list li.is-me {
+      background: linear-gradient(90deg, rgba(178,58,39,0.06), transparent);
+      padding-left: 12px;
+      margin-left: -12px;
+      padding-right: 12px;
+    }
+    .triad-desc { font-size: 0.96rem; line-height: 1.9; color: inherit; opacity: 0.9; }
   </style>
 </head>
 <body>
@@ -585,7 +670,6 @@
   <!-- Right Rail -->
   <nav class="rail" id="rail" aria-label="章ナビ">
     <a href="#intro" data-target="intro" title="はじめに">初</a>
-    <a href="#branches" data-target="branches" title="三つの枝">三</a>
     <a href="#prologue" data-target="prologue" title="序">序</a>
     <a href="#ch1" data-target="ch1" title="第一章">一</a>
     <a href="#ch2" data-target="ch2" title="第二章">二</a>
@@ -605,11 +689,10 @@
     <ul class="drawer-list">
       <li><a href="#cover"><span class="drawer-idx">表紙</span>退屈を、ひっくり返す。</a></li>
       <li><a href="#intro"><span class="drawer-idx">はじめに</span>僕を構成する、三つのこと</a></li>
-      <li><a href="#branches"><span class="drawer-idx">三つの枝</span>三番手・第三者・第三の目</a></li>
       <li><a href="#prologue"><span class="drawer-idx">序</span>瀬戸と、三歳のトラック</a></li>
-      <li><a href="#ch1"><span class="drawer-idx">第一章</span>三番目の席</a></li>
-      <li><a href="#ch2"><span class="drawer-idx">第二章</span>三つの現場</a></li>
-      <li><a href="#ch3"><span class="drawer-idx">第三章</span>言葉と、道具</a></li>
+      <li><a href="#ch1"><span class="drawer-idx">第一章</span>三つの要素</a></li>
+      <li><a href="#ch2"><span class="drawer-idx">第二章</span>三つのフィールド</a></li>
+      <li><a href="#ch3"><span class="drawer-idx">第三章</span>三つのパワー</a></li>
       <li><a href="#ch4"><span class="drawer-idx">第四章</span>小さな矛盾</a></li>
       <li><a href="#ch5"><span class="drawer-idx">第五章</span>湯けむりの先へ</a></li>
       <li><a href="#epilogue"><span class="drawer-idx">終</span>あとがき</a></li>
@@ -661,7 +744,7 @@
         <p class="essay-p">はじめまして。三枝祥栄（みつえ よしはる）といいます。普段はミツエと呼ばれています。</p>
         <p class="essay-p">愛知県瀬戸市で生まれ、母校の大学職員、ホットヨガ・ジム、そして個室サウナ「ロウリュランド」の店長を経て、2027年1月からは北海道・三笠市の「湯の元温泉旅館」で働くことになります。</p>
         <p class="essay-p">こうして経歴だけを並べると、ずいぶんバラバラな道を歩いてきたように見えるかもしれません。けれど振り返ってみると、どの現場でやってきたことも、驚くほど同じでした。</p>
-        <p class="essay-p">ここから、僕を構成する<span class="mark-u">「三つのこと」</span>——三番手、第三者、第三の目——を軸に、これまでの寄り道と、現場で拾ってきた小さな気づきをお話ししていきます。</p>
+        <p class="essay-p">ここから、<span class="mark-u">「三つの要素」「三つのフィールド」「三つのパワー」</span>の順に、これまでの寄り道と、現場で拾ってきた小さな気づきをお話ししていきます。</p>
       </div>
     </section>
 
@@ -674,101 +757,14 @@
         <span class="label">Contents</span>
         <h2 class="sec-h wipe">目次</h2>
         <ul class="toc-list stagger">
-          <li><a href="#branches"><span class="toc-idx">三つの枝</span><span class="toc-name">一本の幹から、三つの枝へ</span><span class="toc-sub">Three Trees</span></a></li>
           <li><a href="#prologue"><span class="toc-idx">序</span><span class="toc-name">瀬戸と、三歳のトラック</span><span class="toc-sub">Prologue</span></a></li>
-          <li><a href="#ch1"><span class="toc-idx">第一章</span><span class="toc-name">三番目の席</span><span class="toc-sub">Chapter 01</span></a></li>
-          <li><a href="#ch2"><span class="toc-idx">第二章</span><span class="toc-name">三つの現場</span><span class="toc-sub">Chapter 02</span></a></li>
-          <li><a href="#ch3"><span class="toc-idx">第三章</span><span class="toc-name">言葉と、道具</span><span class="toc-sub">Chapter 03</span></a></li>
+          <li><a href="#ch1"><span class="toc-idx">第一章</span><span class="toc-name">三つの要素</span><span class="toc-sub">Three Elements</span></a></li>
+          <li><a href="#ch2"><span class="toc-idx">第二章</span><span class="toc-name">三つのフィールド</span><span class="toc-sub">Three Fields</span></a></li>
+          <li><a href="#ch3"><span class="toc-idx">第三章</span><span class="toc-name">三つのパワー</span><span class="toc-sub">Three Powers</span></a></li>
           <li><a href="#ch4"><span class="toc-idx">第四章</span><span class="toc-name">小さな矛盾</span><span class="toc-sub">Chapter 04</span></a></li>
           <li><a href="#ch5"><span class="toc-idx">第五章</span><span class="toc-name">湯けむりの先へ</span><span class="toc-sub">Chapter 05</span></a></li>
           <li><a href="#epilogue"><span class="toc-idx">終</span><span class="toc-name">あとがき</span><span class="toc-sub">Epilogue</span></a></li>
         </ul>
-      </div>
-    </section>
-
-    <!-- =====================================
-         FULLSCREEN: 三つの枝 (Three Branches SVG)
-         ===================================== -->
-    <section class="branches-fs reveal bg-forest" id="branches" data-bg="#121A16" data-mode="dark" data-crumb="三つの枝" data-rail="branches">
-      <img class="parallax-bg" data-speed="0.14" src="./assets/campus.jpg" alt="朝の光が差し込む建築空間">
-      <div class="branches-scrim"></div>
-      <div class="container">
-        <div class="branches-head">
-          <span class="label" style="color:var(--gold);">Three Trees — 三つの枝</span>
-          <h2><span class="nw">一本の幹から、</span><span class="nw">三つの枝へ。</span></h2>
-        </div>
-
-        <svg class="tree-svg" viewBox="0 0 900 390" role="img" aria-label="一本の幹から三番手、第三者、第三の目の三つの枝へ分かれるアニメーション">
-          <!-- Main trunk -->
-          <path class="branch-path branch-trunk" d="M450 370 C450 310, 450 265, 450 215" stroke="#DFC3AE" stroke-width="2.6"/>
-          <!-- Left branch: 三番手 -->
-          <path class="branch-path branch-left" d="M450 215 C385 180, 275 155, 165 112" stroke="#DFC3AE" stroke-width="2.1"/>
-          <!-- Center branch: 第三者 -->
-          <path class="branch-path branch-mid" d="M450 215 C450 165, 450 120, 450 68" stroke="#DFC3AE" stroke-width="2.1"/>
-          <!-- Right branch: 第三の目 -->
-          <path class="branch-path branch-right" d="M450 215 C515 180, 625 155, 735 112" stroke="#DFC3AE" stroke-width="2.1"/>
-
-          <!-- Root label -->
-          <g class="branch-node branch-node--1">
-            <circle cx="450" cy="215" r="5" fill="#DFC3AE"/>
-          </g>
-
-          <!-- Node 1: 三番手 -->
-          <g class="branch-node branch-node--1">
-            <circle cx="165" cy="112" r="22" fill="#B23A27" fill-opacity="0.24" stroke="#DFC3AE" stroke-width="1.5"/>
-            <circle cx="165" cy="112" r="6" fill="#B23A27"/>
-            <text x="165" y="72" text-anchor="middle" font-family="Shippori Mincho, serif" font-size="22" font-weight="600" fill="#F5F1E8">三番手</text>
-            <text x="165" y="44" text-anchor="middle" font-family="Cormorant Garamond, serif" font-size="13" letter-spacing="3" fill="#DFC3AE">01 — POSITION</text>
-          </g>
-
-          <!-- Node 2: 第三者 -->
-          <g class="branch-node branch-node--2">
-            <circle cx="450" cy="68" r="22" fill="#1F3B30" fill-opacity="0.55" stroke="#DFC3AE" stroke-width="1.5"/>
-            <circle cx="450" cy="68" r="6" fill="#DFC3AE"/>
-            <text x="450" y="34" text-anchor="middle" font-family="Shippori Mincho, serif" font-size="22" font-weight="600" fill="#F5F1E8">第三者</text>
-          </g>
-
-          <!-- Node 3: 第三の目 -->
-          <g class="branch-node branch-node--3">
-            <circle cx="735" cy="112" r="22" fill="#DFC3AE" fill-opacity="0.18" stroke="#DFC3AE" stroke-width="1.5"/>
-            <circle cx="735" cy="112" r="6" fill="#F5F1E8"/>
-            <text x="735" y="72" text-anchor="middle" font-family="Shippori Mincho, serif" font-size="22" font-weight="600" fill="#F5F1E8">第三の目</text>
-            <text x="735" y="44" text-anchor="middle" font-family="Cormorant Garamond, serif" font-size="13" letter-spacing="3" fill="#DFC3AE">03 — THIRD EYE</text>
-          </g>
-
-          <text x="450" y="388" text-anchor="middle" font-family="Shippori Mincho, serif" font-size="14" letter-spacing="6" fill="rgba(245,241,232,0.7)">三枝という一本の幹</text>
-        </svg>
-
-      </div>
-    </section>
-
-    <!-- 三つの枝 Screen 2: Luxurious full-screen descriptions -->
-    <section class="branches-detail-fs bg-forest" id="branches-detail" data-bg="#15231D" data-mode="dark" data-crumb="三つの枝 — 説明" data-rail="branches">
-      <div class="container">
-        <div class="reveal" style="text-align:center;">
-          <span class="label" style="color:var(--gold);">Three Branches</span>
-          <h2 class="sec-h" style="margin-bottom:0;">三つの枝が、<span class="nw">していること。</span></h2>
-        </div>
-        <div class="branches-detail-grid stagger">
-          <article class="bd-card">
-            <span class="bd-num">01</span>
-            <span class="bd-role">Position</span>
-            <h3>三番手</h3>
-            <p><span class="mark-u mark-u--gold">主役を争わないから、警戒されない。</span>リーダーでも右腕でもなく、現場を自由に動き回って、手が止まっている人の隣にスッと座る。組織にこの席が一つあるだけで、空気は驚くほど軽くなる。</p>
-          </article>
-          <article class="bd-card">
-            <span class="bd-num">02</span>
-            <span class="bd-role">Stance</span>
-            <h3>第三者</h3>
-            <p>怒られたくないスタッフと、辞められたくない管理職。どちらも悪くないのに言葉が詰まるあいだに、<span class="mark-u mark-u--gold">上から目線ではない第三者</span>として入って風を通す。それが現場を回りやすくする近道になる。</p>
-          </article>
-          <article class="bd-card">
-            <span class="bd-num">03</span>
-            <span class="bd-role">Vision</span>
-            <h3>第三の目</h3>
-            <p>全体の数字を見る目にも、手元の忙しさを見る目にも映らない死角がある。<span class="mark-u mark-u--gold">「なんか変だな」という小さな揺れ</span>を最初に拾えるから、大きな問題になる前に手を打つことができる。</p>
-          </article>
-        </div>
       </div>
     </section>
 
@@ -803,25 +799,123 @@
     <!-- =====================================
          第一章: 三番目の席 (Story of the 3 positions!)
          ===================================== -->
-    <section class="fs bg-char" id="ch1" data-bg="#191716" data-mode="dark" data-crumb="第一章 — 三番目の席" data-rail="ch1">
+    <section class="fs bg-char" id="ch1" data-bg="#191716" data-mode="dark" data-crumb="第一章 — 三つの要素" data-rail="ch1">
       <div class="container">
         <div class="gate-row reveal">
           <div>
             <span class="gate-no">第一章</span>
-            <h2 class="gate-title">三番目の席</h2>
+            <h2 class="gate-title">三つの要素</h2>
             <div class="draw-line"></div>
-            <p class="gate-sub">なぜ「三番手」「第三者」「第三の目」なのか。<br>その役割が身についた理由と、現場でそれが大事なわけ。</p>
+            <p class="gate-sub">苗字の「三」の通り、僕を構成するのは三つの要素。<br>なぜ「三番手」「第三者」「第三の目」なのか、その理由を。</p>
           </div>
           <span class="v-note" aria-hidden="true">三番手　第三者　第三の目</span>
         </div>
       </div>
     </section>
 
+    <!-- 第一章 内: 三つの枝 (画面いっぱいSVG描画) -->
+    <section class="branches-canvas reveal bg-forest" id="branches" data-bg="#121A16" data-mode="dark" data-crumb="第一章 — 三つの枝" data-rail="ch1">
+      <img class="parallax-bg" data-speed="0.14" src="./assets/campus.jpg" alt="朝の光が差し込む建築空間">
+      <div class="branches-scrim"></div>
+      <div class="branches-head">
+        <span class="label" style="color:var(--gold);">Three Trees</span>
+        <h2><span class="nw">一本の幹から、</span><span class="nw">三つの枝へ。</span></h2>
+      </div>
+
+      <svg class="branches-svg-full" viewBox="0 0 1440 820" preserveAspectRatio="xMidYMid slice" role="img" aria-label="画面全体に広がる一本の幹から、三番手、第三者、第三の目の三つの枝へ分かれるアニメーション">
+        <!-- Main trunk rising from bottom center -->
+        <path class="branch-stroke bs-trunk" d="M720 820 C720 710, 720 620, 720 510 C720 465, 720 445, 720 420" stroke="#DFC3AE" stroke-width="5"/>
+        <path class="branch-stroke bs-trunk" d="M708 820 C712 700, 715 615, 716 510" stroke="rgba(223,195,174,0.3)" stroke-width="1.5"/>
+
+        <!-- Left main branch: 三番手 -->
+        <path class="branch-stroke bs-l" d="M720 480 C620 440, 440 390, 220 275" stroke="#DFC3AE" stroke-width="3.4"/>
+        <!-- Center main branch: 第三者 -->
+        <path class="branch-stroke bs-m" d="M720 420 C720 340, 720 280, 720 215" stroke="#DFC3AE" stroke-width="3.4"/>
+        <!-- Right main branch: 第三の目 -->
+        <path class="branch-stroke bs-r" d="M720 480 C820 440, 1000 390, 1220 275" stroke="#DFC3AE" stroke-width="3.4"/>
+
+        <!-- Organic subtle twigs -->
+        <path class="branch-stroke bs-twig" d="M470 382 C420 330, 385 280, 350 225" stroke="rgba(223,195,174,0.45)" stroke-width="1.4"/>
+        <path class="branch-stroke bs-twig" d="M350 335 C295 340, 235 355, 165 385" stroke="rgba(223,195,174,0.35)" stroke-width="1.2"/>
+        <path class="branch-stroke bs-twig" d="M720 315 C665 280, 625 250, 585 210" stroke="rgba(223,195,174,0.4)" stroke-width="1.3"/>
+        <path class="branch-stroke bs-twig" d="M720 305 C775 270, 815 245, 855 205" stroke="rgba(223,195,174,0.4)" stroke-width="1.3"/>
+        <path class="branch-stroke bs-twig" d="M970 382 C1020 330, 1055 280, 1090 225" stroke="rgba(223,195,174,0.45)" stroke-width="1.4"/>
+        <path class="branch-stroke bs-twig" d="M1090 335 C1145 340, 1205 355, 1275 385" stroke="rgba(223,195,174,0.35)" stroke-width="1.2"/>
+
+        <!-- Trunk fork node -->
+        <g class="b-node b-node--1">
+          <circle cx="720" cy="480" r="8" fill="#DFC3AE"/>
+          <circle cx="720" cy="480" r="18" fill="none" stroke="rgba(223,195,174,0.35)" stroke-width="1"/>
+        </g>
+
+        <!-- Node 1: 三番手 -->
+        <g class="b-node b-node--1">
+          <circle cx="220" cy="275" r="34" fill="#B23A27" fill-opacity="0.26" stroke="#DFC3AE" stroke-width="1.6"/>
+          <circle cx="220" cy="275" r="8" fill="#B23A27"/>
+          <text x="220" y="218" text-anchor="middle" font-family="Shippori Mincho, serif" font-size="30" font-weight="600" fill="#F5F1E8">三番手</text>
+          <text x="220" y="182" text-anchor="middle" font-family="Cormorant Garamond, serif" font-size="16" letter-spacing="4" fill="#DFC3AE">01 — POSITION</text>
+        </g>
+
+        <!-- Node 2: 第三者 -->
+        <g class="b-node b-node--2">
+          <circle cx="720" cy="215" r="34" fill="#1F3B30" fill-opacity="0.62" stroke="#DFC3AE" stroke-width="1.6"/>
+          <circle cx="720" cy="215" r="8" fill="#DFC3AE"/>
+          <text x="720" y="158" text-anchor="middle" font-family="Shippori Mincho, serif" font-size="30" font-weight="600" fill="#F5F1E8">第三者</text>
+          <text x="720" y="122" text-anchor="middle" font-family="Cormorant Garamond, serif" font-size="16" letter-spacing="4" fill="#DFC3AE">02 — STANCE</text>
+        </g>
+
+        <!-- Node 3: 第三の目 -->
+        <g class="b-node b-node--3">
+          <circle cx="1220" cy="275" r="34" fill="#DFC3AE" fill-opacity="0.2" stroke="#DFC3AE" stroke-width="1.6"/>
+          <circle cx="1220" cy="275" r="8" fill="#F5F1E8"/>
+          <text x="1220" y="218" text-anchor="middle" font-family="Shippori Mincho, serif" font-size="30" font-weight="600" fill="#F5F1E8">第三の目</text>
+          <text x="1220" y="182" text-anchor="middle" font-family="Cormorant Garamond, serif" font-size="16" letter-spacing="4" fill="#DFC3AE">03 — VISION</text>
+        </g>
+      </svg>
+
+      <div class="b-root-label">三枝という一本の幹</div>
+    </section>
+
+    <!-- 三つの枝 Screen 2: Luxurious full-screen descriptions -->
+    <section class="branches-detail-fs bg-forest" id="branches-detail" data-bg="#15231D" data-mode="dark" data-crumb="第一章 — 三つの要素" data-rail="ch1">
+      <div class="container">
+        <div class="reveal" style="text-align:center;">
+          <span class="label" style="color:var(--gold);">Three Elements</span>
+          <h2 class="sec-h" style="margin-bottom:0;">三つの枝が、<span class="nw">していること。</span></h2>
+        </div>
+        <div class="branches-detail-grid stagger">
+          <article class="bd-card">
+            <span class="bd-num">01</span>
+            <span class="bd-role">Position</span>
+            <h3>三番手</h3>
+            <p><span class="mark-u mark-u--gold">主役を争わないから、警戒されない。</span>リーダーでも右腕でもなく、現場を自由に動き回って、手が止まっている人の隣にスッと座る。組織にこの席が一つあるだけで、空気は驚くほど軽くなる。</p>
+          </article>
+          <article class="bd-card">
+            <span class="bd-num">02</span>
+            <span class="bd-role">Stance</span>
+            <h3>第三者</h3>
+            <p>怒られたくないスタッフと、辞められたくない管理職。どちらも悪くないのに言葉が詰まるあいだに、<span class="mark-u mark-u--gold">上から目線ではない第三者</span>として入って風を通す。それが現場を回りやすくする近道になる。</p>
+          </article>
+          <article class="bd-card">
+            <span class="bd-num">03</span>
+            <span class="bd-role">Vision</span>
+            <h3>第三の目</h3>
+            <p>全体の数字を見る目にも、手元の忙しさを見る目にも映らない死角がある。<span class="mark-u mark-u--gold">「なんか変だな」という小さな揺れ</span>を最初に拾えるから、大きな問題になる前に手を打つことができる。</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
     <section class="essay-sec bg-sepia" data-bg="#EDE7DB" data-mode="light" data-crumb="第一章 — 三番手 / 第三者" data-rail="ch1">
-      <div class="drift" data-drift="-0.15" aria-hidden="true">THREE STORIES</div>
+      <div class="drift" data-drift="-0.15" aria-hidden="true">THREE ELEMENTS</div>
       <div class="container essay-col reveal">
         <span class="label">一 — 三番手</span>
         <h3 class="sec-h"><span class="nw">誰の隣にも</span><span class="nw">座れる理由</span></h3>
+        <ul class="triad-list stagger">
+          <li><span class="triad-badge">一番手</span><span class="triad-desc"><strong>リーダー。</strong>先頭に立って方針を決め、組織全体を引っ張る人。</span></li>
+          <li><span class="triad-badge">二番手</span><span class="triad-desc"><strong>管理職・右腕。</strong>リーダーの隣で、規律や数字を固めて支える人。</span></li>
+          <li class="is-me"><span class="triad-badge">三番手</span><span class="triad-desc"><strong>僕の席。</strong>どちらにも縛られず現場を動き回り、手が止まっている人の隣に座ってほどく人。</span></li>
+        </ul>
         <p class="essay-p">高校3年間をラグビー部でやり切って、僕の中には「思い切りさ」が宿った。けれどその一方で、昔から誰かの前に立って旗を振る「一番手」や、規律でガチガチに固める「二番手」には、どこか息苦しさを感じていた。</p>
         <p class="essay-p">大学事務の裏方に配属された時、最初はそれがもどかしかった。けれど、先頭に立たないからこそ、学生の本音も上司の迷いも、同じ目線で見えることに気づいた。ジムでもサウナでも同じだった。<span class="mark">主役の座を争わない人間は、警戒されない。</span>だから、手が止まっている人の隣にスッと座って、一緒にほどくことができる。それが「三番手」の強さであり、組織にこの席が一つあるだけで、現場の空気は驚くほど軽くなる。</p>
 
@@ -863,12 +957,12 @@
     <!-- =====================================
          第二章: 三つの現場
          ===================================== -->
-    <section class="fs bg-forest" id="ch2" data-bg="#15231D" data-mode="dark" data-crumb="第二章 — 三つの現場" data-rail="ch2">
+    <section class="fs bg-forest" id="ch2" data-bg="#15231D" data-mode="dark" data-crumb="第二章 — 三つのフィールド" data-rail="ch2">
       <div class="container">
         <div class="gate-row reveal">
           <div>
             <span class="gate-no">第二章</span>
-            <h2 class="gate-title">三つの現場</h2>
+            <h2 class="gate-title">三つのフィールド</h2>
             <div class="draw-line"></div>
             <p class="gate-sub">大学職員、ホットヨガ・ジム、そして個室サウナ。<br>名前や業態が変わっても、僕はずっと同じことをしていた。</p>
           </div>
@@ -937,14 +1031,14 @@
     <!-- =====================================
          第三章: 言葉と、道具
          ===================================== -->
-    <section class="fs bg-char" id="ch3" data-bg="#1C1917" data-mode="dark" data-crumb="第三章 — 言葉と、道具" data-rail="ch3">
+    <section class="fs bg-char" id="ch3" data-bg="#1C1917" data-mode="dark" data-crumb="第三章 — 三つのパワー" data-rail="ch3">
       <img class="parallax-bg" data-speed="0.14" src="./assets/desk.jpg" alt="朝の光が差すワークデスク">
       <div class="scrim-soft"></div>
       <div class="container">
         <div class="gate-row reveal">
           <div>
             <span class="gate-no">第三章</span>
-            <h2 class="gate-title">言葉と、道具</h2>
+            <h2 class="gate-title">三つのパワー</h2>
             <div class="draw-line"></div>
             <p class="gate-sub">現場の「手が止まる」をほどくために、僕が大切にしている三つの考え方。</p>
           </div>
@@ -953,7 +1047,7 @@
       </div>
     </section>
 
-    <section class="essay-sec bg-paper" data-bg="#F5F1E8" data-mode="light" data-crumb="第三章 — 言葉と、道具" data-rail="ch3">
+    <section class="essay-sec bg-paper" data-bg="#F5F1E8" data-mode="light" data-crumb="第三章 — 三つのパワー" data-rail="ch3">
       <div class="drift" data-drift="0.15" aria-hidden="true">CRAFT &amp; AI</div>
       <div class="container essay-col reveal">
         <span class="label">一 — 言葉</span>
@@ -1142,7 +1236,7 @@
         }
       });
     }, { threshold: 0.14 });
-    document.querySelectorAll('.reveal, .stagger, .mark, .mark-u, .float-up, .wipe, .venn-grid, .bar-list, .branches-fs').forEach(el => io.observe(el));
+    document.querySelectorAll('.reveal, .stagger, .mark, .mark-u, .float-up, .wipe, .venn-grid, .bar-list, .branches-canvas').forEach(el => io.observe(el));
 
     // Dynamic background morphing + scroll engine
     const progressBar = document.getElementById('progressBar');
