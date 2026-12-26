@@ -673,6 +673,103 @@
     section[data-mode="dark"] .num3 { color: #E07A60; }
     .fv-title .num3, .gate-title .num3, .sec-h .num3 { color: #B23A27; }
     section[data-mode="dark"] .gate-title .num3 { color: #E07A60; }
+
+    /* Fullscreen Number "3" Word-Cloud Scene */
+    .num3-cloud {
+      position: relative;
+      min-height: 100svh;
+      width: 100%;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background:
+        radial-gradient(circle at 50% 50%, rgba(178,58,39,0.16) 0%, rgba(20,19,18,0) 58%),
+        radial-gradient(circle at 22% 76%, rgba(31,59,48,0.4) 0%, rgba(20,19,18,0) 52%),
+        #141312;
+      color: #F5F1E8;
+      border-top: 1px solid rgba(245,241,232,0.08);
+      border-bottom: 1px solid rgba(245,241,232,0.08);
+    }
+    .num3-center {
+      position: relative;
+      z-index: 4;
+      text-align: center;
+      pointer-events: none;
+    }
+    .num3-hero {
+      font-family: var(--font-latin);
+      font-size: clamp(11rem, 32vw, 24rem);
+      font-style: italic;
+      font-weight: 500;
+      line-height: 0.78;
+      color: #E07A60;
+      text-shadow: 0 24px 80px rgba(178,58,39,0.28);
+      opacity: 0;
+      transform: scale(0.92);
+      transition: opacity 1.1s cubic-bezier(.22,.61,.36,1), transform 1.2s cubic-bezier(.22,.61,.36,1);
+    }
+    .num3-cloud.is-in .num3-hero { opacity: 1; transform: scale(1); }
+    .num3-cap {
+      font-family: var(--font-serif);
+      font-size: clamp(0.86rem, 1.3vw, 1rem);
+      letter-spacing: 0.34em;
+      color: rgba(245,241,232,0.72);
+      margin-top: 14px;
+      opacity: 0;
+      transform: translateY(12px);
+      transition: opacity 0.9s ease 0.55s, transform 0.9s ease 0.55s;
+    }
+    .num3-cloud.is-in .num3-cap { opacity: 1; transform: translateY(0); }
+
+    .cw-layer {
+      position: absolute;
+      inset: 0;
+      z-index: 2;
+      pointer-events: none;
+    }
+    .cw {
+      position: absolute;
+      left: var(--x);
+      top: var(--y);
+      transform: translate(-50%, -50%) translateY(18px);
+      font-family: var(--font-serif);
+      font-size: clamp(0.92rem, var(--sz, 2vw), 2.4rem);
+      letter-spacing: 0.08em;
+      white-space: nowrap;
+      color: var(--c, rgba(245,241,232,0.58));
+      opacity: 0;
+      transition: opacity 1.05s cubic-bezier(.22,.61,.36,1) var(--d, 0.2s),
+                  transform 1.15s cubic-bezier(.22,.61,.36,1) var(--d, 0.2s);
+    }
+    .cw--en {
+      font-family: var(--font-latin);
+      font-style: italic;
+      letter-spacing: 0.14em;
+    }
+    .cw--red { color: rgba(224,122,96,0.78); }
+    .cw--gold { color: rgba(223,195,174,0.82); }
+    .cw--dim { color: rgba(245,241,232,0.28); }
+    .cw--mid { color: rgba(245,241,232,0.56); }
+    .cw--hi  { color: rgba(245,241,232,0.86); font-weight: 600; }
+
+    .num3-cloud.is-in .cw {
+      opacity: 1;
+      transform: translate(-50%, -50%) translateY(0);
+    }
+    /* Gentle floating drift after reveal */
+    @keyframes cwFloat {
+      0%, 100% { margin-top: 0; }
+      50% { margin-top: -8px; }
+    }
+    .num3-cloud.is-in .cw--fl1 { animation: cwFloat 7s ease-in-out infinite 1.8s; }
+    .num3-cloud.is-in .cw--fl2 { animation: cwFloat 9s ease-in-out infinite 2.2s; }
+    .num3-cloud.is-in .cw--fl3 { animation: cwFloat 11s ease-in-out infinite 2.6s; }
+
+    @media (max-width: 640px) {
+      .cw--hide-sm { display: none; }
+      .cw { font-size: clamp(0.8rem, calc(var(--sz, 2vw) * 1.35), 1.45rem); }
+    }
   </style>
 </head>
 <body>
@@ -771,9 +868,40 @@
         <p class="essay-p">愛知県瀬戸市で生まれ、母校の大学職員、ホットヨガ・ジム、そして個室サウナ「ロウリュランド」の店長を経て、2027年1月からは北海道・三笠市の「湯の元温泉旅館」で働くことになります。</p>
         <p class="essay-p">こうして経歴だけを並べると、ずいぶんバラバラな道を歩いてきたように見えるかもしれません。けれど振り返ってみると、どの現場でやってきたことも、驚くほど同じでした。</p>
         <p class="essay-p">ここから、<span class="mark-u">「<span class="num3">三</span>つの要素」「<span class="num3">三</span>つのフィールド」「<span class="num3">三</span>つのパワー」</span>の順に、これまでの寄り道と、現場で拾ってきた小さな気づきをお話ししていきます。</p>
+        <p class="essay-p float-up">ちなみに、僕という人間は昔からなぜか<span class="mark-u"><span class="num3">「3」</span>という数字</span>に妙な縁があるんです。</p>
       </div>
     </section>
 
+
+
+    <!-- =====================================
+         FULLSCREEN: "3" の数字と浮かび上がる関連ワード
+         ===================================== -->
+    <section class="num3-cloud bg-ink" id="three-world" data-bg="#141312" data-mode="dark" data-crumb="3という数字" data-rail="intro">
+      <div class="cw-layer" aria-hidden="true">
+        <span class="cw cw--hi cw--fl1"   style="--x:20%;--y:22%;--sz:3.1vw;--d:0.35s;">三枝</span>
+        <span class="cw cw--en cw--gold cw--fl2" style="--x:78%;--y:18%;--sz:2.6vw;--d:0.45s;">Three Trees</span>
+        <span class="cw cw--red cw--fl3"  style="--x:16%;--y:48%;--sz:2.4vw;--d:0.55s;">3人兄弟</span>
+        <span class="cw cw--hi cw--fl2"   style="--x:82%;--y:46%;--sz:2.9vw;--d:0.65s;">三番手</span>
+        <span class="cw cw--mid cw--fl1"  style="--x:24%;--y:78%;--sz:2.2vw;--d:0.75s;">3月生まれ</span>
+        <span class="cw cw--gold cw--fl3" style="--x:76%;--y:76%;--sz:2.5vw;--d:0.85s;">第三者</span>
+        <span class="cw cw--dim cw--fl2 cw--hide-sm" style="--x:48%;--y:14%;--sz:1.9vw;--d:0.92s;">Third Eye</span>
+        <span class="cw cw--mid cw--fl1"  style="--x:49%;--y:85%;--sz:2.1vw;--d:1.0s;">第三の目</span>
+        <span class="cw cw--en cw--dim cw--fl3 cw--hide-sm" style="--x:12%;--y:34%;--sz:1.6vw;--d:1.08s;">Position #3</span>
+        <span class="cw cw--red cw--fl2"  style="--x:88%;--y:31%;--sz:2.0vw;--d:1.14s;">ラグビー3番</span>
+        <span class="cw cw--dim cw--fl1 cw--hide-sm" style="--x:14%;--y:64%;--sz:1.75vw;--d:1.22s;">3つのフィールド</span>
+        <span class="cw cw--dim cw--fl3 cw--hide-sm" style="--x:86%;--y:62%;--sz:1.75vw;--d:1.28s;">3つのパワー</span>
+        <span class="cw cw--gold cw--fl1" style="--x:32%;--y:33%;--sz:1.7vw;--d:1.35s;">3歳</span>
+        <span class="cw cw--en cw--mid cw--fl2 cw--hide-sm" style="--x:69%;--y:32%;--sz:1.5vw;--d:1.4s;">March</span>
+        <span class="cw cw--mid cw--fl3 cw--hide-sm" style="--x:35%;--y:68%;--sz:1.6vw;--d:1.45s;">3つの枝</span>
+        <span class="cw cw--en cw--dim cw--fl1 cw--hide-sm" style="--x:66%;--y:67%;--sz:1.55vw;--d:1.5s;">3 Elements</span>
+      </div>
+
+      <div class="num3-center">
+        <div class="num3-hero">3</div>
+        <p class="num3-cap">苗字も、兄弟も、誕生日も、背番号も。</p>
+      </div>
+    </section>
 
     <!-- =====================================
          目次 (Table of Contents)
@@ -839,18 +967,18 @@
       </div>
     </section>
 
-    <!-- 第一章 内: 三つの枝 (画面いっぱいSVG描画) -->
-    <section class="branches-canvas reveal bg-forest" id="branches" data-bg="#121A16" data-mode="dark" data-crumb="第一章 — 三つの枝" data-rail="ch1">
+    <!-- 第一章 内: 3つの枝 (画面いっぱいSVG描画) -->
+    <section class="branches-canvas reveal bg-forest" id="branches" data-bg="#121A16" data-mode="dark" data-crumb="第一章 — 3つの枝" data-rail="ch1">
       <img class="parallax-bg" data-speed="0.1" src="./assets/campus.jpg" alt="朝の光が差し込む建築空間">
       <div class="branches-scrim"></div>
       <div class="branches-head">
         <span class="label" style="color:var(--gold);">Three Trees</span>
-        <h2><span class="nw">一本の幹から、</span><span class="nw"><span class="num3">三</span>つの枝へ。</span></h2>
+        <h2><span class="nw">一本の幹から、</span><span class="nw"><span class="num3">3</span>つの枝へ。</span></h2>
       </div>
 
       <div class="branches-stage">
         <!-- Desktop SVG (wide) -->
-        <svg class="branches-svg branches-svg--desktop" viewBox="0 0 1200 560" preserveAspectRatio="xMidYMid meet" role="img" aria-label="一本の幹から、三番手、第三者、第三の目の三つの枝へ分かれる図">
+        <svg class="branches-svg branches-svg--desktop" viewBox="0 0 1200 560" preserveAspectRatio="xMidYMid meet" role="img" aria-label="一本の幹から、三番手、第三者、第三の目の3つの枝へ分かれる図">
           <path class="branch-stroke bs-trunk" d="M600 550 C600 470, 600 400, 600 325" stroke="#DFC3AE" stroke-width="4.5"/>
           <path class="branch-stroke bs-l" d="M600 340 C510 305, 360 265, 200 185" stroke="#DFC3AE" stroke-width="3"/>
           <path class="branch-stroke bs-m" d="M600 325 C600 250, 600 190, 600 130" stroke="#DFC3AE" stroke-width="3"/>
@@ -885,7 +1013,7 @@
         </svg>
 
         <!-- Mobile SVG (vertical, all 3 branches clearly visible with zero overlap) -->
-        <svg class="branches-svg branches-svg--mobile" viewBox="0 0 420 520" preserveAspectRatio="xMidYMid meet" role="img" aria-label="一本の幹から、三番手、第三者、第三の目の三つの枝へ分かれる図">
+        <svg class="branches-svg branches-svg--mobile" viewBox="0 0 420 520" preserveAspectRatio="xMidYMid meet" role="img" aria-label="一本の幹から、三番手、第三者、第三の目の3つの枝へ分かれる図">
           <path class="branch-stroke bs-trunk" d="M210 510 C210 430, 210 365, 210 300" stroke="#DFC3AE" stroke-width="4"/>
           <path class="branch-stroke bs-l" d="M210 305 C165 270, 118 242, 74 200" stroke="#DFC3AE" stroke-width="2.6"/>
           <path class="branch-stroke bs-m" d="M210 300 C210 225, 210 170, 210 112" stroke="#DFC3AE" stroke-width="2.6"/>
@@ -921,12 +1049,12 @@
       <div class="b-root-label"><span class="num3">三</span>枝という一本の幹</div>
     </section>
 
-    <!-- 三つの枝 Screen 2: Luxurious full-screen descriptions -->
+    <!-- 3つの枝 Screen 2: Luxurious full-screen descriptions -->
     <section class="branches-detail-fs bg-forest" id="branches-detail" data-bg="#15231D" data-mode="dark" data-crumb="第一章 — 三つの要素" data-rail="ch1">
       <div class="container">
         <div class="reveal" style="text-align:center;">
           <span class="label" style="color:var(--gold);">Three Elements</span>
-          <h2 class="sec-h" style="margin-bottom:0;"><span class="num3">三</span>つの枝が、<span class="nw">していること。</span></h2>
+          <h2 class="sec-h" style="margin-bottom:0;"><span class="num3">3</span>つの枝が、<span class="nw">していること。</span></h2>
         </div>
         <div class="branches-detail-grid stagger">
           <article class="bd-card">
@@ -1281,7 +1409,7 @@
         }
       });
     }, { threshold: 0.14 });
-    document.querySelectorAll('.reveal, .stagger, .mark, .mark-u, .float-up, .wipe, .venn-grid, .bar-list, .branches-canvas').forEach(el => io.observe(el));
+    document.querySelectorAll('.reveal, .stagger, .mark, .mark-u, .float-up, .wipe, .venn-grid, .bar-list, .branches-canvas, .num3-cloud').forEach(el => io.observe(el));
 
     // Dynamic background morphing + scroll engine
     const progressBar = document.getElementById('progressBar');
