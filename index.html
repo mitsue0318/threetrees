@@ -298,12 +298,10 @@ footer a{font-weight:700}
 #opening .open-coin{position:relative;width:100%;height:100%;border-radius:50%;transform-style:preserve-3d;animation:openCoinFlip 1.35s cubic-bezier(.22,1,.36,1) both}
 #opening .open-face{position:absolute;inset:0;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;backface-visibility:hidden;-webkit-backface-visibility:hidden;overflow:hidden}
 #opening .open-face::after{content:"";position:absolute;inset:-20%;background:linear-gradient(118deg,transparent 35%,rgba(255,255,255,.32) 49%,rgba(255,255,255,.52) 51%,transparent 65%);transform:translateX(-120%);animation:openGlint .7s ease .72s forwards;pointer-events:none}
-#opening .open-back{background:radial-gradient(circle at 32% 28%,#332f2b 0%,#141312 68%);color:var(--cream);border:4px solid var(--red);box-shadow:0 20px 60px rgba(0,0,0,.55),inset 0 0 0 4px rgba(250,247,240,.14)}
-#opening .open-back .open-kanji{font-size:min(11vh,86px);font-weight:900;line-height:1;letter-spacing:.04em}
-#opening .open-back .open-tag{margin-top:6px;font-family:var(--mono);font-size:.78rem;letter-spacing:.2em;color:rgba(250,247,240,.72)}
-#opening .open-front{background:radial-gradient(circle at 32% 26%,#fff 0%,#faf7f0 58%,#ebe2cf 100%);color:var(--red);border:5px solid var(--ink);transform:rotateY(180deg);box-shadow:0 18px 50px rgba(20,19,18,.22),inset 0 0 0 4px rgba(217,65,38,.45)}
-#opening .open-front .big3{font-family:var(--mono);font-weight:700;font-size:min(15vh,120px);line-height:1;color:var(--red);margin:0}
-#opening .open-front .open-tag{margin-top:2px;font-family:var(--mono);font-size:.75rem;font-weight:700;letter-spacing:.22em;color:var(--ink)}
+#opening .open-back{background:radial-gradient(circle at 32% 28%,#332f2b 0%,#141312 68%);color:#faf7f0;border:4px solid var(--red);box-shadow:0 20px 60px rgba(0,0,0,.55),inset 0 0 0 4px rgba(250,247,240,.14)}
+#opening .open-back .big3{font-family:var(--mono);font-weight:700;font-size:min(16vh,128px);line-height:1;color:#faf7f0;margin:0}
+#opening .open-front{background:radial-gradient(circle at 32% 26%,#fff 0%,#faf7f0 58%,#ebe2cf 100%);color:var(--ink);border:5px solid var(--ink);transform:rotateY(180deg);box-shadow:0 18px 50px rgba(20,19,18,.22),inset 0 0 0 4px rgba(217,65,38,.45)}
+#opening .open-front .big3{font-family:var(--mono);font-weight:700;font-size:min(16vh,128px);line-height:1;color:var(--ink);margin:0}
 #opening .cap{margin:22px 0 0;font-weight:900;font-size:clamp(1.05rem,3.4vw,1.45rem);color:var(--ink);opacity:0;animation:capIn .48s cubic-bezier(.22,1,.36,1) .92s both}
 #opening .cap small{display:block;font-family:var(--mono);letter-spacing:.24em;font-size:.875rem;color:var(--teal);margin-bottom:6px}
 #opening .skip-open{position:absolute;top:max(18px,env(safe-area-inset-top));right:18px;min-height:44px;border:2px solid var(--ink);background:var(--white);color:var(--ink);font-weight:900;padding:8px 18px;border-radius:999px;cursor:pointer;box-shadow:3px 3px 0 rgba(20,19,18,.18);transition:background .15s,transform .15s}
@@ -1077,12 +1075,10 @@ footer a{font-weight:700}
     <div class="open-coin-wrap">
       <div class="open-coin">
         <div class="open-face open-back">
-          <span class="open-kanji">裏</span>
-          <span class="open-tag">NO. 03</span>
+          <div class="big3">3</div>
         </div>
         <div class="open-face open-front">
           <div class="big3">3</div>
-          <span class="open-tag">表 · FLIP</span>
         </div>
       </div>
     </div>
