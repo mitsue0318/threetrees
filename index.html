@@ -290,24 +290,23 @@ footer a{font-weight:700}
 .name-line{font-family:var(--mono);font-weight:700;letter-spacing:.22em;font-size:clamp(1rem,2.6vw,1.5rem);margin:0 0 10px}
 .name-line .mi{color:var(--red-text)}
 
-/* opening: 3D coin flip (裏 -> 表 "3") */
-#opening{position:fixed;inset:0;z-index:100;background:#141312;color:var(--cream);display:grid;place-items:center;perspective:1200px;animation:openingBg 2.2s cubic-bezier(.22,1,.36,1) both,openingOut .48s ease 1.78s forwards}
+/* opening: 3D 360deg coin flip (表:白コイン -> 裏:黒コイン -> 表:白コイン) */
+#opening{position:fixed;inset:0;z-index:100;background:#FAF7F0;color:var(--ink);display:grid;place-items:center;perspective:1200px;animation:openingOut .48s ease 1.82s forwards}
 #opening .stage{position:relative;display:flex;flex-direction:column;align-items:center;text-align:center}
-#opening .ring{position:absolute;left:50%;top:calc(min(26vh,200px) / 2);width:min(34vh,260px);height:min(34vh,260px);transform:translate(-50%,-50%) scale(.55);border:3px solid var(--red);border-radius:50%;opacity:0;animation:ringOut .95s ease .86s both;pointer-events:none}
+#opening .ring{position:absolute;left:50%;top:calc(min(26vh,200px) / 2);width:min(34vh,260px);height:min(34vh,260px);transform:translate(-50%,-50%) scale(.55);border:3px solid var(--red);border-radius:50%;opacity:0;animation:ringOut .95s ease .98s both;pointer-events:none}
 #opening .open-coin-wrap{position:relative;width:min(26vh,200px);height:min(26vh,200px);perspective:900px}
-#opening .open-coin{position:relative;width:100%;height:100%;border-radius:50%;transform-style:preserve-3d;animation:openCoinFlip 1.35s cubic-bezier(.22,1,.36,1) both}
+#opening .open-coin{position:relative;width:100%;height:100%;border-radius:50%;transform-style:preserve-3d;animation:openCoinFlip 1.4s cubic-bezier(.22,1,.36,1) both}
 #opening .open-face{position:absolute;inset:0;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;backface-visibility:hidden;-webkit-backface-visibility:hidden;overflow:hidden}
-#opening .open-face::after{content:"";position:absolute;inset:-20%;background:linear-gradient(118deg,transparent 35%,rgba(255,255,255,.32) 49%,rgba(255,255,255,.52) 51%,transparent 65%);transform:translateX(-120%);animation:openGlint .7s ease .72s forwards;pointer-events:none}
-#opening .open-back{background:radial-gradient(circle at 32% 28%,#332f2b 0%,#141312 68%);color:#faf7f0;border:4px solid var(--red);box-shadow:0 20px 60px rgba(0,0,0,.55),inset 0 0 0 4px rgba(250,247,240,.14)}
-#opening .open-back .big3{font-family:var(--mono);font-weight:700;font-size:min(16vh,128px);line-height:1;color:#faf7f0;margin:0}
-#opening .open-front{background:radial-gradient(circle at 32% 26%,#fff 0%,#faf7f0 58%,#ebe2cf 100%);color:var(--ink);border:5px solid var(--ink);transform:rotateY(180deg);box-shadow:0 18px 50px rgba(20,19,18,.22),inset 0 0 0 4px rgba(217,65,38,.45)}
+#opening .open-face::after{content:"";position:absolute;inset:-20%;background:linear-gradient(118deg,transparent 35%,rgba(255,255,255,.32) 49%,rgba(255,255,255,.52) 51%,transparent 65%);transform:translateX(-120%);animation:openGlint .7s ease .85s forwards;pointer-events:none}
+#opening .open-front{background:radial-gradient(circle at 32% 26%,#fff 0%,#faf7f0 58%,#ebe2cf 100%);color:var(--ink);border:5px solid var(--ink);transform:rotateY(0deg);box-shadow:0 18px 50px rgba(20,19,18,.22),inset 0 0 0 4px rgba(217,65,38,.45)}
 #opening .open-front .big3{font-family:var(--mono);font-weight:700;font-size:min(16vh,128px);line-height:1;color:var(--ink);margin:0}
-#opening .cap{margin:22px 0 0;font-weight:900;font-size:clamp(1.05rem,3.4vw,1.45rem);color:var(--ink);opacity:0;animation:capIn .48s cubic-bezier(.22,1,.36,1) .92s both}
+#opening .open-back{background:radial-gradient(circle at 32% 28%,#332f2b 0%,#141312 68%);color:#faf7f0;border:4px solid var(--red);transform:rotateY(180deg);box-shadow:0 20px 60px rgba(0,0,0,.4),inset 0 0 0 4px rgba(250,247,240,.14)}
+#opening .open-back .big3{font-family:var(--mono);font-weight:700;font-size:min(16vh,128px);line-height:1;color:#faf7f0;margin:0}
+#opening .cap{margin:22px 0 0;font-weight:900;font-size:clamp(1.05rem,3.4vw,1.45rem);color:var(--ink);opacity:0;animation:capIn .48s cubic-bezier(.22,1,.36,1) .95s both}
 #opening .cap small{display:block;font-family:var(--mono);letter-spacing:.24em;font-size:.875rem;color:var(--teal);margin-bottom:6px}
 #opening .skip-open{position:absolute;top:max(18px,env(safe-area-inset-top));right:18px;min-height:44px;border:2px solid var(--ink);background:var(--white);color:var(--ink);font-weight:900;padding:8px 18px;border-radius:999px;cursor:pointer;box-shadow:3px 3px 0 rgba(20,19,18,.18);transition:background .15s,transform .15s}
 #opening .skip-open:hover{background:var(--yellow)}
-@keyframes openingBg{0%,28%{background:#141312;color:#FAF7F0}56%,100%{background:#FAF7F0;color:#141414}}
-@keyframes openCoinFlip{0%{opacity:0;transform:scale(.62) rotateY(0deg)}18%{opacity:1;transform:scale(1) rotateY(0deg)}36%{transform:scale(1.08) translateY(-10px) rotateY(22deg)}72%{transform:scale(1.05) translateY(-4px) rotateY(192deg)}100%{opacity:1;transform:scale(1) translateY(0) rotateY(180deg)}}
+@keyframes openCoinFlip{0%{opacity:0;transform:scale(.68) rotateY(0deg)}16%{opacity:1;transform:scale(1) rotateY(0deg)}46%{transform:scale(1.1) translateY(-14px) rotateY(180deg)}76%{transform:scale(1.03) translateY(-3px) rotateY(368deg)}100%{opacity:1;transform:scale(1) translateY(0) rotateY(360deg)}}
 @keyframes openGlint{to{transform:translateX(120%)}}
 @keyframes ringOut{0%{opacity:.9;transform:translate(-50%,-50%) scale(.58)}100%{opacity:0;transform:translate(-50%,-50%) scale(1.42)}}
 @keyframes capIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
