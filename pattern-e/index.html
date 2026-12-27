@@ -184,14 +184,14 @@
       100% { opacity: 0; transform: translateX(110%); }
     }
 
-    /* Subtle initial loading fade */
+    /* Subtle initial loading fade (matches 表 / Pattern B cream ground) */
     .boot-curtain {
       position: fixed;
       inset: 0;
       z-index: 900;
       display: grid;
       place-items: center;
-      background: var(--dark-bg);
+      background: var(--cream);
       transition: opacity 420ms ease, visibility 420ms ease;
     }
 
@@ -217,15 +217,17 @@
       inset: 0;
       border-radius: 50%;
       backface-visibility: hidden;
-      border: 2px solid var(--vermilion);
     }
 
     .boot-disc::before {
-      background: #141312;
+      background: #faf7f0;
+      border: 2.5px solid #141312;
+      box-shadow: inset 0 0 0 1.5px rgba(217, 65, 38, 0.55);
     }
 
     .boot-disc::after {
-      background: #faf7f0;
+      background: #141312;
+      border: 2.5px solid var(--vermilion);
       transform: rotateY(180deg);
     }
 
