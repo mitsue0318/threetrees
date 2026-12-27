@@ -324,14 +324,17 @@
       }
     }
 
-    /* Single large floating circular coin button */
+    /* Single large floating circular coin button (draggable / swipeable) */
     .coin-trigger {
       pointer-events: auto;
       appearance: none;
       border: 0;
       background: transparent;
       padding: 0;
-      cursor: pointer;
+      cursor: grab;
+      touch-action: none;
+      user-select: none;
+      -webkit-user-select: none;
       position: relative;
       width: 72px;
       height: 72px;
@@ -359,8 +362,27 @@
     }
 
     .coin-trigger:active {
+      cursor: grabbing;
       animation-play-state: paused;
       transform: translateY(1px) scale(0.92);
+    }
+
+    .flip-dock.is-dragging .coin-trigger {
+      cursor: grabbing;
+      animation: none !important;
+      transform: scale(1.08) !important;
+      transition: none !important;
+    }
+
+    .flip-dock.is-dragging .coin-shadow {
+      animation: none !important;
+      transform: translateX(-50%) scale(0.72);
+      opacity: 0.35;
+    }
+
+    .flip-dock.is-dragging .flip-hint {
+      opacity: 0;
+      transform: translateY(6px);
     }
 
     .coin-trigger:focus-visible {
@@ -813,7 +835,87 @@
         setSide(side === 'front' ? 'back' : 'front');
       }
 
-      btnCoin.addEventListener('click', toggleSide);
+      // Draggable / swipeable floating coin (tap flips, drag moves)
+      let dragState = null;
+      let suppressClick = false;
+      let hasCustomPos = false;
+      const DRAG_THRESHOLD = 8;
+
+      function clampDockPos(left, top) {
+        const rect = dock.getBoundingClientRect();
+        const padX = 12;
+        const padTop = 72;
+        const padBottom = 12;
+        const maxLeft = Math.max(padX, window.innerWidth - rect.width - padX);
+        const maxTop = Math.max(padTop, window.innerHeight - rect.height - padBottom);
+        return {
+          left: Math.min(Math.max(left, padX), maxLeft),
+          top: Math.min(Math.max(top, padTop), maxTop)
+        };
+      }
+
+      function applyDockPos(left, top) {
+        const pos = clampDockPos(left, top);
+        dock.style.right = 'auto';
+        dock.style.bottom = 'auto';
+        dock.style.left = `${pos.left}px`;
+        dock.style.top = `${pos.top}px`;
+        hasCustomPos = true;
+      }
+
+      btnCoin.addEventListener('pointerdown', e => {
+        if (e.button !== 0 && e.pointerType === 'mouse') return;
+        const rect = dock.getBoundingClientRect();
+        dragState = {
+          pointerId: e.pointerId,
+          startX: e.clientX,
+          startY: e.clientY,
+          origLeft: rect.left,
+          origTop: rect.top,
+          moved: false
+        };
+        try { btnCoin.setPointerCapture(e.pointerId); } catch (_) {}
+      });
+
+      btnCoin.addEventListener('pointermove', e => {
+        if (!dragState || e.pointerId !== dragState.pointerId) return;
+        const dx = e.clientX - dragState.startX;
+        const dy = e.clientY - dragState.startY;
+        if (!dragState.moved && Math.hypot(dx, dy) >= DRAG_THRESHOLD) {
+          dragState.moved = true;
+          dock.classList.add('is-dragging', 'is-compact');
+        }
+        if (dragState.moved) {
+          e.preventDefault();
+          applyDockPos(dragState.origLeft + dx, dragState.origTop + dy);
+        }
+      });
+
+      function endDrag(e) {
+        if (!dragState || (e && e.pointerId !== dragState.pointerId)) return;
+        const wasMoved = dragState.moved;
+        try { btnCoin.releasePointerCapture(dragState.pointerId); } catch (_) {}
+        dragState = null;
+        dock.classList.remove('is-dragging');
+        if (wasMoved) {
+          suppressClick = true;
+          window.setTimeout(() => { suppressClick = false; }, 60);
+        }
+      }
+
+      btnCoin.addEventListener('pointerup', endDrag);
+      btnCoin.addEventListener('pointercancel', endDrag);
+
+      btnCoin.addEventListener('click', () => {
+        if (suppressClick) return;
+        toggleSide();
+      });
+
+      window.addEventListener('resize', () => {
+        if (!hasCustomPos) return;
+        const rect = dock.getBoundingClientRect();
+        applyDockPos(rect.left, rect.top);
+      }, { passive: true });
 
       // Keyboard shortcut: press F to flip
       function onKeyDown(e) {
