@@ -4,10 +4,10 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>退屈を、ひっくり返す。 — 表裏一体（パターンE） | 三枝 祥栄</title>
-  <meta name="description" content="「ひっくりかえす」がコンセプト。静かなエッセイ（表：パターンD）と、現場のポートフォリオ（裏：パターンB）がコインのように表裏一体で入れ替わるパターンE。">
+  <meta name="description" content="「ひっくりかえす」がコンセプト。現場のポートフォリオ（表：パターンB）と、静かなエッセイ（裏：パターンD）がコインのように表裏一体で入れ替わるパターンE。">
   <meta property="og:type" content="website">
   <meta property="og:title" content="退屈を、ひっくり返す。 — 表裏一体（パターンE）">
-  <meta property="og:description" content="表（パターンD：エッセイ）と裏（パターンB：現場ガイド）をコインのようにひっくり返して楽しむ、表裏一体のプロフィールサイト。">
+  <meta property="og:description" content="表（パターンB：現場ガイド）と裏（パターンD：エッセイ）をコインのようにひっくり返して楽しむ、表裏一体のプロフィールサイト。">
   <meta property="og:url" content="https://mitsue0318.github.io/threetrees/pattern-e/">
   <meta property="og:image" content="https://mitsue0318.github.io/threetrees/assets/og.jpg">
   <meta name="twitter:card" content="summary_large_image">
@@ -105,7 +105,7 @@
       }
     }
 
-    /* Individual faces (front = Pattern D, back = Pattern B) */
+    /* Individual faces (front = Pattern B, back = Pattern D) */
     .face {
       position: absolute;
       inset: 0;
@@ -113,20 +113,20 @@
       height: 100%;
       backface-visibility: hidden;
       -webkit-backface-visibility: hidden;
-      background: var(--dark-bg);
+      background: var(--cream);
       overflow: hidden;
       box-shadow: 0 28px 90px rgba(0, 0, 0, 0.55);
     }
 
     .face--front {
       transform: rotateY(0deg) translateZ(1px);
-      background: #141312;
+      background: #faf7f0;
       z-index: 2;
     }
 
     .face--back {
       transform: rotateY(180deg) translateZ(1px);
-      background: #faf7f0;
+      background: #141312;
       z-index: 1;
     }
 
@@ -261,12 +261,10 @@
       white-space: nowrap;
       pointer-events: none;
       transition: opacity 320ms ease, transform 320ms ease, background 350ms ease, color 350ms ease, border-color 350ms ease;
-      background: rgba(20, 19, 18, 0.78);
-      color: var(--gold);
-      border: 1px solid rgba(223, 195, 174, 0.34);
-      backdrop-filter: blur(10px);
-      -webkit-backdrop-filter: blur(10px);
-      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.28);
+      background: rgba(250, 247, 240, 0.96);
+      color: var(--ink);
+      border: 1.5px solid var(--ink);
+      box-shadow: 2px 2px 0 var(--ink);
     }
 
     .flip-hint svg {
@@ -276,10 +274,10 @@
     }
 
     .flip-dock.is-back .flip-hint {
-      background: rgba(250, 247, 240, 0.96);
-      color: var(--ink);
-      border: 1.5px solid var(--ink);
-      box-shadow: 2px 2px 0 var(--ink);
+      background: rgba(20, 19, 18, 0.78);
+      color: var(--gold);
+      border: 1px solid rgba(223, 195, 174, 0.34);
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.28);
     }
 
     .flip-dock.is-compact .flip-hint {
@@ -303,14 +301,14 @@
       width: 50px;
       height: 10px;
       border-radius: 50%;
-      background: radial-gradient(ellipse at center, rgba(0, 0, 0, 0.48) 0%, rgba(0, 0, 0, 0) 72%);
+      background: radial-gradient(ellipse at center, rgba(20, 19, 18, 0.32) 0%, rgba(20, 19, 18, 0) 72%);
       transform: translateX(-50%);
       animation: shadowFloat 3.4s ease-in-out infinite;
       pointer-events: none;
     }
 
     .flip-dock.is-back .coin-shadow {
-      background: radial-gradient(ellipse at center, rgba(20, 19, 18, 0.32) 0%, rgba(20, 19, 18, 0) 72%);
+      background: radial-gradient(ellipse at center, rgba(0, 0, 0, 0.52) 0%, rgba(0, 0, 0, 0) 72%);
     }
 
     @keyframes shadowFloat {
@@ -468,25 +466,25 @@
 
     .mini-disc__front {
       background:
-        radial-gradient(circle at 32% 26%, #3c3732 0%, #1c1a18 46%, #11100f 100%);
-      color: var(--paper);
-      border: 3px solid var(--vermilion);
-      box-shadow:
-        0 10px 26px rgba(0, 0, 0, 0.48),
-        inset 0 0 0 2px rgba(223, 195, 174, 0.32),
-        inset 0 3px 6px rgba(255, 255, 255, 0.14);
-    }
-
-    .mini-disc__back {
-      background:
         radial-gradient(circle at 32% 26%, #ffffff 0%, #faf7f0 56%, #ebe2cf 100%);
       color: var(--ink);
       border: 3px solid var(--ink);
-      transform: rotateY(180deg);
       box-shadow:
         0 10px 24px rgba(20, 19, 18, 0.24),
         inset 0 0 0 2px rgba(217, 65, 38, 0.52),
         inset 0 3px 6px rgba(255, 255, 255, 0.95);
+    }
+
+    .mini-disc__back {
+      background:
+        radial-gradient(circle at 32% 26%, #3c3732 0%, #1c1a18 46%, #11100f 100%);
+      color: var(--paper);
+      border: 3px solid var(--vermilion);
+      transform: rotateY(180deg);
+      box-shadow:
+        0 10px 26px rgba(0, 0, 0, 0.48),
+        inset 0 0 0 2px rgba(223, 195, 174, 0.32),
+        inset 0 3px 6px rgba(255, 255, 255, 0.14);
     }
 
     .coin-kanji {
@@ -499,14 +497,14 @@
     }
 
     .mini-disc__front .coin-kanji {
-      font-family: "Shippori Mincho", "Noto Sans JP", serif;
-      color: var(--paper);
-    }
-
-    .mini-disc__back .coin-kanji {
       font-family: "Noto Sans JP", sans-serif;
       font-weight: 900;
       color: var(--ink);
+    }
+
+    .mini-disc__back .coin-kanji {
+      font-family: "Shippori Mincho", "Noto Sans JP", serif;
+      color: var(--paper);
     }
 
     .coin-sub {
@@ -521,12 +519,12 @@
     }
 
     .mini-disc__front .coin-sub {
-      color: var(--gold);
+      color: var(--red);
+      opacity: 0.92;
     }
 
     .mini-disc__back .coin-sub {
-      color: var(--red);
-      opacity: 0.92;
+      color: var(--gold);
     }
 
     /* Screen-reader only status announcer */
@@ -627,26 +625,26 @@
     <div class="boot-disc"></div>
   </div>
 
-  <main class="stage" aria-label="表裏一体コンテンツ（パターンD / パターンB）">
+  <main class="stage" aria-label="表裏一体コンテンツ（パターンB / パターンD）">
     <div class="coin-world" id="coinWorld">
-      <!-- 表（Front）：パターンD（エッセイ） -->
+      <!-- 表（Front）：パターンB（現場ガイド） -->
       <div class="face face--front" id="faceFront" aria-hidden="false">
         <iframe
           id="frameFront"
-          src="../pattern-d/"
-          title="表：退屈を、ひっくり返す。 — エッセイ（パターンD）"
+          src="../"
+          title="表：退屈を、ひっくり返す。 — 現場ガイド（パターンB）"
           loading="eager"
           allow="clipboard-write"
         ></iframe>
         <div class="face-sheen" aria-hidden="true"></div>
       </div>
 
-      <!-- 裏（Back）：パターンB（現場ガイド） -->
+      <!-- 裏（Back）：パターンD（エッセイ） -->
       <div class="face face--back" id="faceBack" aria-hidden="true" inert>
         <iframe
           id="frameBack"
-          src="../"
-          title="裏：退屈を、ひっくり返す。 — 現場ガイド（パターンB）"
+          src="../pattern-d/"
+          title="裏：退屈を、ひっくり返す。 — エッセイ（パターンD）"
           loading="eager"
           allow="clipboard-write"
         ></iframe>
@@ -672,7 +670,7 @@
         type="button"
         class="coin-trigger"
         id="btnCoin"
-        aria-label="現在：表（パターンD）。タップして裏（パターンB）へひっくり返す"
+        aria-label="現在：表（パターンB）。タップして裏（パターンD）へひっくり返す"
         title="ひっくり返す（キー: F）"
       >
         <span class="mini-disc" aria-hidden="true">
@@ -706,8 +704,8 @@
       const announcer = document.getElementById('liveAnnouncer');
 
       const TITLES = {
-        front: '退屈を、ひっくり返す。 — 表：エッセイ（パターンE）',
-        back: '退屈を、ひっくり返す。 — 裏：現場ガイド（パターンE）'
+        front: '退屈を、ひっくり返す。 — 表：現場ガイド（パターンE）',
+        back: '退屈を、ひっくり返す。 — 裏：エッセイ（パターンE）'
       };
 
       const prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -718,7 +716,7 @@
         const params = new URLSearchParams(window.location.search);
         const q = (params.get('side') || '').toLowerCase();
         const h = (window.location.hash || '').toLowerCase();
-        if (q === 'b' || q === 'back' || h === '#back' || h === '#b') {
+        if (q === 'd' || q === 'back' || h === '#back' || h === '#d') {
           return 'back';
         }
         return 'front';
@@ -737,8 +735,8 @@
         btnCoin.setAttribute(
           'aria-label',
           isBack
-            ? '現在：裏（パターンB）。タップして表（パターンD）へひっくり返す'
-            : '現在：表（パターンD）。タップして裏（パターンB）へひっくり返す'
+            ? '現在：裏（パターンD）。タップして表（パターンB）へひっくり返す'
+            : '現在：表（パターンB）。タップして裏（パターンD）へひっくり返す'
         );
         btnCoin.setAttribute(
           'title',
@@ -799,8 +797,8 @@
 
         if (fromUser) {
           announcer.textContent = isBack
-            ? '裏：現場ガイド（パターンB）にひっくり返しました。'
-            : '表：エッセイ（パターンD）にひっくり返しました。';
+            ? '裏：エッセイ（パターンD）にひっくり返しました。'
+            : '表：現場ガイド（パターンB）にひっくり返しました。';
         }
       }
 

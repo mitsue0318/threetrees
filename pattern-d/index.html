@@ -120,6 +120,46 @@
       padding: 6px 16px; border: 1px solid currentColor; transition: opacity 0.2s, transform 0.2s;
     }
     .nav-btn:hover { opacity: 0.72; transform: translateY(-1px); }
+    .ham-btn {
+      position: fixed; top: 10px;
+      right: max(var(--pad-x), calc((100% - var(--max-w)) / 2 + var(--pad-x)));
+      z-index: 320;
+      width: 44px; height: 44px;
+      display: grid; place-items: center;
+      border: 1px solid rgba(245, 241, 232, 0.42);
+      border-radius: 50%;
+      color: #F5F1E8;
+      background: rgba(20, 19, 18, 0.35);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      cursor: pointer;
+      transition: color 0.32s ease, border-color 0.32s ease, background 0.32s ease, transform 0.2s ease;
+    }
+    .ham-btn:hover { transform: scale(1.06); }
+    body.is-light-mode .ham-btn {
+      color: #171614;
+      border-color: rgba(23, 22, 20, 0.3);
+      background: rgba(245, 241, 232, 0.65);
+    }
+    .ham-btn[aria-expanded="true"] {
+      color: #171614 !important;
+      border-color: rgba(23, 22, 20, 0.28) !important;
+      background: rgba(245, 241, 232, 0.92) !important;
+    }
+    .ham-btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+    .ham-icon { position: relative; display: block; width: 18px; height: 12px; }
+    .ham-icon span {
+      position: absolute; left: 0; width: 100%; height: 1.5px;
+      background: currentColor; border-radius: 1px;
+      transform-origin: center;
+      transition: transform 0.36s cubic-bezier(.22,1,.36,1), opacity 0.22s ease, top 0.36s cubic-bezier(.22,1,.36,1);
+    }
+    .ham-icon span:nth-child(1) { top: 0; }
+    .ham-icon span:nth-child(2) { top: 5.25px; }
+    .ham-icon span:nth-child(3) { top: 10.5px; }
+    .ham-btn[aria-expanded="true"] .ham-icon span:nth-child(1) { top: 5.25px; transform: rotate(45deg); }
+    .ham-btn[aria-expanded="true"] .ham-icon span:nth-child(2) { opacity: 0; transform: scaleX(0); }
+    .ham-btn[aria-expanded="true"] .ham-icon span:nth-child(3) { top: 5.25px; transform: rotate(-45deg); }
 
     /* Right side vertical reading rail */
     .rail {
@@ -146,7 +186,7 @@
       transform: translateX(100%); transition: transform 0.38s cubic-bezier(.22,.61,.36,1); overflow-y: auto;
     }
     .drawer.is-open { transform: translateX(0); }
-    .drawer-head { display: flex; justify-content: space-between; align-items: center; padding-bottom: 18px; border-bottom: 1px solid rgba(23,22,20,0.16); margin-bottom: 20px; }
+    .drawer-head { display: flex; justify-content: space-between; align-items: center; min-height: 44px; padding-right: 52px; padding-bottom: 18px; border-bottom: 1px solid rgba(23,22,20,0.16); margin-bottom: 20px; }
     .drawer-list { list-style: none; }
     .drawer-list li { border-bottom: 1px solid rgba(23,22,20,0.12); }
     .drawer-list a { display: flex; align-items: baseline; gap: 14px; padding: 14px 4px; font-size: 0.98rem; transition: padding-left 0.25s, color 0.2s; }
@@ -888,9 +928,9 @@
         <span class="brand-name">三枝 祥栄</span>
         <span class="brand-crumb" id="currentCrumb">表紙</span>
       </a>
-      <button class="nav-btn" id="openDrawer" aria-expanded="false" aria-controls="indexDrawer">Index</button>
     </div>
   </header>
+  <button type="button" class="ham-btn" id="openDrawer" aria-expanded="false" aria-controls="indexDrawer" aria-label="メニューを開く"><span class="ham-icon" aria-hidden="true"><span></span><span></span><span></span></span></button>
 
   <!-- Right Rail -->
   <nav class="rail" id="rail" aria-label="章ナビ">
@@ -909,7 +949,6 @@
   <aside class="drawer" id="indexDrawer" aria-label="目次" aria-hidden="true">
     <div class="drawer-head">
       <span class="label" style="margin:0;">Contents</span>
-      <button class="nav-btn" id="closeDrawer">Close ×</button>
     </div>
     <ul class="drawer-list">
       <li><a href="#cover"><span class="drawer-idx">表紙</span>退屈を、ひっくり返す。</a></li>
@@ -1613,7 +1652,6 @@
   <script>
     // Drawer
     const openBtn = document.getElementById('openDrawer');
-    const closeBtn = document.getElementById('closeDrawer');
     const drawer = document.getElementById('indexDrawer');
     const backdrop = document.getElementById('drawerBackdrop');
     const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -1622,14 +1660,12 @@
       backdrop.classList.toggle('is-open', open);
       drawer.setAttribute('aria-hidden', String(!open));
       openBtn.setAttribute('aria-expanded', String(open));
-      if (open) {
-        closeBtn.focus();
-      } else if (returnFocus) {
+      openBtn.setAttribute('aria-label', open ? 'メニューを閉じる' : 'メニューを開く');
+      if (!open && returnFocus) {
         openBtn.focus();
       }
     };
-    openBtn.addEventListener('click', () => setDrawer(true));
-    closeBtn.addEventListener('click', () => setDrawer(false, true));
+    openBtn.addEventListener('click', () => setDrawer(!drawer.classList.contains('is-open'), true));
     backdrop.addEventListener('click', () => setDrawer(false, true));
     drawer.querySelectorAll('a').forEach(a => a.addEventListener('click', () => setDrawer(false)));
     document.addEventListener('keydown', e => {
