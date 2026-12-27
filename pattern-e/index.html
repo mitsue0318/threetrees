@@ -235,16 +235,16 @@
       100% { transform: perspective(260px) rotateY(360deg); }
     }
 
-    /* Floating FV Coin / Othello Switcher */
+    /* Floating FV Coin Button (circular coin only) */
     .flip-dock {
       position: fixed;
-      right: clamp(14px, 3vw, 32px);
-      bottom: clamp(18px, 3.2vh, 30px);
+      right: clamp(18px, 3.4vw, 40px);
+      bottom: clamp(20px, 3.6vh, 36px);
       z-index: 500;
       display: flex;
       flex-direction: column;
-      align-items: flex-end;
-      gap: 8px;
+      align-items: center;
+      gap: 10px;
       pointer-events: none;
     }
 
@@ -252,30 +252,31 @@
     .flip-hint {
       display: inline-flex;
       align-items: center;
-      gap: 6px;
-      padding: 4px 10px;
+      gap: 5px;
+      padding: 4px 11px;
       border-radius: 999px;
       font-size: 11px;
       font-weight: 700;
       letter-spacing: 0.14em;
+      white-space: nowrap;
       pointer-events: none;
       transition: opacity 320ms ease, transform 320ms ease, background 350ms ease, color 350ms ease, border-color 350ms ease;
-      background: rgba(20, 19, 18, 0.72);
+      background: rgba(20, 19, 18, 0.78);
       color: var(--gold);
-      border: 1px solid rgba(223, 195, 174, 0.32);
+      border: 1px solid rgba(223, 195, 174, 0.34);
       backdrop-filter: blur(10px);
       -webkit-backdrop-filter: blur(10px);
-      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.25);
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.28);
     }
 
     .flip-hint svg {
-      width: 12px;
-      height: 12px;
+      width: 11px;
+      height: 11px;
       flex: none;
     }
 
     .flip-dock.is-back .flip-hint {
-      background: rgba(250, 247, 240, 0.94);
+      background: rgba(250, 247, 240, 0.96);
       color: var(--ink);
       border: 1.5px solid var(--ink);
       box-shadow: 2px 2px 0 var(--ink);
@@ -286,197 +287,246 @@
       transform: translateY(6px);
     }
 
-    /* Main Othello / Coin pill */
-    .othello-bar {
-      pointer-events: auto;
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
-      padding: 5px;
-      border-radius: 999px;
-      background: rgba(20, 19, 18, 0.8);
-      border: 1px solid rgba(245, 241, 232, 0.26);
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
-      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.08);
-      transition: background 420ms ease, border-color 420ms ease, box-shadow 420ms ease, transform 200ms ease;
+    /* Floating coin wrapper (carries bob + grounded shadow) */
+    .coin-float-wrap {
+      position: relative;
+      display: grid;
+      place-items: center;
+      padding-bottom: 10px;
     }
 
-    .flip-dock.is-back .othello-bar {
-      background: rgba(250, 247, 240, 0.95);
-      border: 2px solid var(--ink);
-      box-shadow: 4px 4px 0 var(--ink);
-    }
-
-    .side-btn {
-      appearance: none;
-      border: 0;
-      background: transparent;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-      min-width: 52px;
-      height: 36px;
-      padding: 0 12px;
-      border-radius: 999px;
-      font-family: "Shippori Mincho", "Noto Sans JP", serif;
-      font-size: 14px;
-      font-weight: 700;
-      letter-spacing: 0.08em;
-      color: rgba(245, 241, 232, 0.62);
-      transition: background 240ms ease, color 240ms ease, transform 180ms ease, box-shadow 240ms ease;
-      -webkit-tap-highlight-color: transparent;
-    }
-
-    .side-btn:hover {
-      color: var(--paper);
-    }
-
-    .side-btn:focus-visible,
-    .coin-trigger:focus-visible {
-      outline: 2px solid #ffd43d;
-      outline-offset: 2px;
-    }
-
-    .flip-dock.is-back .side-btn {
-      font-family: "Noto Sans JP", sans-serif;
-      font-weight: 900;
-      color: rgba(20, 19, 18, 0.56);
-    }
-
-    .flip-dock.is-back .side-btn:hover {
-      color: var(--ink);
-    }
-
-    /* Active button styling */
-    .side-btn[aria-pressed="true"] {
-      background: #141312;
-      color: var(--paper);
-      box-shadow: inset 0 0 0 1.5px var(--vermilion), 0 2px 10px rgba(0, 0, 0, 0.35);
-    }
-
-    .flip-dock.is-back .side-btn[aria-pressed="true"] {
-      background: var(--ink);
-      color: var(--cream);
-      box-shadow: inset 0 0 0 1.5px var(--red);
-    }
-
-    /* Tiny Othello dot inside each side button */
-    .stone-dot {
-      width: 10px;
+    /* Grounded oval shadow under the floating coin */
+    .coin-shadow {
+      position: absolute;
+      bottom: 0;
+      left: 50%;
+      width: 50px;
       height: 10px;
       border-radius: 50%;
-      flex: none;
-      transition: transform 240ms ease;
+      background: radial-gradient(ellipse at center, rgba(0, 0, 0, 0.48) 0%, rgba(0, 0, 0, 0) 72%);
+      transform: translateX(-50%);
+      animation: shadowFloat 3.4s ease-in-out infinite;
+      pointer-events: none;
     }
 
-    .stone-dot--black {
-      background: #141312;
-      border: 1.5px solid #f5f1e8;
+    .flip-dock.is-back .coin-shadow {
+      background: radial-gradient(ellipse at center, rgba(20, 19, 18, 0.32) 0%, rgba(20, 19, 18, 0) 72%);
     }
 
-    .stone-dot--white {
-      background: #faf7f0;
-      border: 1.5px solid #141312;
+    @keyframes shadowFloat {
+      0%, 100% {
+        transform: translateX(-50%) scale(1);
+        opacity: 0.92;
+      }
+      50% {
+        transform: translateX(-50%) scale(0.76);
+        opacity: 0.46;
+      }
     }
 
-    .flip-dock:not(.is-back) .side-btn--back .stone-dot--white {
-      border-color: rgba(245, 241, 232, 0.65);
-    }
-
-    .flip-dock.is-back .side-btn--back[aria-pressed="true"] .stone-dot--white {
-      background: #faf7f0;
-      border-color: #faf7f0;
-    }
-
-    /* Center 3D rotating mini coin / Othello disc */
+    /* Single large floating circular coin button */
     .coin-trigger {
+      pointer-events: auto;
       appearance: none;
       border: 0;
       background: transparent;
       padding: 0;
       cursor: pointer;
-      width: 34px;
-      height: 34px;
-      perspective: 220px;
+      position: relative;
+      width: 72px;
+      height: 72px;
+      border-radius: 50%;
+      perspective: 420px;
       display: grid;
       place-items: center;
-      flex: none;
+      animation: coinFloat 3.4s ease-in-out infinite;
+      transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1);
       -webkit-tap-highlight-color: transparent;
     }
 
-    .coin-trigger:hover .mini-disc {
-      transform: rotateY(22deg) scale(1.06);
+    @keyframes coinFloat {
+      0%, 100% {
+        transform: translateY(0px);
+      }
+      50% {
+        transform: translateY(-7px);
+      }
     }
 
-    .flip-dock.is-back .coin-trigger:hover .mini-disc {
-      transform: rotateY(202deg) scale(1.06);
+    .coin-trigger:hover {
+      animation-play-state: paused;
+      transform: translateY(-8px) scale(1.09);
+    }
+
+    .coin-trigger:active {
+      animation-play-state: paused;
+      transform: translateY(1px) scale(0.92);
+    }
+
+    .coin-trigger:focus-visible {
+      outline: 3px solid #ffd43d;
+      outline-offset: 4px;
+    }
+
+    /* Pulsing invitation ring */
+    .coin-trigger::after {
+      content: "";
+      position: absolute;
+      inset: -2px;
+      border-radius: 50%;
+      border: 2px solid var(--vermilion);
+      animation: discPulse 2.6s ease-out infinite;
+      pointer-events: none;
+    }
+
+    .flip-dock.is-back .coin-trigger::after {
+      border-color: var(--red);
+    }
+
+    .flip-dock.has-flipped .coin-trigger::after {
+      animation: none;
+      opacity: 0;
+    }
+
+    @keyframes discPulse {
+      0% { transform: scale(0.98); opacity: 0.72; }
+      72% { transform: scale(1.42); opacity: 0; }
+      100% { transform: scale(1.42); opacity: 0; }
     }
 
     .mini-disc {
       position: relative;
-      width: 30px;
-      height: 30px;
+      width: 72px;
+      height: 72px;
       border-radius: 50%;
       transform-style: preserve-3d;
-      transition: transform 720ms var(--flip-ease);
+      animation: gentleTilt 4.8s ease-in-out infinite;
+      transition: transform 760ms var(--flip-ease);
+    }
+
+    @keyframes gentleTilt {
+      0%, 100% { transform: rotateY(-5deg) rotateX(3deg); }
+      50% { transform: rotateY(7deg) rotateX(-3deg); }
     }
 
     .flip-dock.is-back .mini-disc {
+      animation: gentleTiltBack 4.8s ease-in-out infinite;
       transform: rotateY(180deg);
+    }
+
+    @keyframes gentleTiltBack {
+      0%, 100% { transform: rotateY(175deg) rotateX(3deg); }
+      50% { transform: rotateY(187deg) rotateX(-3deg); }
+    }
+
+    .coin-trigger:hover .mini-disc {
+      animation: none;
+      transform: rotateY(24deg) rotateX(6deg);
+    }
+
+    .flip-dock.is-back .coin-trigger:hover .mini-disc {
+      animation: none;
+      transform: rotateY(204deg) rotateX(6deg);
     }
 
     .mini-disc__side {
       position: absolute;
       inset: 0;
       border-radius: 50%;
-      display: grid;
-      place-items: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 1px;
       backface-visibility: hidden;
       -webkit-backface-visibility: hidden;
-      font-family: "IBM Plex Mono", monospace;
-      font-size: 13px;
-      font-weight: 700;
-      line-height: 1;
+      overflow: hidden;
     }
 
-    .mini-disc__front {
-      background: radial-gradient(circle at 32% 30%, #2d2a27 0%, #141312 68%);
-      color: var(--paper);
-      border: 2px solid var(--vermilion);
-      box-shadow: inset 0 1px 2px rgba(255, 255, 255, 0.16);
-    }
-
-    .mini-disc__back {
-      background: radial-gradient(circle at 32% 30%, #ffffff 0%, #f0e9da 78%);
-      color: var(--ink);
-      border: 2px solid var(--red);
-      transform: rotateY(180deg);
-      box-shadow: inset 0 1px 2px rgba(255, 255, 255, 0.9);
-    }
-
-    /* Subtle pulse on the mini disc before first flip */
-    .flip-dock:not(.has-flipped) .coin-trigger::after {
+    /* Glint sweep across the coin face */
+    .mini-disc__side::before {
       content: "";
       position: absolute;
-      width: 30px;
-      height: 30px;
-      border-radius: 50%;
-      border: 1.5px solid var(--vermilion);
-      animation: discPulse 2.4s ease-out infinite;
+      inset: -20%;
+      background: linear-gradient(
+        118deg,
+        transparent 34%,
+        rgba(255, 250, 238, 0.34) 48%,
+        rgba(255, 255, 255, 0.56) 50%,
+        rgba(255, 250, 238, 0.22) 53%,
+        transparent 66%
+      );
+      transform: translateX(-120%);
+      animation: coinGlint 4.4s ease-in-out infinite;
       pointer-events: none;
     }
 
-    .flip-dock.is-back:not(.has-flipped) .coin-trigger::after {
-      border-color: var(--red);
+    @keyframes coinGlint {
+      0%, 62% { transform: translateX(-120%); }
+      84%, 100% { transform: translateX(120%); }
     }
 
-    @keyframes discPulse {
-      0% { transform: scale(1); opacity: 0.7; }
-      70% { transform: scale(1.55); opacity: 0; }
-      100% { transform: scale(1.55); opacity: 0; }
+    .mini-disc__front {
+      background:
+        radial-gradient(circle at 32% 26%, #3c3732 0%, #1c1a18 46%, #11100f 100%);
+      color: var(--paper);
+      border: 3px solid var(--vermilion);
+      box-shadow:
+        0 10px 26px rgba(0, 0, 0, 0.48),
+        inset 0 0 0 2px rgba(223, 195, 174, 0.32),
+        inset 0 3px 6px rgba(255, 255, 255, 0.14);
+    }
+
+    .mini-disc__back {
+      background:
+        radial-gradient(circle at 32% 26%, #ffffff 0%, #faf7f0 56%, #ebe2cf 100%);
+      color: var(--ink);
+      border: 3px solid var(--ink);
+      transform: rotateY(180deg);
+      box-shadow:
+        0 10px 24px rgba(20, 19, 18, 0.24),
+        inset 0 0 0 2px rgba(217, 65, 38, 0.52),
+        inset 0 3px 6px rgba(255, 255, 255, 0.95);
+    }
+
+    .coin-kanji {
+      position: relative;
+      z-index: 1;
+      font-size: 24px;
+      font-weight: 700;
+      line-height: 1;
+      letter-spacing: 0.04em;
+    }
+
+    .mini-disc__front .coin-kanji {
+      font-family: "Shippori Mincho", "Noto Sans JP", serif;
+      color: var(--paper);
+    }
+
+    .mini-disc__back .coin-kanji {
+      font-family: "Noto Sans JP", sans-serif;
+      font-weight: 900;
+      color: var(--ink);
+    }
+
+    .coin-sub {
+      position: relative;
+      z-index: 1;
+      font-family: "IBM Plex Mono", monospace;
+      font-size: 10px;
+      font-weight: 700;
+      line-height: 1;
+      letter-spacing: 0.08em;
+      opacity: 0.78;
+    }
+
+    .mini-disc__front .coin-sub {
+      color: var(--gold);
+    }
+
+    .mini-disc__back .coin-sub {
+      color: var(--red);
+      opacity: 0.92;
     }
 
     /* Screen-reader only status announcer */
@@ -495,37 +545,33 @@
     /* Mobile fine-tuning so Scroll cue stays 100% clear */
     @media (max-width: 480px) {
       .flip-dock {
-        right: 12px;
-        bottom: 16px;
-        gap: 6px;
+        right: 16px;
+        bottom: 18px;
+        gap: 8px;
       }
 
-      .othello-bar {
-        padding: 4px;
-        gap: 2px;
-      }
-
-      .side-btn {
-        min-width: 46px;
-        height: 34px;
-        padding: 0 9px;
-        font-size: 13px;
-        gap: 4px;
-      }
-
-      .coin-trigger {
-        width: 30px;
-        height: 30px;
-      }
-
+      .coin-trigger,
       .mini-disc {
-        width: 26px;
-        height: 26px;
+        width: 60px;
+        height: 60px;
+      }
+
+      .coin-shadow {
+        width: 42px;
+        height: 8px;
+      }
+
+      .coin-kanji {
+        font-size: 20px;
+      }
+
+      .coin-sub {
+        font-size: 9px;
       }
 
       .flip-hint {
         font-size: 10px;
-        padding: 3px 8px;
+        padding: 3px 9px;
       }
     }
 
@@ -533,8 +579,17 @@
     @media (prefers-reduced-motion: reduce) {
       .coin-world,
       .coin-world.anim-to-back,
-      .coin-world.anim-to-front {
+      .coin-world.anim-to-front,
+      .coin-trigger,
+      .coin-shadow,
+      .mini-disc,
+      .mini-disc__side::before {
         animation: none !important;
+      }
+
+      .coin-world,
+      .coin-world.anim-to-back,
+      .coin-world.anim-to-front {
         transform: none !important;
       }
 
@@ -560,7 +615,7 @@
         transition: none;
       }
 
-      .flip-dock:not(.has-flipped) .coin-trigger::after {
+      .coin-trigger::after {
         animation: none;
         display: none;
       }
@@ -612,43 +667,26 @@
       <span id="hintText">ひっくりかえす</span>
     </div>
 
-    <div class="othello-bar" role="group" aria-label="表と裏の切り替え">
-      <button
-        type="button"
-        class="side-btn side-btn--front"
-        id="btnFront"
-        aria-pressed="true"
-        aria-label="表（パターンD：エッセイ）を表示"
-        title="表：エッセイ（パターンD）"
-      >
-        <span class="stone-dot stone-dot--black" aria-hidden="true"></span>
-        <span>表</span>
-      </button>
-
+    <div class="coin-float-wrap">
       <button
         type="button"
         class="coin-trigger"
         id="btnCoin"
-        aria-label="表と裏をひっくり返す"
+        aria-label="現在：表（パターンD）。タップして裏（パターンB）へひっくり返す"
         title="ひっくり返す（キー: F）"
       >
         <span class="mini-disc" aria-hidden="true">
-          <span class="mini-disc__side mini-disc__front">3</span>
-          <span class="mini-disc__side mini-disc__back">3</span>
+          <span class="mini-disc__side mini-disc__front">
+            <span class="coin-kanji">表</span>
+            <span class="coin-sub">03</span>
+          </span>
+          <span class="mini-disc__side mini-disc__back">
+            <span class="coin-kanji">裏</span>
+            <span class="coin-sub">03</span>
+          </span>
         </span>
       </button>
-
-      <button
-        type="button"
-        class="side-btn side-btn--back"
-        id="btnBack"
-        aria-pressed="false"
-        aria-label="裏（パターンB：現場ガイド）を表示"
-        title="裏：現場ガイド（パターンB）"
-      >
-        <span>裏</span>
-        <span class="stone-dot stone-dot--white" aria-hidden="true"></span>
-      </button>
+      <span class="coin-shadow" aria-hidden="true"></span>
     </div>
   </div>
 
@@ -662,8 +700,6 @@
       const frameFront = document.getElementById('frameFront');
       const frameBack = document.getElementById('frameBack');
       const dock = document.getElementById('flipDock');
-      const btnFront = document.getElementById('btnFront');
-      const btnBack = document.getElementById('btnBack');
       const btnCoin = document.getElementById('btnCoin');
       const hintText = document.getElementById('hintText');
       const curtain = document.getElementById('bootCurtain');
@@ -695,10 +731,19 @@
         side = nextSide;
         document.title = TITLES[nextSide];
 
-        // Update dock and buttons
+        // Update dock and floating coin label
         dock.classList.toggle('is-back', isBack);
-        btnFront.setAttribute('aria-pressed', String(!isBack));
-        btnBack.setAttribute('aria-pressed', String(isBack));
+        btnCoin.setAttribute('aria-pressed', String(isBack));
+        btnCoin.setAttribute(
+          'aria-label',
+          isBack
+            ? '現在：裏（パターンB）。タップして表（パターンD）へひっくり返す'
+            : '現在：表（パターンD）。タップして裏（パターンB）へひっくり返す'
+        );
+        btnCoin.setAttribute(
+          'title',
+          isBack ? '表へひっくり返す（キー: F）' : '裏へひっくり返す（キー: F）'
+        );
 
         if (fromUser) {
           dock.classList.add('has-flipped');
@@ -768,8 +813,6 @@
         setSide(side === 'front' ? 'back' : 'front');
       }
 
-      btnFront.addEventListener('click', () => setSide('front'));
-      btnBack.addEventListener('click', () => setSide('back'));
       btnCoin.addEventListener('click', toggleSide);
 
       // Keyboard shortcut: press F to flip
